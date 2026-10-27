@@ -1,1 +1,0 @@
-disini buat ngerjain logikanya

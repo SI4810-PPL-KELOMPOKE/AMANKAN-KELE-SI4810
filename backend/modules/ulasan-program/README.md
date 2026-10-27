@@ -1,1 +1,0 @@
-kelola ulasan dan penilaian pengguna terhadap program pemberdayaan

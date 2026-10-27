@@ -1,1 +1,0 @@
-kelola informasi komunitas perempuan dan pendaftaran anggota

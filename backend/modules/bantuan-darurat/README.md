@@ -1,1 +1,0 @@
-kelola pengajuan dan pelacakan bantuan darurat serta jenis layanan darurat

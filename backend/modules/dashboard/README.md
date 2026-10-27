@@ -1,1 +1,0 @@
-kelola data ringkasan untuk dashboard pengguna, admin, dan psikolog

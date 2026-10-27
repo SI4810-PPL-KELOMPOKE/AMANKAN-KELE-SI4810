@@ -1,1 +1,0 @@
-kelola jurnal pribadi dan target pengembangan diri pengguna
