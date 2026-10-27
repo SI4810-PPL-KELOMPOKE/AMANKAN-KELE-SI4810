@@ -13,7 +13,6 @@ return new class extends Migration
             $table->unsignedInteger('id_program');
             $table->unsignedInteger('id_pengguna');
             $table->tinyInteger('nilai_ulasan');
-            $table->check('nilai_ulasan BETWEEN 1 AND 5');
             $table->text('komentar')->nullable();
 
             $table->unique(

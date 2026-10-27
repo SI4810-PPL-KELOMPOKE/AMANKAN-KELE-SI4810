@@ -15,7 +15,6 @@ return new class extends Migration
             $table->date('tanggal_konsultasi');
             $table->time('waktu_mulai');
             $table->time('waktu_selesai');
-            $table->check('waktu_selesai > waktu_mulai');
             $table->integer('kapasitas')->default(1);
 
             $table->enum('status_jadwal', [

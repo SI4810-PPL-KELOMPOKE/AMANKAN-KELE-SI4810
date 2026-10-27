@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('link_webinar', 255)->nullable();
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
-            $table->check('tanggal_selesai >= tanggal_mulai');
             $table->integer('kapasitas')->default(0);
 
             $table->enum('status_program', [
