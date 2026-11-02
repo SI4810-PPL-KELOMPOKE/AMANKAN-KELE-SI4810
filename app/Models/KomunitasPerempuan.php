@@ -8,4 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class KomunitasPerempuan extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'id_admin',
+        'nama_komunitas',
+        'deskripsi',
+        'wilayah',
+        'kontak',
+        'status_komunitas',
+    ];
 }
