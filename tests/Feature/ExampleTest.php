@@ -15,5 +15,8 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertViewIs('user.home');
+        $response->assertSee('AMANKAN');
+        $response->assertSee('Pendaftaran, konsultasi, dan pelaporan belum tersedia.');
     }
 }
