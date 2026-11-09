@@ -10,7 +10,7 @@ use Carbon\Carbon;
 class ProgramController extends Controller
 {
     /**
-     * Tampilan A04 — Manajemen Program (Daftar Program)
+     * Tampilan A04 – Manajemen Program (Daftar Program)
      */
     public function index(Request $request)
     {
@@ -21,7 +21,8 @@ class ProgramController extends Controller
             $search = $request->q;
             $query->where(function($q) use ($search) {
                 $q->where('nama_program', 'like', "%{$search}%")
-                  ->orWhere('id_program', 'like', "%{$search}%");
+                  ->orWhere('id_program', 'like', "%{$search}%")
+                  ->orWhere('fasilitator', 'like', "%{$search}%");
             });
         }
 
@@ -30,14 +31,14 @@ class ProgramController extends Controller
             $query->where('status_program', $request->status);
         }
 
-        // Filter periode bulan (contoh: 2026-10, 2026-11, 2026-12, 2027-01)
+        // Filter periode bulan
         if ($request->filled('bulan') && $request->bulan !== 'all') {
             $query->whereRaw("DATE_FORMAT(tanggal_mulai, '%Y-%m') = ?", [$request->bulan]);
         }
 
         $programs = $query->get();
 
-        // Hitung peserta diterima & menunggu per program secara konsisten
+        // Hitung peserta diterima & menunggu per program
         foreach ($programs as $prog) {
             if ($prog->status_program === 'draft') {
                 $prog->diterima = 0;
@@ -46,26 +47,25 @@ class ProgramController extends Controller
                 $prog->diterima = min($prog->kapasitas, 38);
                 $prog->menunggu = 0;
             } else {
-                // Angka partisipan yang realistis & variatif berdasarkan id program
                 $counts = [
                     2 => ['diterima' => 18, 'menunggu' => 4],
-                    3 => ['diterima' => 32, 'menunggu' => 2], // Program sedang berlangsung
+                    3 => ['diterima' => 32, 'menunggu' => 2],
                     4 => ['diterima' => 24, 'menunggu' => 7],
-                    6 => ['diterima' => 12, 'menunggu' => 5], // Desember
-                    7 => ['diterima' => 8,  'menunggu' => 3], // Januari
+                    6 => ['diterima' => 12, 'menunggu' => 5],
+                    7 => ['diterima' => 8,  'menunggu' => 3],
                 ];
                 $prog->diterima = $counts[$prog->id_program]['diterima'] ?? min($prog->kapasitas, 10);
                 $prog->menunggu = $counts[$prog->id_program]['menunggu'] ?? 2;
             }
         }
 
-        // Hitung total ringkasan kartu di atas SECARA MATEMATIS PERSIS SAMA dengan isi tabel
+        // Hitung total ringkasan kartu
         $totalPeserta = $programs->sum('diterima');
         $totalMenunggu = $programs->sum('menunggu');
         $totalAktif = $programs->whereIn('status_program', ['akan_datang', 'berlangsung'])->count();
         $totalSelesai = $programs->where('status_program', 'selesai')->count();
 
-        // Ambil daftar bulan unik yang tersedia di database untuk dropdown periode
+        // Ambil daftar bulan unik
         $rawBulan = ProgramPemberdayaan::selectRaw("DATE_FORMAT(tanggal_mulai, '%Y-%m') as periode, MIN(tanggal_mulai) as min_tgl")
             ->groupBy('periode')
             ->orderBy('periode', 'asc')
@@ -100,7 +100,7 @@ class ProgramController extends Controller
     }
 
     /**
-     * Tampilan A05 — Tambah Program
+     * Tampilan A05 – Tambah Program
      */
     public function create()
     {
@@ -122,6 +122,7 @@ class ProgramController extends Controller
             'fasilitator'        => 'required|string|max:150',
             'deskripsi'          => 'required|string',
             'syarat_peserta'     => 'nullable|string',
+            'gambar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'tanggal_mulai'      => 'required|date',
             'tanggal_selesai'    => 'nullable|date',
             'waktu_program'      => 'required|string',
@@ -135,6 +136,14 @@ class ProgramController extends Controller
 
         $validated['id_admin'] = 1;
         
+        // Upload Gambar jika ada
+        if ($request->hasFile('gambar')) {
+            $file = $request->file('gambar');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('assets/images/programs'), $filename);
+            $validated['gambar'] = $filename;
+        }
+
         // Parse input text waktu_program
         $waktu = $validated['waktu_program'];
         if (preg_match_all('/(\d{1,2})[:.](\d{2})/', $waktu, $matches) && count($matches[0]) >= 1) {
@@ -165,7 +174,7 @@ class ProgramController extends Controller
     }
 
     /**
-     * Tampilan A06 — Edit Program & Kuota
+     * Tampilan A06 – Edit Program & Kuota
      */
     public function edit($id)
     {
@@ -191,6 +200,7 @@ class ProgramController extends Controller
             'fasilitator'        => 'required|string|max:150',
             'deskripsi'          => 'required|string',
             'syarat_peserta'     => 'nullable|string',
+            'gambar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'tanggal_mulai'      => 'required|date',
             'tanggal_selesai'    => 'nullable|date',
             'waktu_program'      => 'required|string',
@@ -201,6 +211,14 @@ class ProgramController extends Controller
             'tenggat_pendaftaran'=> 'required',
             'status_program'     => 'nullable|in:draft,akan_datang,berlangsung,selesai,dibatalkan'
         ]);
+
+        // Upload Gambar jika ada
+        if ($request->hasFile('gambar')) {
+            $file = $request->file('gambar');
+            $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('assets/images/programs'), $filename);
+            $validated['gambar'] = $filename;
+        }
 
         $waktu = $validated['waktu_program'];
         if (preg_match_all('/(\d{1,2})[:.](\d{2})/', $waktu, $matches) && count($matches[0]) >= 1) {
