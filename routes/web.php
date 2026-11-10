@@ -2,13 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
+// Landing Page
 Route::get('/', function () {
     return view('welcome');
-});
-
-Route::get('/', function () {
-    return redirect()->route('admin.program.index');
-});
+})->name('home');
 
 // Modul Fitur Pengelolaan Program
 require __DIR__ . '/modules/program.php';
