@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -942,6 +941,131 @@
 
         </section>
 
+        <!-- ARTIKEL EDUKASI -->
+        <section class="articles-section" id="artikel">
+
+            <div class="container">
+
+                <!-- HEADER ARTIKEL -->
+                <div class="articles-heading">
+
+                    <div class="articles-heading-content">
+                        <span class="section-label">
+                            BEKAL UNTUK DIRIMU
+                        </span>
+
+                        <h2>
+                            Memahami diri, mengenali hak.
+                        </h2>
+                    </div>
+
+                    <a href="{{ url('/login') }}" class="card-link">
+                        Semua Artikel <span>→</span>
+                    </a>
+
+                </div>
+
+
+                <!-- DAFTAR ARTIKEL -->
+                <div class="articles-grid">
+
+                    <!-- ARTIKEL 1 -->
+                    <article class="article-card">
+
+                        <a href="#" class="article-image-link">
+                            <img
+                                src="{{ asset('assets/images/welcome/artikel1.png') }}"
+                                alt="Perempuan membaca buku di dekat jendela"
+                                class="article-image"
+                                loading="lazy"
+                            >
+                        </a>
+
+                        <div class="article-content">
+
+                            <span class="article-meta">
+                                Perlindungan diri · 6 menit baca
+                            </span>
+
+                            <h3>
+                                Mengenali kekerasan yang tak selalu terlihat
+                            </h3>
+
+                            <a href="{{ url('/login') }}" class="card-link">
+                                Baca selengkapnya ↗<span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ARTIKEL 2 -->
+                    <article class="article-card">
+
+                        <a href="#" class="article-image-link">
+                            <img
+                                src="{{ asset('assets/images/welcome/artikel2.png') }}"
+                                alt="Cangkir teh dan buku catatan di atas meja"
+                                class="article-image"
+                                loading="lazy"
+                            >
+                        </a>
+
+                        <div class="article-content">
+
+                            <span class="article-meta">
+                                Kesehatan mental · 5 menit baca
+                            </span>
+
+                            <h3>
+                                Batas sehat bukan berarti tidak peduli
+                            </h3>
+
+                            <a href="{{ url('/login') }}" class="card-link">
+                                Baca selengkapnya ↗<span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ARTIKEL 3 -->
+                    <article class="article-card">
+
+                        <a href="#" class="article-image-link">
+                            <img
+                                src="{{ asset('assets/images/welcome/artikel3.png') }}"
+                                alt="Perempuan mengelola keuangan dengan buku dan kalkulator"
+                                class="article-image"
+                                loading="lazy"
+                            >
+                        </a>
+
+                        <div class="article-content">
+
+                            <span class="article-meta">
+                                Kemandirian · 7 menit baca
+                            </span>
+
+                            <h3>
+                                Langkah pertama mengelola keuanganmu
+                            </h3>
+
+                            <a href="{{ url('/login') }}" class="card-link">
+                                Baca selengkapnya ↗<span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
 
 
         <!-- =========================
