@@ -17,4 +17,9 @@ class KomunitasPerempuan extends Model
         'kontak',
         'status_komunitas',
     ];
+
+    public function keanggotaan()
+    {
+        return $this->hasMany(KeanggotaanKomunitas::class, 'id_komunitas');
+    }
 }
