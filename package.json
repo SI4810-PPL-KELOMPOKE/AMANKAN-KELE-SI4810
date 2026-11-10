@@ -4,6 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
+    "api:dev": "nodemon index.js",
+    "dev": "vite",
+    "build": "vite build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -19,6 +23,8 @@
     "mysql2": "^3.24.6"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "laravel-vite-plugin": "^3.2.1",
+    "nodemon": "^3.1.14",
+    "vite": "^8.3.7"
   }
 }
