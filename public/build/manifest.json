@@ -1,0 +1,17 @@
+{
+  "resources/css/welcome.css": {
+    "file": "assets/welcome-CFYb_z6f.css",
+    "name": "welcome",
+    "names": [
+      "welcome.css"
+    ],
+    "src": "resources/css/welcome.css",
+    "isEntry": true
+  },
+  "resources/js/welcome.js": {
+    "file": "assets/welcome-BL8xMGXq.js",
+    "name": "welcome",
+    "src": "resources/js/welcome.js",
+    "isEntry": true
+  }
+}

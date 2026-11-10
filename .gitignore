@@ -1,6 +1,7 @@
 /node_modules
 /vendor
 .env
-/public/build
+.env.*
+!.env.example
 /public/hot
 /storage/*.key
