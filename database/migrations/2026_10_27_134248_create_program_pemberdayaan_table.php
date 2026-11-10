@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -19,6 +18,7 @@ return new class extends Migration
             $table->string('jenis_program', 100);
             $table->string('fasilitator', 150);
             $table->text('deskripsi');
+            $table->string('gambar', 255)->nullable();
             $table->text('syarat_peserta');
 
             // Jadwal program
