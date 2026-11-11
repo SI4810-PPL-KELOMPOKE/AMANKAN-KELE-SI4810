@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class KeanggotaanKomunitas extends Model
 {
     use HasFactory;
-
+    
+    public $timestamps = false;
+    protected $primaryKey = 'id_keanggotaan';
     protected $fillable =[
         'id_komunitas',
         'id_pengguna',
@@ -17,6 +19,6 @@ class KeanggotaanKomunitas extends Model
 
     public function komunitas()
     {
-        return $this->belongsTo(komunitasPerempuan::class, 'id_komunitas');
+        return $this->belongsTo(KomunitasPerempuan::class, 'id_komunitas');
     }
 }

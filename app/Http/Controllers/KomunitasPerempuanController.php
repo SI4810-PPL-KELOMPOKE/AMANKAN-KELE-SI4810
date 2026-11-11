@@ -37,6 +37,8 @@ class KomunitasPerempuanController extends Controller
             'kontak' => 'nullable|string',
             'status_komunitas' => 'required|in:aktif,nonaktif',
         ]);
+        KomunitasPerempuan::create($validated);
+        return redirect()->route('adminkomunitas.index')->with('Success', 'Komunitas berhasil ditambahkan');
     }
 
     /**
@@ -77,7 +79,7 @@ class KomunitasPerempuanController extends Controller
             'kontak' => $request->kontak,
             'status_komunitas' => $request->status_komunitas,
         ]);
-        return redirect()->route('komunitas.index') -> with('succes', 'Data komunitas berhasil diperbaharui.');
+        return redirect()->route('adminkomunitas.index') -> with('succes', 'Data komunitas berhasil diperbaharui.');
     }
 
     /**
@@ -87,7 +89,7 @@ class KomunitasPerempuanController extends Controller
     {
         $komunitas = KomunitasPerempuan::findOrFail($id_komunitas);
         $komunitas->delete();
-        return redirect()->route('komunitas.index') -> with('succes', 'Data komunitas berhasil dihapus.');
+        return redirect()->route('adminkomunitas.index') -> with('succes', 'Data komunitas berhasil dihapus.');
     }
 
     public function anggota(string $id_komunitas)
@@ -97,7 +99,7 @@ class KomunitasPerempuanController extends Controller
         return view('komunitas.anggota', compact('komunitas', 'anggota'));
     }
 
-    Public function statusAnggota(string $id_keanggotaan)
+    public function statusAnggota(string $id_keanggotaan)
     {
         $anggota = KeanggotaanKomunitas::findOrFail($id_keanggotaan);
         $anggota->update(['status_keanggotaan' => 'aktif']);
