@@ -9,6 +9,7 @@ class KeanggotaanKomunitas extends Model
 {
     use HasFactory;
     
+    protected $table = 'keanggotaan_komunitas';
     public $timestamps = false;
     protected $primaryKey = 'id_keanggotaan';
     protected $fillable =[

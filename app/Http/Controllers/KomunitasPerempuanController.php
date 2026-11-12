@@ -30,13 +30,14 @@ class KomunitasPerempuanController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama_komunitas' => 'required|string|max:200',
             'deskripsi' => 'nullable|string',
             'wilayah' => 'required|string',
             'kontak' => 'nullable|string',
             'status_komunitas' => 'required|in:aktif,nonaktif',
         ]);
+        $validated['id_admin'] = auth()->id() ?? 1;
         KomunitasPerempuan::create($validated);
         return redirect()->route('adminkomunitas.index')->with('Success', 'Komunitas berhasil ditambahkan');
     }

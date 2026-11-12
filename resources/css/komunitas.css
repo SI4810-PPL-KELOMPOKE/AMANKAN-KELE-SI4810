@@ -1,0 +1,222 @@
+/* ==========================================================================
+   AMANKAN — Modul Pengelolaan Komunitas (Admin / A17)
+   Theme Colors & Design System Tokens:
+   - Primary Dark / Brand Purple: #493653
+   - Accent Soft / Purple Light: #f0eaf3
+   - Accent Muted: #f8ebed
+   - Background Surface: #faf8f6
+   - Border Color: #e7e0e7
+   - Text Dark: #342c38
+   - Text Muted: #756c78
+   - Green (Active): #456754, Background: #edf3ef
+   - Amber (Draft / Warning): #936020, Background: #f8f0e2
+   ========================================================================== */
+
+/* Transisi Halus Kartu */
+.card-hover {
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(73, 54, 83, 0.08);
+}
+
+/* Badge Status Komunitas */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.badge-status.aktif {
+    background-color: #edf3ef;
+    color: #456754;
+}
+
+.badge-status.draf,
+.badge-status.nonaktif {
+    background-color: #f8f0e2;
+    color: #936020;
+}
+
+/* Tab Filter Status Komunitas */
+.filter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #e7e0e7;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+}
+
+.filter-tab-btn {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #756c78;
+    background-color: #ffffff;
+    border: 1px solid #e7e0e7;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-tab-btn:hover {
+    color: #493653;
+    background-color: #f0eaf3;
+    border-color: rgba(73, 54, 83, 0.2);
+}
+
+.filter-tab-btn.active {
+    background-color: #493653;
+    color: #ffffff;
+    border-color: #493653;
+    font-weight: 600;
+}
+
+/* Checkbox Khusus Desain Figma (Checkmark Persegi Ungu) */
+.custom-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #e7e0e7;
+    border-radius: 4px;
+    background-color: #ffffff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.custom-checkbox:checked {
+    background-color: #493653;
+    border-color: #493653;
+}
+
+.custom-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    top: 2px;
+}
+
+/* Tabel Data Komunitas */
+.table-komunitas {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-komunitas th {
+    background-color: #faf8f6;
+    color: #756c78;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 14px;
+}
+
+.table-komunitas td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #e7e0e7;
+    font-size: 13px;
+    color: #342c38;
+    vertical-align: middle;
+}
+
+.table-komunitas tr:hover td {
+    background-color: #fbf9fa;
+}
+
+/* Form Input Search & Filter */
+.input-control {
+    border: 1px solid #e7e0e7;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #342c38;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-control:focus {
+    border-color: #493653;
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.1);
+}
+
+.input-control::placeholder {
+    color: #756c78;
+}
+
+/* Tombol Aksi */
+.btn-primary {
+    background-color: #493653;
+    color: #ffffff;
+    border: 1px solid #493653;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background-color: #382940;
+    border-color: #382940;
+}
+
+.btn-secondary {
+    background-color: #ffffff;
+    color: #493653;
+    border: 1px solid #e7e0e7;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background-color: #f0eaf3;
+    border-color: rgba(73, 54, 83, 0.2);
+}
+
+/* Responsivitas Mobile */
+@media (max-width: 1024px) {
+    .sidebar-admin {
+        position: fixed;
+        left: -260px;
+        z-index: 50;
+        transition: left 0.3s ease;
+    }
+    .sidebar-admin.open {
+        left: 0;
+    }
+}
