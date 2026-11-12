@@ -39,7 +39,7 @@ class ProgramPemberdayaanSeeder extends Seeder
                 'jenis_program' => 'Pelatihan kewirausahaan',
                 'fasilitator' => 'Tim Pemberdayaan AMANKAN',
                 'deskripsi' => 'Pelatihan praktis memulai usaha mikro rumahan dengan modal terjangkau.',
-                'syarat_peserta' => 'Usia 18 tahun ke atas; berkomitmen mengikuti seluruh sesi.',
+                'syarat_peserta' => 'Usia 19 tahun ke atas; berkomitmen mengikuti seluruh sesi.',
                 'tanggal_mulai' => '2026-11-21',
                 'tanggal_selesai' => '2026-11-21',
                 'waktu_mulai' => '09:00:00',
