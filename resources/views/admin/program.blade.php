@@ -114,10 +114,10 @@
                 <span>Layanan bantuan</span>
             </div>
 
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
+            <a href="{{ route('admin.artikel.index') }}" class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg hover:text-brand-dark rounded-lg transition-colors">
                 <img src="{{ asset('assets/icons/book-open.svg') }}" class="w-[18px] h-[18px] opacity-70">
                 <span>Artikel</span>
-            </div>
+            </a>
 
             <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
                 <img src="{{ asset('assets/icons/heart-handshake.svg') }}" class="w-[18px] h-[18px] opacity-70">
