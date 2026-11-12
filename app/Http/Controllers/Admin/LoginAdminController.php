@@ -8,9 +8,13 @@ use Illuminate\Support\Facades\Auth;
 
 class LoginAdminController extends Controller
 {
-    // Menampilkan halaman login admin
+    // Menampilkan halaman login
     public function showLoginForm()
     {
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.program.index');
+        }
+
         return view('admin.auth.login');
     }
 
@@ -20,6 +24,10 @@ class LoginAdminController extends Controller
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
         if (Auth::guard('admin')->attempt($credentials)) {
@@ -43,6 +51,6 @@ class LoginAdminController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect()->route('login');
     }
 }

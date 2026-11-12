@@ -12,6 +12,8 @@ class Admin extends Authenticatable
 
     public $timestamps = false;
 
+    protected $rememberTokenName = null;
+
     protected $fillable = [
         'nama_admin',
         'email',
@@ -26,5 +28,10 @@ class Admin extends Authenticatable
     public function getAuthPassword()
     {
         return $this->kata_sandi;
+    }
+
+    public function getRememberTokenName()
+    {
+        return null;
     }
 }
