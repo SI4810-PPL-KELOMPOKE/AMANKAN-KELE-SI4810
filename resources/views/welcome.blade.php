@@ -951,7 +951,7 @@
                 <div class="articles-heading">
 
                     <div class="articles-heading-content">
-                        <span class="section-label">
+                        <span class="section-kicker">
                             BEKAL UNTUK DIRIMU
                         </span>
 
@@ -1114,7 +1114,7 @@
     <!-- =========================
          FOOTER
     ========================== -->
-    <footer class="site-footer" id="artikel">
+    <footer class="site-footer" id="footer">
 
         <div class="container footer-main">
 
