@@ -12,3 +12,6 @@ require __DIR__ . '/modules/program.php';
 
 // Modul Fitur Login Admin
 require __DIR__ . '/modules/admin-auth.php';
+
+// Modul Fitur Pelaporan Kekerasan (USR-01)
+require __DIR__ . '/modules/laporan.php';
