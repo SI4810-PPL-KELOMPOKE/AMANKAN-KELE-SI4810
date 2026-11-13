@@ -12,3 +12,5 @@ require __DIR__ . '/modules/program.php';
 
 //Fitur Komunitas
 require __DIR__ . '/modules/komunitas.php';
+// Modul Fitur Login Admin
+require __DIR__ . '/modules/admin-auth.php';

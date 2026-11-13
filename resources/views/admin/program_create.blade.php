@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -44,14 +45,17 @@
         {!! file_get_contents(resource_path('js/program.js')) !!}
     </script>
 </head>
+
 <body class="bg-brand-bg font-sans text-brand-dark antialiased min-h-screen flex">
 
     <!-- Sidebar -->
-    <aside class="w-[244px] bg-white border-r border-brand-border flex flex-col gap-6 p-5 py-7 shrink-0 min-h-screen sticky top-0 self-start">
+    <aside
+        class="w-[244px] bg-white border-r border-brand-border flex flex-col gap-6 p-5 py-7 shrink-0 min-h-screen sticky top-0 self-start">
         <!-- Logo AMANKAN -->
         <div class="flex items-center gap-2.5">
             <div class="w-[34px] h-[38px] shrink-0">
-                <img src="{{ asset('assets/icons/lambang.svg') }}" alt="Lambang AMANKAN" class="w-full h-full object-contain">
+                <img src="{{ asset('assets/icons/lambang.svg') }}" alt="Lambang AMANKAN"
+                    class="w-full h-full object-contain">
             </div>
             <span class="font-bold text-[22px] tracking-[1.4px] text-brand-purple">AMANKAN</span>
         </div>
@@ -64,7 +68,8 @@
 
         <!-- Menu Utama -->
         <nav class="flex flex-col gap-1.5 flex-1 text-[13px]">
-            <a href="#" class="flex items-center gap-2.5 h-[34px] px-3 rounded-lg text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
+            <a href="#"
+                class="flex items-center gap-2.5 h-[34px] px-3 rounded-lg text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
                 <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" class="w-[18px] h-[18px] opacity-70">
                 <span>Ringkasan</span>
             </a>
@@ -75,8 +80,11 @@
                     <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] opacity-70">
                     <span>Verifikasi laporan</span>
                 </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar laporan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Pengaturan pertanyaan</a>
+                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar
+                    laporan</a>
+                <a href="#"
+                    class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Pengaturan
+                    pertanyaan</a>
             </div>
 
             <!-- Manajemen Program (Aktif) -->
@@ -85,10 +93,12 @@
                     <img src="{{ asset('assets/icons/sprout.svg') }}" class="w-[18px] h-[18px]">
                     <span>Manajemen program</span>
                 </div>
-                <a href="{{ route('admin.program.index') }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
+                <a href="{{ route('admin.program.index') }}"
+                    class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
                     Daftar program
                 </a>
-                <a href="{{ route('admin.program.create') }}" class="bg-brand-purpleLight pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] font-semibold text-brand-purple">
+                <a href="{{ route('admin.program.create') }}"
+                    class="bg-brand-purpleLight pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] font-semibold text-brand-purple">
                     Tambah program
                 </a>
             </div>
@@ -99,9 +109,12 @@
                     <img src="{{ asset('assets/icons/users.svg') }}" class="w-[18px] h-[18px] opacity-70">
                     <span>Peserta</span>
                 </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar peserta</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Detail & keputusan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Kehadiran</a>
+                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar
+                    peserta</a>
+                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Detail
+                    & keputusan</a>
+                <a href="#"
+                    class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Kehadiran</a>
             </div>
 
             <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
@@ -144,9 +157,15 @@
             <p class="text-[12px] font-normal text-brand-muted leading-relaxed">Bagikan hanya yang kamu rasa nyaman.</p>
         </div>
 
-        <a href="#" class="text-[13px] text-brand-dark hover:text-brand-purple transition-colors pt-1">
-            Keluar cepat ↗
-        </a>
+
+        <form action="{{ route('admin.logout') }}" method="POST" class="pt-1">
+            @csrf
+            <button type="submit" class="text-[13px] text-brand-dark hover:text-brand-purple transition-colors"
+                onclick="return confirm('Apakah kamu yakin ingin keluar?')">
+                Keluar ↗
+            </button>
+        </form>
+
     </aside>
 
     <!-- Area Kerja Utama -->
@@ -163,7 +182,8 @@
                 <div class="w-px h-6 bg-brand-border"></div>
 
                 <div class="flex items-center gap-2.5 cursor-pointer">
-                    <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple text-[12px] font-semibold">
+                    <div
+                        class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple text-[12px] font-semibold">
                         AD
                     </div>
                     <span class="text-[13px] font-semibold text-brand-dark">Admin</span>
@@ -173,44 +193,47 @@
         </header>
 
         <!-- Formulir Tambah Program A05 -->
-        <form id="formTambahProgram" action="{{ route('admin.program.store') }}" method="POST" enctype="multipart/form-data" class="p-9 flex flex-col gap-6">
+        <form id="formTambahProgram" action="{{ route('admin.program.store') }}" method="POST"
+            enctype="multipart/form-data" class="p-9 flex flex-col gap-6">
             @csrf
             <input type="hidden" name="action" id="formAction" value="publish">
 
             <!-- Pengantar Halaman -->
             <div class="flex flex-col gap-1.5">
                 <span class="text-[12px] text-brand-muted">Admin / Tambah program / A05</span>
-                <h1 class="text-[30px] font-semibold text-brand-purple tracking-[-0.6px] leading-tight">Tambah program</h1>
-                <p class="text-[14px] text-brand-muted">Buat kegiatan baru · Lengkapi data dan unggah poster/gambar program.</p>
+                <h1 class="text-[30px] font-semibold text-brand-purple tracking-[-0.6px] leading-tight">Tambah program
+                </h1>
+                <p class="text-[14px] text-brand-muted">Buat kegiatan baru · Lengkapi data dan unggah poster/gambar
+                    program.</p>
             </div>
 
             <!-- Notifikasi Error Validasi -->
             @if (isset($errors) && $errors->any())
-            <div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
-                <ul class="list-disc pl-5 space-y-1">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
+                <div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
+                    <ul class="list-disc pl-5 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             @endif
 
             <!-- Layout 2 Kolom -->
             <div class="flex gap-6 items-start">
-                
+
                 <!-- Kolom Kiri: Formulir Input -->
                 <div class="flex-1 flex flex-col gap-6 min-w-0">
-                    
+
                     <!-- Panel 1: Informasi Program -->
-                    <div class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-4">
+                    <div
+                        class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-4">
                         <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px]">Informasi program</h2>
 
                         <!-- Judul Program -->
                         <div class="flex flex-col gap-1.5">
                             <label class="text-[13px] font-semibold text-brand-dark">Judul program · wajib</label>
                             <input type="text" name="nama_program" id="inputJudul" required
-                                value="{{ old('nama_program') }}"
-                                placeholder="Masukkan judul kegiatan"
+                                value="{{ old('nama_program') }}" placeholder="Masukkan judul kegiatan"
                                 class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
                         </div>
 
@@ -221,31 +244,34 @@
                                 <div class="relative">
                                     <select name="jenis_program" id="inputJenis" required
                                         class="input-focus w-full bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark appearance-none pr-8 cursor-pointer">
-                                        <option value="" disabled {{ old('jenis_program') ? '' : 'selected' }}>Pilih jenis program</option>
+                                        <option value="" disabled {{ old('jenis_program') ? '' : 'selected' }}>Pilih
+                                            jenis program</option>
                                         <option value="Pelatihan kewirausahaan" {{ old('jenis_program') == 'Pelatihan kewirausahaan' ? 'selected' : '' }}>Pelatihan kewirausahaan</option>
                                         <option value="Pelatihan wirausaha" {{ old('jenis_program') == 'Pelatihan wirausaha' ? 'selected' : '' }}>Pelatihan wirausaha</option>
                                         <option value="Lokakarya pemberdayaan" {{ old('jenis_program') == 'Lokakarya pemberdayaan' ? 'selected' : '' }}>Lokakarya pemberdayaan</option>
                                         <option value="Seminar literasi keuangan" {{ old('jenis_program') == 'Seminar literasi keuangan' ? 'selected' : '' }}>Seminar literasi keuangan</option>
                                     </select>
-                                    <span class="absolute right-3.5 top-3.5 text-brand-muted pointer-events-none text-xs">⌄</span>
+                                    <span
+                                        class="absolute right-3.5 top-3.5 text-brand-muted pointer-events-none text-xs">⌄</span>
                                 </div>
                             </div>
 
                             <div class="flex flex-col gap-1.5">
                                 <label class="text-[13px] font-semibold text-brand-dark">Fasilitator · wajib</label>
                                 <input type="text" name="fasilitator" id="inputFasilitator" required
-                                    value="{{ old('fasilitator') }}"
-                                    placeholder="Nama pembicara / narasumber"
+                                    value="{{ old('fasilitator') }}" placeholder="Nama pembicara / narasumber"
                                     class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
                             </div>
                         </div>
 
                         <!-- Upload Gambar Program -->
                         <div class="flex flex-col gap-1.5">
-                            <label class="text-[13px] font-semibold text-brand-dark">Gambar / Banner Program (POV Pengguna)</label>
+                            <label class="text-[13px] font-semibold text-brand-dark">Gambar / Banner Program (POV
+                                Pengguna)</label>
                             <input type="file" name="gambar" id="inputGambar" accept="image/*"
                                 class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-2.5 text-[13px] text-brand-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[12px] file:font-semibold file:bg-brand-purpleLight file:text-brand-purple hover:file:opacity-90 cursor-pointer">
-                            <span class="text-[11px] text-brand-muted">Format: JPG, PNG, atau WEBP. Gambar ini akan tampil di katalog pengguna.</span>
+                            <span class="text-[11px] text-brand-muted">Format: JPG, PNG, atau WEBP. Gambar ini akan
+                                tampil di katalog pengguna.</span>
                         </div>
 
                         <!-- Deskripsi -->
@@ -266,8 +292,10 @@
                     </div>
 
                     <!-- Panel 2: Jadwal dan Pendaftaran -->
-                    <div class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-4">
-                        <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px]">Jadwal dan pendaftaran</h2>
+                    <div
+                        class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-4">
+                        <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px]">Jadwal dan pendaftaran
+                        </h2>
 
                         <!-- Baris Tanggal & Waktu -->
                         <div class="grid grid-cols-2 gap-4">
@@ -281,12 +309,13 @@
                             <div class="flex flex-col gap-1.5">
                                 <label class="text-[13px] font-semibold text-brand-dark">Waktu · wajib</label>
                                 <input type="text" name="waktu_program" id="inputWaktu" required
-                                    value="{{ old('waktu_program') }}"
-                                    placeholder="09.00–11.00 WIB"
+                                    value="{{ old('waktu_program') }}" placeholder="09.00–11.00 WIB"
                                     class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
                                 <div class="flex gap-1.5 pt-0.5">
-                                    <span onclick="setJamPreset('09.00–11.00 WIB')" class="chip-btn">09.00–11.00 WIB</span>
-                                    <span onclick="setJamPreset('13.30–15.30 WIB')" class="chip-btn">13.30–15.30 WIB</span>
+                                    <span onclick="setJamPreset('09.00–11.00 WIB')" class="chip-btn">09.00–11.00
+                                        WIB</span>
+                                    <span onclick="setJamPreset('13.30–15.30 WIB')" class="chip-btn">13.30–15.30
+                                        WIB</span>
                                 </div>
                             </div>
                         </div>
@@ -298,19 +327,23 @@
                                 <div class="relative">
                                     <select name="metode_program" id="inputMetode" required
                                         class="input-focus w-full bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark appearance-none pr-8 cursor-pointer">
-                                        <option value="" disabled {{ old('metode_program') ? '' : 'selected' }}>Pilih metode</option>
-                                        <option value="daring" {{ old('metode_program') == 'daring' ? 'selected' : '' }}>Daring</option>
-                                        <option value="luring" {{ old('metode_program') == 'luring' ? 'selected' : '' }}>Luring</option>
+                                        <option value="" disabled {{ old('metode_program') ? '' : 'selected' }}>Pilih
+                                            metode</option>
+                                        <option value="daring" {{ old('metode_program') == 'daring' ? 'selected' : '' }}>
+                                            Daring</option>
+                                        <option value="luring" {{ old('metode_program') == 'luring' ? 'selected' : '' }}>
+                                            Luring</option>
                                     </select>
-                                    <span class="absolute right-3.5 top-3.5 text-brand-muted pointer-events-none text-xs">⌄</span>
+                                    <span
+                                        class="absolute right-3.5 top-3.5 text-brand-muted pointer-events-none text-xs">⌄</span>
                                 </div>
                             </div>
 
                             <div class="flex flex-col gap-1.5">
-                                <label class="text-[13px] font-semibold text-brand-dark">Lokasi / platform · wajib</label>
+                                <label class="text-[13px] font-semibold text-brand-dark">Lokasi / platform ·
+                                    wajib</label>
                                 <input type="text" name="lokasi_program" id="inputLokasi" required
-                                    value="{{ old('lokasi_program') }}"
-                                    placeholder="Ruang Daring AMANKAN / Aula"
+                                    value="{{ old('lokasi_program') }}" placeholder="Ruang Daring AMANKAN / Aula"
                                     class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
                             </div>
                         </div>
@@ -320,13 +353,13 @@
                             <div class="flex flex-col gap-1.5">
                                 <label class="text-[13px] font-semibold text-brand-dark">Kuota total · wajib</label>
                                 <input type="number" name="kapasitas" id="inputKuota" min="1" required
-                                    value="{{ old('kapasitas') }}"
-                                    placeholder="Contoh: 40"
+                                    value="{{ old('kapasitas') }}" placeholder="Contoh: 40"
                                     class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
                             </div>
 
                             <div class="flex flex-col gap-1.5">
-                                <label class="text-[13px] font-semibold text-brand-dark">Tenggat pendaftaran · wajib</label>
+                                <label class="text-[13px] font-semibold text-brand-dark">Tenggat pendaftaran ·
+                                    wajib</label>
                                 <input type="datetime-local" name="tenggat_pendaftaran" id="inputTenggat" required
                                     value="{{ old('tenggat_pendaftaran') }}"
                                     class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
@@ -338,9 +371,10 @@
 
                 <!-- Kolom Kanan: Status Publikasi & Pratinjau POV Pengguna -->
                 <div class="w-[340px] flex flex-col gap-6 shrink-0">
-                    
+
                     <!-- Panel 1: Status Publikasi -->
-                    <div class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-4">
+                    <div
+                        class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-4">
                         <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px]">Status publikasi</h2>
 
                         <div>
@@ -350,44 +384,55 @@
                         </div>
 
                         <p class="text-[13px] text-brand-muted leading-relaxed">
-                            Draf hanya terlihat oleh admin. Program akan tampil untuk pendaftar jika Anda memilih Terbitkan.
+                            Draf hanya terlihat oleh admin. Program akan tampil untuk pendaftar jika Anda memilih
+                            Terbitkan.
                         </p>
 
                         <!-- Pilihan Persetujuan Privasi -->
                         <div class="flex gap-2.5 items-start">
                             <input type="checkbox" id="checkPersetujuan" checked required
                                 class="mt-1 w-4 h-4 rounded text-brand-purple focus:ring-brand-purple border-brand-border cursor-pointer">
-                            <label for="checkPersetujuan" class="text-[12px] text-brand-dark leading-snug cursor-pointer">
+                            <label for="checkPersetujuan"
+                                class="text-[12px] text-brand-dark leading-snug cursor-pointer">
                                 Deskripsi dan syarat tidak meminta informasi sensitif.
                             </label>
                         </div>
 
                         <!-- Tombol Aksi Halaman -->
                         <div class="flex flex-col gap-2 pt-2">
-                            <button type="submit" class="w-full h-[42px] bg-brand-purple text-white text-[13px] font-semibold rounded-[10px] hover:opacity-90 transition-opacity flex items-center justify-center">
+                            <button type="submit"
+                                class="w-full h-[42px] bg-brand-purple text-white text-[13px] font-semibold rounded-[10px] hover:opacity-90 transition-opacity flex items-center justify-center">
                                 Terbitkan program
                             </button>
 
-                            <button type="button" onclick="setDrafAction()" class="w-full h-[42px] bg-white border border-brand-border text-brand-purple text-[13px] font-semibold rounded-[10px] hover:bg-brand-bg transition-colors flex items-center justify-center">
+                            <button type="button" onclick="setDrafAction()"
+                                class="w-full h-[42px] bg-white border border-brand-border text-brand-purple text-[13px] font-semibold rounded-[10px] hover:bg-brand-bg transition-colors flex items-center justify-center">
                                 Simpan sebagai draf
                             </button>
 
-                            <a href="{{ route('admin.program.index') }}" class="w-full h-[36px] text-brand-muted text-[13px] hover:text-brand-dark flex items-center justify-center">
+                            <a href="{{ route('admin.program.index') }}"
+                                class="w-full h-[36px] text-brand-muted text-[13px] hover:text-brand-dark flex items-center justify-center">
                                 Batalkan
                             </a>
                         </div>
                     </div>
 
                     <!-- Panel 2: Live Sync Pratinjau POV Pengguna -->
-                    <div class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-3">
+                    <div
+                        class="bg-white border border-brand-border p-6 rounded-[20px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-3">
                         <div class="flex justify-between items-center">
-                            <h2 class="text-[16px] font-semibold text-brand-purple tracking-[-0.4px]">POV Pengguna (Kartu)</h2>
+                            <h2 class="text-[16px] font-semibold text-brand-purple tracking-[-0.4px]">POV Pengguna
+                                (Kartu)</h2>
                             <span class="text-[11px] font-mono text-brand-muted">{{ $nextCode }}</span>
                         </div>
 
-                        <div class="p-3 bg-brand-bg rounded-xl border border-brand-border flex flex-col gap-2 text-[13px]">
+                        <div
+                            class="p-3 bg-brand-bg rounded-xl border border-brand-border flex flex-col gap-2 text-[13px]">
                             <!-- Gambar Pratinjau -->
-                            <img id="prevGambar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80" alt="Preview Gambar" class="w-full h-32 object-cover rounded-lg border border-brand-border">
+                            <img id="prevGambar"
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80"
+                                alt="Preview Gambar"
+                                class="w-full h-32 object-cover rounded-lg border border-brand-border">
 
                             <p id="prevJudul" class="font-bold text-brand-dark leading-snug">
                                 (Judul program)
@@ -395,7 +440,8 @@
                             <p id="prevFasilitator" class="text-[11px] text-brand-muted">
                                 Fasilitator / Narasumber
                             </p>
-                            <div class="border-t border-brand-border/70 pt-2 flex justify-between text-[11px] text-brand-dark mt-1">
+                            <div
+                                class="border-t border-brand-border/70 pt-2 flex justify-between text-[11px] text-brand-dark mt-1">
                                 <span id="prevJadwal">Tanggal & waktu</span>
                                 <span id="prevKuota" class="font-semibold text-brand-purple">0 Kuota</span>
                             </div>
@@ -408,11 +454,13 @@
         </form>
 
         <!-- Footer -->
-        <footer class="mt-auto px-9 py-6 flex justify-between text-[11px] text-brand-muted border-t border-brand-border/60">
+        <footer
+            class="mt-auto px-9 py-6 flex justify-between text-[11px] text-brand-muted border-t border-brand-border/60">
             <span>© 2026 AMANKAN · Bertumbuh dengan dukungan</span>
             <span>Privasi · Pusat bantuan</span>
         </footer>
     </main>
 
 </body>
+
 </html>
