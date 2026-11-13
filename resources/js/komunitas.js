@@ -125,4 +125,28 @@ document.addEventListener('DOMContentLoaded', function () {
             console.log(`Aturan ${this.id}: ${this.checked ? 'aktif' : 'nonaktif'}`);
         });
     });
+
+    // 5. Interaktivitas Formulir Tambah / Edit Komunitas (A18)
+    const inputKapasitas = document.getElementById('kapasitas');
+    const kapasitasKet = document.getElementById('kapasitasKeterangan');
+    if (inputKapasitas && kapasitasKet) {
+        inputKapasitas.addEventListener('input', function () {
+            const val = parseInt(this.value, 10) || 0;
+            const aktif = 24;
+            const sisa = Math.max(0, val - aktif);
+            kapasitasKet.textContent = `${aktif} anggota aktif · ${sisa} tempat tersedia.`;
+        });
+    }
+
+    const formKomunitas = document.getElementById('formKomunitas');
+    if (formKomunitas) {
+        formKomunitas.addEventListener('submit', function (e) {
+            const checkDisclaimer = document.getElementById('checkDisclaimer');
+            if (checkDisclaimer && !checkDisclaimer.checked) {
+                e.preventDefault();
+                alert('Silakan centang pernyataan bahwa deskripsi, agenda, dan aturan tidak memuat data sensitif.');
+                checkDisclaimer.focus();
+            }
+        });
+    }
 });
