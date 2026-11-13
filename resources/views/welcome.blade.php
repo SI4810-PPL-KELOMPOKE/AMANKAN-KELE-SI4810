@@ -590,7 +590,7 @@
                         </p>
 
                         <a
-                            href="{{ url('/login') }}"
+                            href="{{ route('user.bantuan-darurat') }}"
                             class="card-link"
                             aria-label="Akses bantuan darurat"
                         >

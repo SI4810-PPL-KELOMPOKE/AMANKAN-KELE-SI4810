@@ -1,4 +1,17 @@
 {
+  "_rolldown-runtime-DN1TCW_I.js": {
+    "file": "assets/rolldown-runtime-DN1TCW_I.js",
+    "name": "rolldown-runtime"
+  },
+  "resources/css/bantuan-darurat.css": {
+    "file": "assets/bantuan-darurat-B5xNShIX.css",
+    "name": "bantuan-darurat",
+    "names": [
+      "bantuan-darurat.css"
+    ],
+    "src": "resources/css/bantuan-darurat.css",
+    "isEntry": true
+  },
   "resources/css/welcome.css": {
     "file": "assets/welcome-ULuv51mz.css",
     "name": "welcome",
@@ -8,10 +21,22 @@
     "src": "resources/css/welcome.css",
     "isEntry": true
   },
+  "resources/js/bantuan-darurat.js": {
+    "file": "assets/bantuan-darurat-B0gq6cj9.js",
+    "name": "bantuan-darurat",
+    "src": "resources/js/bantuan-darurat.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
   "resources/js/welcome.js": {
-    "file": "assets/welcome-BL8xMGXq.js",
+    "file": "assets/welcome-DJHjH6Ac.js",
     "name": "welcome",
     "src": "resources/js/welcome.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
   }
 }
