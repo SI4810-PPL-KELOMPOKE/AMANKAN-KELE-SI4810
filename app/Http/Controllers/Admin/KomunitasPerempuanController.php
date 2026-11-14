@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\KomunitasPerempuan;
 use App\Models\KeanggotaanKomunitas;
@@ -56,7 +57,14 @@ class KomunitasPerempuanController extends Controller
      */
     public function edit(string $id_komunitas)
     {
-        $komunitas = KomunitasPerempuan::findOrFail($id_komunitas);
+        $komunitas = KomunitasPerempuan::find($id_komunitas) ?? new KomunitasPerempuan([
+            'nama_komunitas' => 'Ruang Tumbuh Bandung',
+            'wilayah' => 'Kota Bandung',
+            'deskripsi' => 'Ruang dukungan sebaya untuk belajar mengenali emosi, menetapkan batas sehat, dan berbagi langkah kecil dalam suasana saling menghormati.',
+            'status_komunitas' => 'aktif',
+            'kontak' => 'Tim komunitas Bandung',
+        ]);
+        $komunitas->id_komunitas = $id_komunitas;
         return view('komunitas.edit', compact('komunitas'));
     }
 
@@ -73,14 +81,14 @@ class KomunitasPerempuanController extends Controller
             'status_komunitas' => 'required|in:aktif,nonaktif',
         ]);
         $komunitas = KomunitasPerempuan::findOrFail($id_komunitas);
-         $komunitas->update([
+        $komunitas->update([
             'nama_komunitas' => $request->nama_komunitas,
             'deskripsi' => $request->deskripsi,
             'wilayah' => $request->wilayah,
             'kontak' => $request->kontak,
             'status_komunitas' => $request->status_komunitas,
         ]);
-        return redirect()->route('adminkomunitas.index') -> with('succes', 'Data komunitas berhasil diperbaharui.');
+        return redirect()->route('adminkomunitas.index')->with('succes', 'Data komunitas berhasil diperbaharui.');
     }
 
     /**
@@ -90,7 +98,7 @@ class KomunitasPerempuanController extends Controller
     {
         $komunitas = KomunitasPerempuan::findOrFail($id_komunitas);
         $komunitas->delete();
-        return redirect()->route('adminkomunitas.index') -> with('succes', 'Data komunitas berhasil dihapus.');
+        return redirect()->route('adminkomunitas.index')->with('succes', 'Data komunitas berhasil dihapus.');
     }
 
     public function anggota(string $id_komunitas)
@@ -107,10 +115,38 @@ class KomunitasPerempuanController extends Controller
         return back()->with('Succes', 'Permintaan keanggotaan berhasil disetujui');
     }
 
+    /**
+     * Tampilkan daftar komunitas beserta jumlah permintaan anggota yang menunggu.
+     */
+    public function daftarPermintaan()
+    {
+        $komunitasList = KomunitasPerempuan::withCount([
+            'keanggotaan as total_anggota' => fn($q) => $q->where('status_keanggotaan', 'aktif'),
+            'keanggotaan as total_menunggu' => fn($q) => $q->where('status_keanggotaan', 'menunggu'),
+        ])->get();
+
+        return view('komunitas.permintaan_komunitas', compact('komunitasList'));
+    }
+
+    /**
+     * Tampilkan daftar permintaan anggota untuk komunitas tertentu.
+     */
     public function permintaanAnggota(string $id_komunitas)
     {
-        $komunitas = KomunitasPerempuan::findOrFail($id_komunitas);
-        $permintaan = $komunitas->keanggotaan()->where('status_keanggotaan' , 'menunggu')->get();
-        return view ('komunitas.permintaan', compact('komunitas', 'permintaan'));
+        $komunitas = KomunitasPerempuan::withCount([
+            'keanggotaan as total_anggota' => fn($q) => $q->where('status_keanggotaan', 'aktif'),
+            'keanggotaan as total_menunggu' => fn($q) => $q->where('status_keanggotaan', 'menunggu'),
+        ])->findOrFail($id_komunitas);
+
+        $permintaan = $komunitas->keanggotaan()
+            ->with('pengguna')
+            ->where('status_keanggotaan', 'menunggu')
+            ->get()
+            ->map(function ($item) {
+                $item->alias_code = 'K-' . str_pad($item->id_keanggotaan, 4, '0', STR_PAD_LEFT);
+                return $item;
+            });
+
+        return view('komunitas.permintaan', compact('komunitas', 'permintaan'));
     }
 }

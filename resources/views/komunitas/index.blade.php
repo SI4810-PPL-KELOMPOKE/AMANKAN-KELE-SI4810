@@ -47,7 +47,7 @@
 
     <!-- SIDEBAR -->
     <aside class="sidebar-admin w-[244px] bg-white border-r border-brand-border flex flex-col gap-7 px-5 py-[30px] shrink-0 min-h-screen sticky top-0 self-start">
-
+        <!-- Logo AMANKAN -->
         <a href="{{ route('home') }}" class="flex items-center gap-2.5">
             <div class="w-[34px] h-[38px] shrink-0">
                 <img src="{{ asset('assets/icons/lambang.svg') }}" alt="Lambang AMANKAN" class="w-full h-full object-contain">
@@ -55,11 +55,13 @@
             <span class="font-bold text-[22px] tracking-[1.4px] text-brand-purple">AMANKAN</span>
         </a>
 
+        <!-- Label Peran Akun -->
         <div class="flex flex-col gap-1 leading-[1.55]">
             <span class="text-[11px] font-normal text-brand-muted tracking-wider">RUANG ADMIN</span>
             <span class="text-[13px] font-semibold text-brand-dark">Pengelola AMANKAN</span>
         </div>
 
+        <!-- Menu Utama & Submenu Navigasi -->
         <nav class="flex flex-col gap-[3px] flex-1 text-[13px]">
 
             <a href="#" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 rounded-[10px] text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
@@ -67,6 +69,7 @@
                 <span>Ringkasan</span>
             </a>
 
+            <!-- Verifikasi Laporan -->
             <div class="flex flex-col gap-0.5">
                 <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted">
                     <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] opacity-70">
@@ -121,8 +124,13 @@
                 <a href="{{ route('adminkomunitas.index') }}" class="bg-brand-purpleLight pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] font-semibold text-brand-purple">
                     Daftar Komunitas
                 </a>
+
                 <a href="{{ route('adminkomunitas.create') }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
                     Tambah Komunitas
+                </a>
+
+                <a href="{{ route('adminkomunitas.permintaan.semua') }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
+                    Permintaan anggota
                 </a>
             </div>
 

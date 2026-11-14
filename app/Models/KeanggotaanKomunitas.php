@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Pengguna;
 
 class KeanggotaanKomunitas extends Model
 {
@@ -21,5 +22,10 @@ class KeanggotaanKomunitas extends Model
     public function komunitas()
     {
         return $this->belongsTo(KomunitasPerempuan::class, 'id_komunitas');
+    }
+
+    public function pengguna()
+    {
+        return $this->belongsTo(Pengguna::class, 'id_pengguna', 'id_pengguna');
     }
 }

@@ -130,8 +130,13 @@
                <a href="{{ route('adminkomunitas.index') }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
                     Daftar Komunitas
                 </a>
+
                 <a href="{{ route('adminkomunitas.create') }}" class="bg-brand-purpleLight pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] font-semibold text-brand-purple">
                     Tambah Komunitas
+                </a>
+
+                <a href="{{ route('adminkomunitas.permintaan.semua') }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
+                    Permintaan anggota
                 </a>
             </div>
 

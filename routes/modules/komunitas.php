@@ -1,17 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\KomunitasPerempuanController;
+use App\Http\Controllers\Admin\KomunitasPerempuanController;
 
 Route::prefix('admin')->name('admin')->group(function () {
     Route::get('/komunitas', [KomunitasPerempuanController::class, 'index'])->name('komunitas.index');
     Route::get('/komunitas/create', [KomunitasPerempuanController::class, 'create'])->name('komunitas.create');
     Route::post('/komunitas', [KomunitasPerempuanController::class, 'store'])->name('komunitas.store');
+    Route::get('/komunitas/permintaan', [KomunitasPerempuanController::class, 'daftarPermintaan'])->name('komunitas.permintaan.semua');
+    Route::patch('/komunitas/keanggotaan/{id_keanggotaan}/setujui', [KomunitasPerempuanController::class, 'statusAnggota'])->name('komunitas.setujuiAnggota');
     Route::get('/komunitas/{id_komunitas}', [KomunitasPerempuanController::class, 'show'])->name('komunitas.show');
     Route::get('/komunitas/{id_komunitas}/edit', [KomunitasPerempuanController::class, 'edit'])->name('komunitas.edit');
     Route::put('/komunitas/{id_komunitas}', [KomunitasPerempuanController::class, 'update'])->name('komunitas.update');
     Route::delete('/komunitas/{id_komunitas}', [KomunitasPerempuanController::class, 'destroy'])->name('komunitas.destroy');
     Route::get('/komunitas/{id_komunitas}/anggota', [KomunitasPerempuanController::class, 'anggota'])->name('komunitas.anggota');
     Route::get('/komunitas/{id_komunitas}/permintaan', [KomunitasPerempuanController::class, 'permintaanAnggota'])->name('komunitas.permintaan');
-    Route::patch('/komunitas/keanggotaan/{id_keanggotaan}/setujui', [KomunitasPerempuanController::class, 'statusAnggota'])->name('komunitas.setujuiAnggota');
 });
