@@ -15,7 +15,7 @@ class LoginAdminController extends Controller
             return redirect()->route('admin.program.index');
         }
 
-        return view('admin.auth.login');
+        return view('auth.login');
     }
 
     // Memproses login admin

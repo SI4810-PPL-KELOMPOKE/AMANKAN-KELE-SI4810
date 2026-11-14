@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ProgramPemberdayaan;
+use App\Models\PendaftaranProgram;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Carbon\Carbon;
 
 class ProgramController extends Controller
@@ -14,15 +16,16 @@ class ProgramController extends Controller
      */
     public function index(Request $request)
     {
-        $query = ProgramPemberdayaan::orderBy('id_program', 'desc');
+        $query = ProgramPemberdayaan::query();
 
-        // Filter pencarian judul atau ID
+        // Filter pencarian judul, ID, fasilitator, atau jenis program
         if ($request->filled('q')) {
-            $search = $request->q;
+            $search = trim($request->q);
             $query->where(function($q) use ($search) {
                 $q->where('nama_program', 'like', "%{$search}%")
                   ->orWhere('id_program', 'like', "%{$search}%")
-                  ->orWhere('fasilitator', 'like', "%{$search}%");
+                  ->orWhere('fasilitator', 'like', "%{$search}%")
+                  ->orWhere('jenis_program', 'like', "%{$search}%");
             });
         }
 
@@ -36,34 +39,23 @@ class ProgramController extends Controller
             $query->whereRaw("DATE_FORMAT(tanggal_mulai, '%Y-%m') = ?", [$request->bulan]);
         }
 
-        $programs = $query->get();
-
-        // Hitung peserta diterima & menunggu per program
-        foreach ($programs as $prog) {
-            if ($prog->status_program === 'draft') {
-                $prog->diterima = 0;
-                $prog->menunggu = 0;
-            } elseif ($prog->status_program === 'selesai') {
-                $prog->diterima = min($prog->kapasitas, 38);
-                $prog->menunggu = 0;
-            } else {
-                $counts = [
-                    2 => ['diterima' => 18, 'menunggu' => 4],
-                    3 => ['diterima' => 32, 'menunggu' => 2],
-                    4 => ['diterima' => 24, 'menunggu' => 7],
-                    6 => ['diterima' => 12, 'menunggu' => 5],
-                    7 => ['diterima' => 8,  'menunggu' => 3],
-                ];
-                $prog->diterima = $counts[$prog->id_program]['diterima'] ?? min($prog->kapasitas, 10);
-                $prog->menunggu = $counts[$prog->id_program]['menunggu'] ?? 2;
+        // Hitung peserta diterima & menunggu per program langsung dari database
+        $query->withCount([
+            'pendaftar as diterima' => function ($q) {
+                $q->where('status_pendaftaran', 'diterima');
+            },
+            'pendaftar as menunggu' => function ($q) {
+                $q->where('status_pendaftaran', 'menunggu');
             }
-        }
+        ]);
 
-        // Hitung total ringkasan kartu
-        $totalPeserta = $programs->sum('diterima');
-        $totalMenunggu = $programs->sum('menunggu');
-        $totalAktif = $programs->whereIn('status_program', ['akan_datang', 'berlangsung'])->count();
-        $totalSelesai = $programs->where('status_program', 'selesai')->count();
+        $query->orderBy('id_program', 'desc');
+
+        // Hitung total ringkasan kartu metrik
+        $totalAktif = ProgramPemberdayaan::whereIn('status_program', ['akan_datang', 'berlangsung'])->count();
+        $totalSelesai = ProgramPemberdayaan::where('status_program', 'selesai')->count();
+        $totalPeserta = PendaftaranProgram::where('status_pendaftaran', 'diterima')->count();
+        $totalMenunggu = PendaftaranProgram::where('status_pendaftaran', 'menunggu')->count();
 
         // Ambil daftar bulan unik
         $rawBulan = ProgramPemberdayaan::selectRaw("DATE_FORMAT(tanggal_mulai, '%Y-%m') as periode, MIN(tanggal_mulai) as min_tgl")
@@ -88,6 +80,8 @@ class ProgramController extends Controller
                 'label' => $label
             ];
         }
+
+        $programs = $query->paginate(10)->withQueryString();
 
         return view('admin.program', compact(
             'programs',
@@ -124,27 +118,35 @@ class ProgramController extends Controller
             'syarat_peserta'     => 'nullable|string',
             'gambar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'tanggal_mulai'      => 'required|date',
-            'tanggal_selesai'    => 'nullable|date',
+            'tanggal_selesai'    => 'nullable|date|after_or_equal:tanggal_mulai',
             'waktu_program'      => 'required|string',
             'metode_program'     => 'required|in:daring,luring',
             'lokasi_program'     => 'nullable|string|max:255',
             'link_webinar'       => 'nullable|string|max:255',
             'kapasitas'          => 'required|integer|min:1',
-            'tenggat_pendaftaran'=> 'required',
+            'tenggat_pendaftaran'=> 'required|date',
             'status_program'     => 'nullable|in:draft,akan_datang,berlangsung,selesai,dibatalkan'
+        ], [
+            'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
+            'kapasitas.min' => 'Kapasitas kuota minimal adalah 1 peserta.',
+            'gambar.max' => 'Ukuran gambar maksimal 2MB.',
         ]);
 
-        $validated['id_admin'] = 1;
-        
+        $validated['id_admin'] = auth('admin')->id() ?? auth()->id() ?? 1;
+
         // Upload Gambar jika ada
         if ($request->hasFile('gambar')) {
             $file = $request->file('gambar');
+            $destPath = public_path('assets/images/programs');
+            if (!File::isDirectory($destPath)) {
+                File::makeDirectory($destPath, 0755, true, true);
+            }
             $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('assets/images/programs'), $filename);
+            $file->move($destPath, $filename);
             $validated['gambar'] = $filename;
         }
 
-        // Parse input text waktu_program
+        // Parsing waktu mulai dan waktu selesai
         $waktu = $validated['waktu_program'];
         if (preg_match_all('/(\d{1,2})[:.](\d{2})/', $waktu, $matches) && count($matches[0]) >= 1) {
             $waktu_mulai = sprintf('%02d:%02d:00', $matches[1][0], $matches[2][0]);
@@ -161,16 +163,64 @@ class ProgramController extends Controller
             $validated['tanggal_selesai'] = $validated['tanggal_mulai'];
         }
 
+        $validated['syarat_peserta'] = $validated['syarat_peserta'] ?? '-';
+
         if ($request->input('action') === 'draft') {
             $validated['status_program'] = 'draft';
         } else {
-            $validated['status_program'] = 'akan_datang';
+            $validated['status_program'] = $validated['status_program'] ?? 'akan_datang';
         }
 
         ProgramPemberdayaan::create($validated);
 
         return redirect()->route('admin.program.index')
-            ->with('success', 'Program berhasil diterbitkan.');
+            ->with('success', 'Program pemberdayaan berhasil diterbitkan.');
+    }
+
+    /**
+     * Tampilan Detail Program (Mendukung AJAX / Modal)
+     */
+    public function show($id)
+    {
+        $program = ProgramPemberdayaan::withCount([
+            'pendaftar as diterima' => function ($q) {
+                $q->where('status_pendaftaran', 'diterima');
+            },
+            'pendaftar as menunggu' => function ($q) {
+                $q->where('status_pendaftaran', 'menunggu');
+            }
+        ])->findOrFail($id);
+
+        if (request()->wantsJson() || request()->ajax()) {
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'id'              => $program->id_program,
+                    'kode'            => $program->kode_program,
+                    'nama'            => $program->nama_program,
+                    'jenis'           => $program->jenis_program,
+                    'fasilitator'     => $program->fasilitator,
+                    'deskripsi'       => $program->deskripsi,
+                    'syarat'          => $program->syarat_peserta ?? 'Tidak ada syarat khusus.',
+                    'gambar'          => $program->gambar_url,
+                    'tanggal'         => $program->tanggal_mulai ? Carbon::parse($program->tanggal_mulai)->translatedFormat('d F Y') : '-',
+                    'tanggal_selesai' => $program->tanggal_selesai ? Carbon::parse($program->tanggal_selesai)->translatedFormat('d F Y') : '-',
+                    'waktu'           => substr($program->waktu_mulai ?? '09:00', 0, 5) . '–' . substr($program->waktu_selesai ?? '12:00', 0, 5) . ' WIB',
+                    'metode'          => ucfirst($program->metode_program),
+                    'lokasi'          => $program->lokasi_program ?? ($program->link_webinar ?? '-'),
+                    'link_webinar'    => $program->link_webinar,
+                    'kapasitas'       => $program->kapasitas,
+                    'diterima'        => $program->diterima,
+                    'menunggu'        => $program->menunggu,
+                    'sisa'            => max(0, $program->kapasitas - $program->diterima),
+                    'tenggat'         => $program->tenggat_pendaftaran ? Carbon::parse($program->tenggat_pendaftaran)->translatedFormat('d F Y, H:i') . ' WIB' : '-',
+                    'status'          => $program->status_program,
+                    'edit_url'        => route('admin.program.edit', $program->id_program),
+                ]
+            ]);
+        }
+
+        return redirect()->route('admin.program.edit', $id);
     }
 
     /**
@@ -178,10 +228,17 @@ class ProgramController extends Controller
      */
     public function edit($id)
     {
-        $program = ProgramPemberdayaan::findOrFail($id);
+        $program = ProgramPemberdayaan::withCount([
+            'pendaftar as diterima' => function ($q) {
+                $q->where('status_pendaftaran', 'diterima');
+            },
+            'pendaftar as menunggu' => function ($q) {
+                $q->where('status_pendaftaran', 'menunggu');
+            }
+        ])->findOrFail($id);
 
-        $diterima = ($program->status_program === 'draft') ? 0 : 18;
-        $menunggu = ($program->status_program === 'draft') ? 0 : 4;
+        $diterima = $program->diterima;
+        $menunggu = $program->menunggu;
         $sisaTempat = max(0, $program->kapasitas - $diterima);
 
         return view('admin.program_edit', compact('program', 'diterima', 'menunggu', 'sisaTempat'));
@@ -194,6 +251,8 @@ class ProgramController extends Controller
     {
         $program = ProgramPemberdayaan::findOrFail($id);
 
+        $diterima = $program->pendaftar()->where('status_pendaftaran', 'diterima')->count();
+
         $validated = $request->validate([
             'nama_program'       => 'required|string|max:150',
             'jenis_program'      => 'required|string|max:100',
@@ -202,21 +261,36 @@ class ProgramController extends Controller
             'syarat_peserta'     => 'nullable|string',
             'gambar'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'tanggal_mulai'      => 'required|date',
-            'tanggal_selesai'    => 'nullable|date',
+            'tanggal_selesai'    => 'nullable|date|after_or_equal:tanggal_mulai',
             'waktu_program'      => 'required|string',
             'metode_program'     => 'required|in:daring,luring',
             'lokasi_program'     => 'nullable|string|max:255',
             'link_webinar'       => 'nullable|string|max:255',
-            'kapasitas'          => 'required|integer|min:1',
-            'tenggat_pendaftaran'=> 'required',
+            'kapasitas'          => "required|integer|min:{$diterima}",
+            'tenggat_pendaftaran'=> 'required|date',
             'status_program'     => 'nullable|in:draft,akan_datang,berlangsung,selesai,dibatalkan'
+        ], [
+            'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
+            'kapasitas.min' => "Kuota kapasitas tidak boleh kurang dari {$diterima} (jumlah peserta yang telah diterima).",
+            'gambar.max' => 'Ukuran gambar maksimal 2MB.',
         ]);
 
-        // Upload Gambar jika ada
+        // Upload Gambar baru dan hapus gambar lama dari disk
         if ($request->hasFile('gambar')) {
+            if ($program->gambar && !str_starts_with($program->gambar, 'http')) {
+                $oldPath = public_path('assets/images/programs/' . $program->gambar);
+                if (File::exists($oldPath)) {
+                    File::delete($oldPath);
+                }
+            }
+
             $file = $request->file('gambar');
+            $destPath = public_path('assets/images/programs');
+            if (!File::isDirectory($destPath)) {
+                File::makeDirectory($destPath, 0755, true, true);
+            }
             $filename = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('assets/images/programs'), $filename);
+            $file->move($destPath, $filename);
             $validated['gambar'] = $filename;
         }
 
@@ -236,6 +310,8 @@ class ProgramController extends Controller
             $validated['tanggal_selesai'] = $validated['tanggal_mulai'];
         }
 
+        $validated['syarat_peserta'] = $validated['syarat_peserta'] ?? '-';
+
         $program->update($validated);
 
         return redirect()->route('admin.program.index')
@@ -244,13 +320,22 @@ class ProgramController extends Controller
 
     /**
      * Hapus Program
+     * Sesuai aturan bisnis UC-14: Program tidak dapat dihapus jika sudah memiliki pendaftar.
      */
     public function destroy($id)
     {
         $program = ProgramPemberdayaan::findOrFail($id);
+
+        $pendaftarCount = $program->pendaftar()->count();
+        if ($pendaftarCount > 0) {
+            return redirect()->route('admin.program.index')
+                ->with('error', "Program '{$program->nama_program}' tidak dapat dihapus karena sudah memiliki {$pendaftarCount} peserta pendaftar terdaftar.");
+        }
+
+        $nama = $program->nama_program;
         $program->delete();
 
         return redirect()->route('admin.program.index')
-            ->with('success', 'Program berhasil dihapus.');
+            ->with('success', "Program '{$nama}' berhasil dihapus.");
     }
 }
