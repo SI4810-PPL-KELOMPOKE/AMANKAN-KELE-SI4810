@@ -82,7 +82,7 @@
             <!-- Dropdown Periode Bulan -->
             <div class="w-52 bg-white border border-brand-border rounded-[8px] px-3.5 py-2.5 relative input-focus">
                 <select name="bulan" onchange="this.form.submit()" class="w-full text-[13px] text-brand-muted bg-transparent focus:outline-none appearance-none pr-6 cursor-pointer">
-                    <option value="all" {{ request('bulan') == 'all' || !request('bulan') ? 'selected' : '' }}>Semua bulan ⌄</option>
+                    <option value="all" {{ request('bulan') == 'all' || !request('bulan') ? 'selected' : '' }}>Semua bulan </option>
                     @foreach($bulanList as $bln)
                         <option value="{{ $bln['value'] }}" {{ request('bulan') == $bln['value'] ? 'selected' : '' }}>
                             {{ $bln['label'] }}
