@@ -67,7 +67,7 @@
 
         <!-- Menu Utama & Submenu Navigasi -->
         <nav class="flex flex-col gap-[3px] flex-1 text-[13px]">
-            <a href="#" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 rounded-[10px] text-brand-muted hover:bg-brand-bg transition-colors">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 rounded-[10px] text-brand-muted hover:bg-brand-bg transition-colors">
                 <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" class="w-[18px] h-[18px] opacity-70" alt="Ringkasan">
                 <span>Ringkasan</span>
             </a>
