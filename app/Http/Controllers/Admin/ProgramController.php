@@ -83,7 +83,7 @@ class ProgramController extends Controller
 
         $programs = $query->paginate(10)->withQueryString();
 
-        return view('admin.program', compact(
+        return view('program.index', compact(
             'programs',
             'totalAktif',
             'totalSelesai',
@@ -102,7 +102,7 @@ class ProgramController extends Controller
         $nextId = $lastProgram ? ($lastProgram->id_program + 1) : 1;
         $nextCode = 'PG-' . str_pad($nextId, 3, '0', STR_PAD_LEFT);
 
-        return view('admin.program_create', compact('nextCode'));
+        return view('program.create', compact('nextCode'));
     }
 
     /**
@@ -241,7 +241,7 @@ class ProgramController extends Controller
         $menunggu = $program->menunggu;
         $sisaTempat = max(0, $program->kapasitas - $diterima);
 
-        return view('admin.program_edit', compact('program', 'diterima', 'menunggu', 'sisaTempat'));
+        return view('program.edit', compact('program', 'diterima', 'menunggu', 'sisaTempat'));
     }
 
     /**
