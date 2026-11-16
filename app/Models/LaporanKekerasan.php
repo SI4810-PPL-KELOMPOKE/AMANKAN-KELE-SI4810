@@ -55,4 +55,13 @@ class LaporanKekerasan extends Model
             'id_laporan'
         );
     }
+     // relasi ke riwayat penanganan admin
+    public function riwayatPenanganan(): HasMany
+    {
+        return $this->hasMany(
+            RiwayatPenanganan::class,
+            'id_laporan',
+            'id_laporan'
+        );
+    }
 }
