@@ -18,3 +18,5 @@ require __DIR__ . '/modules/admin-auth.php';
 
 // Modul Fitur Pelaporan Kekerasan (USR-01)
 require __DIR__ . '/modules/laporan.php';
+//Verifikasi Laporan & Pengelolaan Formulir (ADM-01)
+require __DIR__ . '/modules/admin-laporan.php';
