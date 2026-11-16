@@ -63,7 +63,7 @@ $urutan = $request->get('urutkan', 'terbaru');
         $laporan = LaporanKekerasan::with([
             'pengguna',
             'buktiLaporan',
-            'jawabanLaporan.pertanyaan',
+            'jawabanLaporan.pertanyaanLaporan',
             'riwayatPenanganan.admin',
         ])->findOrFail($id);
         $isAnonim = str_contains(strtolower($laporan->kronologi ?? ''), 'anonim');

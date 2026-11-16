@@ -105,7 +105,7 @@
                         <span class="text-[13px] font-bold text-brand-dark">Informasi tambahan dari formulir</span>
                         @foreach($laporan->jawabanLaporan as $jwb)
                             <div class="bg-brand-bg/60 rounded-xl p-3.5 border border-brand-border/70">
-                                <span class="text-[11px] text-brand-muted block">{{ $jwb->pertanyaan->teks_pertanyaan ?? 'Pertanyaan tambahan' }}</span>
+                                <span class="text-[11px] text-brand-muted block">{{ $jwb->pertanyaanLaporan->teks_pertanyaan ?? 'Pertanyaan tambahan' }}</span>
                                 <span class="text-[13px] font-medium text-brand-dark">{{ $jwb->isi_jawaban ?: '-' }}</span>
                             </div>
                         @endforeach

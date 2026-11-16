@@ -38,4 +38,9 @@ class JawabanLaporan extends Model
             'id_pertanyaan'
         );
     }
+
+    public function pertanyaan(): BelongsTo
+    {
+        return $this->pertanyaanLaporan();
+    }
 }
