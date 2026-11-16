@@ -69,12 +69,12 @@
 
             <!-- Verifikasi Laporan -->
             <div class="flex flex-col gap-0.5">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted">
-                    <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] opacity-70">
+                <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.laporan.*', 'admin.pertanyaan.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
+                    <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.laporan.*', 'admin.pertanyaan.*') ? '' : 'opacity-70' }}">
                     <span>Verifikasi laporan</span>
                 </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar laporan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Pengaturan pertanyaan</a>
+                <a href="{{ route('admin.laporan.index') }}" class="{{ request()->routeIs('admin.laporan.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Daftar laporan</a>
+                <a href="{{ route('admin.pertanyaan.index') }}" class="{{ request()->routeIs('admin.pertanyaan.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Pengaturan pertanyaan</a>
             </div>
 
             <!-- Manajemen Program (Aktif) -->
