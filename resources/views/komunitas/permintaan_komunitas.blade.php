@@ -166,41 +166,39 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main class="flex-1 flex flex-col min-h-screen">
+    <main class="flex-1 flex flex-col min-w-0">
 
         <!-- TOP BAR -->
-        <header class="bg-white border-b border-brand-border px-8 py-4 flex items-center justify-between sticky top-0 z-10">
-            <div class="flex flex-col gap-0.5">
-                <nav class="text-[11px] text-brand-muted" aria-label="Breadcrumb">
-                    <span>Admin</span>
-                    <span class="mx-1">/</span>
-                    <a href="{{ route('adminkomunitas.index') }}" class="hover:text-brand-purple">Komunitas</a>
-                    <span class="mx-1">/</span>
-                    <span class="text-brand-purple font-medium">Permintaan Anggota</span>
-                </nav>
-                <h1 class="text-[18px] font-semibold text-brand-dark leading-tight">Permintaan Anggota</h1>
-            </div>
-            <div class="flex items-center gap-3">
-                <div class="relative">
-                    <img src="{{ asset('assets/icons/search.svg') }}" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-muted" alt="">
-                    <input
-                        id="searchKomunitas"
-                        type="text"
-                        placeholder="Cari komunitas..."
-                        class="pl-9 pr-4 py-2 text-[13px] border border-brand-border rounded-[10px] bg-brand-bg focus:outline-none focus:ring-2 focus:ring-brand-purple/30 w-56"
-                    >
+        <header class="bg-white border-b border-brand-border h-[84px] px-9 flex items-center justify-between shrink-0">
+            <p class="text-[13px] text-brand-muted">Langkah kecil, dukungan berarti.</p>
+
+            <div class="flex items-center gap-4">
+                <button class="w-5 h-5 flex items-center justify-center text-brand-muted hover:text-brand-dark">
+                    <img src="{{ asset('assets/icons/notifikasi.svg') }}" class="w-4 h-4 object-contain">
+                </button>
+
+                <div class="w-px h-6 bg-brand-border"></div>
+
+                <div class="flex items-center gap-2.5 cursor-pointer">
+                    <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple font-semibold text-[12px]">
+                        AD
+                    </div>
+                    <span class="text-[13px] font-semibold text-brand-dark">Admin</span>
+                    <img src="{{ asset('assets/icons/chevron-down.svg') }}" class="w-[15px] h-[15px] opacity-70" alt="Dropdown">
                 </div>
             </div>
         </header>
 
         <!-- PAGE BODY -->
-        <div class="flex-1 px-8 py-6">
-
-            <!-- Info banner -->
-            <div class="mb-5 p-4 bg-brand-purpleLight rounded-[12px] flex items-start gap-3">
-                <img src="{{ asset('assets/icons/info-shield.svg') }}" class="w-5 h-5 mt-0.5 shrink-0" alt="">
-                <p class="text-[13px] text-brand-purple leading-[1.6]">
-                    Pilih komunitas untuk melihat dan mengelola permintaan keanggotaan yang masih menunggu persetujuan.
+        <div class="p-9 flex flex-col gap-[26px]"> 
+              
+        <div class="flex flex-col gap-1.5">
+                <span class="text-[12px] text-brand-muted">Admin / Komunitas </span>
+                <h1 class="text-[30px] font-semibold text-brand-purple tracking-[-0.6px] leading-[1.25]">
+                    Komunitas
+                </h1>
+                <p class="text-[14px] text-brand-muted leading-[1.55]">
+                    Kelola ruang dukungan bersama, tanpa membuka identitas atau kontak anggota.
                 </p>
             </div>
 

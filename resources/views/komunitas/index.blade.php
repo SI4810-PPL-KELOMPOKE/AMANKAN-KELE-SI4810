@@ -196,19 +196,6 @@
                 </p>
             </div>
 
-            <!-- INFORMASI PRIVASI -->
-            <div class="bg-brand-greenLight p-[18px] rounded-[12px] flex items-start gap-3">
-                <div class="w-[22px] h-[22px] shrink-0 mt-0.5">
-                    <img src="{{ asset('assets/icons/info-shield.svg') }}" class="w-full h-full" alt="Info">
-                </div>
-                <div class="flex flex-col gap-1 leading-[1.55]">
-                    <h4 class="text-[14px] font-semibold text-brand-dark">Privasi anggota tetap terjaga</h4>
-                    <p class="text-[13px] text-brand-muted">
-                        Daftar anggota hanya menggunakan alias. Koordinasi melalui platform; nomor telepon, email, dan identitas asli tidak ditampilkan.
-                    </p>
-                </div>
-            </div>
-
             <!-- METRIK -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 

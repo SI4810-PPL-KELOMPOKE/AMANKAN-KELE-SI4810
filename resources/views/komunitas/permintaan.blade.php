@@ -135,7 +135,7 @@
                     Tambah Komunitas
                 </a>
 
-                <a href="{{ route('adminkomunitas.permintaan', $komunitas->id_komunitas ?? 1) }}" class="bg-brand-purpleLight pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] font-semibold text-brand-purple">
+                <a href="{{ route('adminkomunitas.permintaan', $komunitas->id_komunitas ?? 1) }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
                     Permintaan anggota
                 </a>
             </div>
@@ -206,28 +206,13 @@
 
             <!-- Pengantar Halaman -->
             <div class="flex flex-col gap-1.5">
-                <span class="text-[12px] text-brand-muted">Admin / Komunitas / A19</span>
+                <span class="text-[12px] text-brand-muted">Admin / Komunitas</span>
                 <h1 class="text-[30px] font-semibold text-brand-purple tracking-[-0.6px] leading-[1.25]">
                     Permintaan anggota
                 </h1>
                 <p class="text-[14px] text-brand-muted leading-[1.55]">
-                    {{ $komunitas->nama_komunitas ?? 'Ruang Tumbuh Bandung' }} · {{ isset($permintaan) && count($permintaan) > 0 ? count($permintaan) : 3 }} permintaan menunggu · 24 dari 30 tempat terisi.
+                    {{ $komunitas->nama_komunitas ?? 'Ruang Tumbuh Bandung' }} · {{ isset($permintaan) && count($permintaan) > 0 ? count($permintaan) : 3 }} permintaan menunggu 
                 </p>
-            </div>
-
-            <!-- Informasi Pendamping (Tinjau Minat, Bukan Identitas) -->
-            <div class="bg-brand-greenLight p-[18px] rounded-[12px] flex items-start gap-3">
-                <div class="w-[22px] h-[22px] shrink-0 mt-0.5">
-                    <img src="{{ asset('assets/icons/info-shield.svg') }}" class="w-full h-full" alt="Info">
-                </div>
-                <div class="flex flex-col gap-1 leading-[1.55]">
-                    <h4 class="text-[14px] font-semibold text-brand-dark">
-                        Tinjau minat, bukan identitas
-                    </h4>
-                    <p class="text-[13px] text-brand-muted">
-                        Hanya alias, minat, dan tanggal pengajuan ditampilkan. Anggota tidak memuat nomor telepon, email, atau kontak publik.
-                    </p>
-                </div>
             </div>
 
             <!-- Panel Antrean Keanggotaan -->
