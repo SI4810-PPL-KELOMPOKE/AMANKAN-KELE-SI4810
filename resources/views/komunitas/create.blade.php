@@ -216,21 +216,6 @@
                 </p>
             </div>
 
-            <!-- Informasi Pendamping (Bangun Ruang Aman) -->
-            <div class="bg-brand-greenLight p-[18px] rounded-[12px] flex items-start gap-3">
-                <div class="w-[22px] h-[22px] shrink-0 mt-0.5">
-                    <img src="{{ asset('assets/icons/info-shield.svg') }}" class="w-full h-full" alt="Info">
-                </div>
-                <div class="flex flex-col gap-1 leading-[1.55]">
-                    <h4 class="text-[14px] font-semibold text-brand-dark">
-                        Bangun ruang yang aman untuk anggota
-                    </h4>
-                    <p class="text-[13px] text-brand-muted">
-                        Gunakan deskripsi dan agenda umum. Jangan menyertakan identitas, kontak pribadi, atau cerita sensitif anggota.
-                    </p>
-                </div>
-            </div>
-
             <!-- Kolom Konten & Pengaturan (Grid 2 Kolom) -->
             <div class="flex flex-col lg:flex-row gap-6 items-start">
 
