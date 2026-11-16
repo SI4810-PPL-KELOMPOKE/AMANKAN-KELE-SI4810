@@ -62,7 +62,7 @@
 
         <!-- Menu Utama -->
         <nav class="flex flex-col gap-1.5 flex-1 text-[13px]">
-            <a href="#" class="flex items-center gap-2.5 h-[34px] px-3 rounded-lg text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 h-[34px] px-3 rounded-lg text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
                 <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" class="w-[18px] h-[18px] opacity-70">
                 <span>Ringkasan</span>
             </a>
@@ -117,9 +117,23 @@
                 <span>Artikel</span>
             </div>
 
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
-                <img src="{{ asset('assets/icons/heart-handshake.svg') }}" class="w-[18px] h-[18px] opacity-70">
-                <span>Komunitas</span>
+            <!-- Komunitas -->
+            <div class="flex flex-col mt-1">
+                <a href="{{ url('/admin/komunitas') }}" class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
+                    <img src="{{ asset('assets/icons/heart-handshake.svg') }}" class="w-[18px] h-[18px]" alt="Komunitas">
+                    <span>Komunitas</span>
+                </a>
+                <a href="{{ route('adminkomunitas.index') }}" class="{{ request()->routeIs('adminkomunitas.index') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
+                    Daftar Komunitas
+                </a>
+
+                <a href="{{ route('adminkomunitas.create') }}" class="{{ request()->routeIs('adminkomunitas.create') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
+                    Tambah Komunitas
+                </a>
+
+                <a href="{{ route('adminkomunitas.permintaan.semua') }}" class="{{ request()->routeIs('adminkomunitas.permintaan.semua') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
+                    Permintaan anggota
+                </a>
             </div>
 
             <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">

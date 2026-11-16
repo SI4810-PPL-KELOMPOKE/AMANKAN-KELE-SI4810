@@ -14,8 +14,9 @@ class KomunitasPerempuanController extends Controller
      */
     public function index()
     {
-        $komunitas = KomunitasPerempuan::all();
-        return view('komunitas.index', compact('komunitas'));
+    $komunitas = KomunitasPerempuan::with('keanggotaan')->get();
+
+    return view('komunitas.index', compact('komunitas'));
     }
 
     /**

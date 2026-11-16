@@ -64,7 +64,7 @@
         <!-- Menu Utama & Submenu Navigasi -->
         <nav class="flex flex-col gap-[3px] flex-1 text-[13px]">
 
-            <a href="#" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 rounded-[10px] text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 rounded-[10px] text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
                 <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" class="w-[18px] h-[18px] opacity-70" alt="Ringkasan">
                 <span>Ringkasan</span>
             </a>
@@ -194,19 +194,6 @@
                 <p class="text-[14px] text-brand-muted leading-[1.55]">
                     Kelola ruang dukungan bersama, tanpa membuka identitas atau kontak anggota.
                 </p>
-            </div>
-
-            <!-- INFORMASI PRIVASI -->
-            <div class="bg-brand-greenLight p-[18px] rounded-[12px] flex items-start gap-3">
-                <div class="w-[22px] h-[22px] shrink-0 mt-0.5">
-                    <img src="{{ asset('assets/icons/info-shield.svg') }}" class="w-full h-full" alt="Info">
-                </div>
-                <div class="flex flex-col gap-1 leading-[1.55]">
-                    <h4 class="text-[14px] font-semibold text-brand-dark">Privasi anggota tetap terjaga</h4>
-                    <p class="text-[13px] text-brand-muted">
-                        Daftar anggota hanya menggunakan alias. Koordinasi melalui platform; nomor telepon, email, dan identitas asli tidak ditampilkan.
-                    </p>
-                </div>
             </div>
 
             <!-- METRIK -->
