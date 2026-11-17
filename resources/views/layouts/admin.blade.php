@@ -177,7 +177,6 @@
                 </button>
 
                 <div class="w-px h-6 bg-brand-border"></div>
-
                 <div class="flex items-center gap-2.5 cursor-pointer">
                     <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple text-[12px] font-semibold">
                         AD

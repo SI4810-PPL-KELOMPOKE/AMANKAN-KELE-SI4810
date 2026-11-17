@@ -12,7 +12,7 @@ class LoginAdminController extends Controller
     public function showLoginForm()
     {
         if (Auth::guard('admin')->check()) {
-            return redirect()->route('admin.program.index');
+            return redirect()->route('admin.dashboard');
         }
 
         return view('auth.login');
@@ -34,7 +34,7 @@ class LoginAdminController extends Controller
             $request->session()->regenerate();
 
             return redirect()->intended(
-                route('admin.program.index')
+                route('admin.dashboard')
             );
         }
 

@@ -27,15 +27,6 @@
                 <!-- Pemisah -->
                 <div class="bg-[#e7e0e7] h-[24px] w-px shrink-0"></div>
 
-                <!-- Akun User Dropdown Trigger -->
-                <div class="relative">
-                    <button id="profileToggleBtn" type="button" class="flex items-center gap-[10px] hover:opacity-90 transition-opacity focus:outline-none">
-                        <div class="bg-[#f8ebed] flex items-center justify-center rounded-[100px] size-[34px] shrink-0">
-                            <span class="font-semibold text-[#493653] text-[12px]">{{ strtoupper(substr($adminAktif->nama_admin ?? "AD", 0, 2)) }}</span>
-                        </div>
-                        <span class="font-semibold text-[13px] text-[#342c38]">{{ $adminAktif->nama_admin ?? "Admin" }}</span>
-                        <img src="{{ asset('assets/icons/chevron-down.svg') }}" class="w-[15px] h-[15px]" alt="">
-                    </button>
 
                     <!-- Dropdown Menu -->
                     <div id="profileDropdown" class="dropdown-menu hidden absolute right-0 mt-3 w-48 bg-white rounded-xl shadow-lg border border-[#e7e0e7] py-2 z-30">
