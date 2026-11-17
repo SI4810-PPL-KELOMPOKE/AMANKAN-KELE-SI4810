@@ -41,6 +41,12 @@
         {!! file_get_contents(resource_path('css/program.css')) !!}
     </style>
     @stack('styles')
+
+    @vite([
+        'resources/css/admin.css',
+        'resources/js/admin.js'
+    ])
+
 </head>
 <body class="bg-brand-bg font-sans text-brand-dark antialiased min-h-screen flex">
 
