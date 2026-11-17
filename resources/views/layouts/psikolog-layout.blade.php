@@ -38,7 +38,10 @@
         }
     </script>
 
-    <link rel="stylesheet" href="{{ asset('css/dashboard-psikolog.css') }}">
+    <!-- CSS Psikolog (inline dari resources) -->
+    <style>
+        {!! file_get_contents(resource_path('css/dashboard-psikolog.css')) !!}
+    </style>
     @stack('styles')
 </head>
 
