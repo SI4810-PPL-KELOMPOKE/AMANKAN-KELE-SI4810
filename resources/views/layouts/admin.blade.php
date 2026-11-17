@@ -106,9 +106,18 @@
                 <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Kehadiran</a>
             </div>
 
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
-                <img src="{{ asset('assets/icons/calendar-days.svg') }}" class="w-[18px] h-[18px] opacity-70">
-                <span>Jadwal konsultasi</span>
+            <!-- Jadwal konsultasi -->
+            <div class="flex flex-col gap-0.5 mt-1">
+                <a href="{{ route('admin.jadwal.index') }}" class="flex items-center gap-2.5 h-[34px] px-3 rounded-lg {{ request()->routeIs('admin.jadwal.*') ? 'text-brand-purple font-semibold' : 'text-brand-muted hover:bg-brand-bg' }}">
+                    <img src="{{ asset('assets/icons/calendar-days.svg') }}" class="w-[18px] h-[18px] opacity-70">
+                    <span>Jadwal konsultasi</span>
+                </a>
+                <a href="{{ route('admin.jadwal.index') }}" class="{{ request()->routeIs('admin.jadwal.index', 'admin.jadwal.edit') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
+                    Jadwal psikolog
+                </a>
+                <a href="{{ route('admin.jadwal.create') }}" class="{{ request()->routeIs('admin.jadwal.create') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
+                    Tambah jadwal
+                </a>
             </div>
 
             <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
