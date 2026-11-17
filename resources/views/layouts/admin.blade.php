@@ -181,7 +181,7 @@
                     <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple text-[12px] font-semibold">
                         AD
                     </div>
-                    <span class="text-[13px] font-semibold text-brand-dark">Admin</span>
+                    <span class="text-[13px] font-semibold text-brand-dark">Administrator</span>
                     <span class="text-[14px] text-brand-purple">⌄</span>
                 </div>
             </div>
