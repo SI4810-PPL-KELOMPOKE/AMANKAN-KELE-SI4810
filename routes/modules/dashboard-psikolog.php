@@ -1,12 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Psikolog\DashboardController;
+use App\Http\Controllers\Psikolog\DashboardPsikologController;
 
-Route::middleware(['auth', 'role:psikolog'])
-    ->prefix('psikolog')
+Route::prefix('psikolog')
     ->name('psikolog.')
     ->group(function () {
-        
-        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-});
+        Route::get('/dashboard', [DashboardPsikologController::class, 'index'])
+            ->name('dashboard');
+
+        Route::post('/permintaan/{id}/konfirmasi', [DashboardPsikologController::class, 'konfirmasiPermintaan'])
+            ->name('permintaan.konfirmasi');
+
+        Route::post('/catatan/simpan', [DashboardPsikologController::class, 'simpanCatatan'])
+            ->name('catatan.simpan');
+
+        Route::post('/materi/simpan', [DashboardPsikologController::class, 'simpanMateri'])
+            ->name('materi.simpan');
+    });

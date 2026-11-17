@@ -17,3 +17,6 @@ require __DIR__ . '/modules/dashboard.php';
 
 // Modul Fitur Login Admin
 require __DIR__ . '/modules/admin-auth.php';
+
+// Modul Dashboard Psikolog
+require __DIR__ . '/modules/dashboard-psikolog.php';
