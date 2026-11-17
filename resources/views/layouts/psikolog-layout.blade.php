@@ -39,9 +39,10 @@
     </script>
 
     <!-- CSS Psikolog (inline dari resources) -->
-    <style>
-        {!! file_get_contents(resource_path('css/dashboard-psikolog.css')) !!}
-    </style>
+    @vite([
+        'resources/css/dashboard-psikolog.css', 
+        'resources/js/dashboard-psikolog.js'
+    ])
     @stack('styles')
 </head>
 
@@ -238,7 +239,6 @@
 
     </div>
 
-    <script src="{{ asset('js/dashboard-psikolog.js') }}"></script>
     @stack('scripts')
 
 </body>

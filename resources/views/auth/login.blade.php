@@ -8,9 +8,10 @@
     <title>Masuk Akun — AMANKAN</title>
 
     <!-- Stylesheet dari resources/css/login-admin.css -->
-    <style>
-        {!! file_get_contents(resource_path('css/login-admin.css')) !!}
-    </style>
+    @vite([
+        'resources/css/login-admin.css', 
+        'resources/js/login-admin.js'
+    ])
 </head>
 
 <body>
@@ -320,10 +321,6 @@
 
     </div>
 
-    <!-- Script dari resources/js/login-admin.js -->
-    <script>
-        {!! file_get_contents(resource_path('js/login-admin.js')) !!}
-    </script>
 
 </body>
 
