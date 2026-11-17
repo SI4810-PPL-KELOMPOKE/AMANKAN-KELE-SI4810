@@ -1,205 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Komunitas (A18) — AMANKAN</title>
-
-    <!-- Google Font Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS (CDN dengan Konfigurasi Desain AMANKAN) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            purple: '#493653',
-                            purpleLight: '#f0eaf3',
-                            purpleSoft: '#f8ebed',
-                            dark: '#342c38',
-                            muted: '#756c78',
-                            border: '#e7e0e7',
-                            bg: '#faf8f6',
-                            green: '#456754',
-                            greenLight: '#edf3ef',
-                            draft: '#936020',
-                            draftLight: '#f8f0e2'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Asset CSS Modul Komunitas -->
-    <style>
-        {!! file_get_contents(resource_path('css/komunitas.css')) !!}
-    </style>
-</head>
-<body class="bg-brand-bg font-sans text-brand-dark antialiased min-h-screen flex">
-
-    <!-- ==========================================
-         1. SIDEBAR NAVIGASI ADMIN
-    =========================================== -->
-    <aside class="sidebar-admin w-[244px] bg-white border-r border-brand-border flex flex-col gap-7 px-5 py-[30px] shrink-0 min-h-screen sticky top-0 self-start">
-        
-        <!-- Logo AMANKAN -->
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-            <div class="w-[34px] h-[38px] shrink-0">
-                <img src="{{ asset('assets/icons/lambang.svg') }}" alt="Lambang AMANKAN" class="w-full h-full object-contain">
-            </div>
-            <span class="font-bold text-[22px] tracking-[1.4px] text-brand-purple">AMANKAN</span>
-        </a>
-
-        <!-- Label Peran Akun -->
-        <div class="flex flex-col gap-1 leading-[1.55]">
-            <span class="text-[11px] font-normal text-brand-muted tracking-wider">RUANG ADMIN</span>
-            <span class="text-[13px] font-semibold text-brand-dark">Pengelola AMANKAN</span>
-        </div>
-
-        <!-- Menu Utama & Submenu Navigasi -->
-        <nav class="flex flex-col gap-[3px] flex-1 text-[13px]">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 rounded-[10px] text-brand-muted hover:bg-brand-bg transition-colors">
-                <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" class="w-[18px] h-[18px] opacity-70" alt="Ringkasan">
-                <span>Ringkasan</span>
-            </a>
-
-            <!-- Verifikasi Laporan -->
-            <div class="flex flex-col gap-0.5">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted">
-                    <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] opacity-70">
-                    <span>Verifikasi laporan</span>
-                </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar laporan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Pengaturan pertanyaan</a>
-            </div>
-
-            <!-- Manajemen Program -->
-            <div class="flex flex-col mt-1">
-                <a href="{{ route('admin.program.index') }}" class="flex items-center gap-2.5 min-h-[38px] px-3 rounded-[10px] text-brand-muted hover:bg-brand-bg transition-colors">
-                    <img src="{{ asset('assets/icons/sprout.svg') }}" class="w-[18px] h-[18px] opacity-70" alt="Program">
-                    <span>Manajemen program</span>
-                </a>
-                 <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar program</a>
-                 <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Tambah Program</a>
-            </div>
-
-            <!-- Peserta -->
-           <div class="flex flex-col gap-0.5 mt-1">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted">
-                    <img src="{{ asset('assets/icons/users.svg') }}" class="w-[18px] h-[18px] opacity-70">
-                    <span>Peserta</span>
-                </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar peserta</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Detail & keputusan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Kehadiran</a>
-            </div>
-
-            <!-- Jadwal Konsultasi -->
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
-                <img src="{{ asset('assets/icons/calendar-days.svg') }}" class="w-[18px] h-[18px] opacity-70">
-                <span>Jadwal konsultasi</span>
-            </div>
-
-            <!-- Layanan Bantuan -->
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
-                <img src="{{ asset('assets/icons/phone.svg') }}" class="w-[18px] h-[18px] opacity-70">
-                <span>Layanan bantuan</span>
-            </div>
-
-            <!-- Artikel -->
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
-                <img src="{{ asset('assets/icons/book-open.svg') }}" class="w-[18px] h-[18px] opacity-70">
-                <span>Artikel</span>
-            </div>
-
-            <!-- Komunitas (Aktif) -->
-            <div class="flex flex-col mt-1">
-                <a href="{{ url('/admin/komunitas') }}" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 rounded-[10px] text-brand-purple font-semibold">
-                    <img src="{{ asset('assets/icons/heart-handshake.svg') }}" class="w-[18px] h-[18px]" alt="Komunitas">
-                    <span>Komunitas</span>
-                </a>
-               <a href="{{ route('adminkomunitas.index') }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
-                    Daftar Komunitas
-                </a>
-
-                <a href="{{ route('adminkomunitas.create') }}" class="bg-brand-purpleLight pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] font-semibold text-brand-purple">
-                    Tambah Komunitas
-                </a>
-
-                <a href="{{ route('adminkomunitas.permintaan.semua') }}" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple transition-colors">
-                    Permintaan anggota
-                </a>
-            </div>
-
-            <!-- Pengaduan -->
-            <div class="flex flex-col mt-1">
-                <div class="flex items-center gap-2.5 min-h-[38px] px-3 text-brand-muted">
-                    <img src="{{ asset('assets/icons/message-square-warning.svg') }}" class="w-[18px] h-[18px] opacity-70" alt="Pengaduan">
-                    <span>Pengaduan</span>
-                </div>
-            </div>
-
-            <!-- Profil -->
-            <a href="#" class="flex items-center gap-2.5 min-h-[42px] px-3 py-1 mt-1 rounded-[10px] text-brand-muted hover:bg-brand-bg transition-colors">
-                <img src="{{ asset('assets/icons/user-round.svg') }}" class="w-[18px] h-[18px] opacity-70" alt="Profil">
-                <span>Profil</span>
-            </a>
-        </nav>
-
-        <!-- Banner Pengingat Privasi -->
-        <div class="bg-brand-greenLight flex flex-col gap-2.5 p-4 rounded-[12px] text-left">
-            <img src="{{ asset('assets/icons/perlindungan-privasi.svg') }}" class="w-5 h-5" alt="Privasi">
-            <p class="font-semibold text-[12px] text-brand-dark leading-[1.55]">
-                Ruangmu, kendalimu.
-            </p>
-            <p class="font-normal text-[12px] text-brand-muted leading-[1.55]">
-                Identitas anonim dilindungi. Catatan klinis dan jurnal tidak tersedia.
-            </p>
-        </div>
-
-        <!-- Keluar Cepat -->
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5 text-[13px] text-brand-dark hover:text-brand-purple transition-colors pt-2">
-            <img src="{{ asset('assets/icons/log-out.svg') }}" class="w-[18px] h-[18px]" alt="Keluar">
-            <span>Keluar cepat ↗</span>
-        </a>
-    </aside>
-
-    <!-- ==========================================
-         2. AREA KERJA KONTEN UTAMA
-    =========================================== -->
-    <main class="flex-1 flex flex-col min-w-0">
-
-        <!-- Bilah Akun Atas (Header Bar) -->
-        <header class="bg-white border-b border-brand-border h-[84px] px-9 flex items-center justify-between shrink-0">
-            <p class="text-[13px] text-brand-muted">
-                Langkah kecil, dukungan berarti.
-            </p>
-
-            <div class="flex items-center gap-4">
-                <button class="w-5 h-5 flex items-center justify-center text-brand-muted hover:text-brand-dark">
-                    <img src="{{ asset('assets/icons/notifikasi.svg') }}" class="w-4 h-4 object-contain">
-                </button>
-
-                <div class="w-px h-6 bg-brand-border"></div>
-
-                <div class="flex items-center gap-2.5 cursor-pointer">
-                    <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple font-semibold text-[12px]">
-                        AD
-                    </div>
-                    <span class="text-[13px] font-semibold text-brand-dark">Admin</span>
-                    <img src="{{ asset('assets/icons/chevron-down.svg') }}" class="w-[15px] h-[15px] opacity-70" alt="Dropdown">
-                </div>
-            </div>
-        </header>
+@extends('layouts.admin')
+@section('title', 'Tambah Komunitas')
+@section('content')
 
         <!-- Formulir Tambah Komunitas (A18) -->
         <form action="{{ route('adminkomunitas.store') }}" method="POST" id="formKomunitas" class="p-9 flex flex-col gap-[26px]">
@@ -452,18 +253,16 @@
             </div>
 
         </form>
+@endsection
 
-        <!-- Kaki Aplikasi (Footer) -->
-        <footer class="mt-auto px-9 py-[22px] flex items-center justify-between text-[11px] text-brand-muted">
-            <span>© 2026 AMANKAN · Bertumbuh dengan dukungan</span>
-            <span>Privasi · Pusat bantuan</span>
-        </footer>
-
-    </main>
-
-    <!-- Asset Script JS Interaktif Modul Komunitas -->
-    <script>
-        {!! file_get_contents(resource_path('js/komunitas.js')) !!}
-    </script>
-</body>
-</html>
+@push('styles')
+<style type="text/tailwindcss">
+    .input-control {
+        @apply bg-white border border-brand-border rounded-[10px] px-3.5 py-2.5 text-[14px] text-brand-dark
+               placeholder:text-brand-muted focus:outline-none focus:border-brand-purple focus:ring-2 focus:ring-brand-purpleLight;
+    }
+    .custom-checkbox {
+        @apply w-4 h-4 cursor-pointer accent-[#493653];
+    }
+</style>
+@endpush

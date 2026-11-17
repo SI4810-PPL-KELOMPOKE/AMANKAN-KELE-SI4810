@@ -150,4 +150,21 @@ class KomunitasPerempuanController extends Controller
 
         return view('komunitas.permintaan', compact('komunitas', 'permintaan'));
     }
+
+    public function tolakAnggota(Request $request, $id_keanggotaan)
+{
+    $request->validate([
+        'alasan_penolakan' => 'required|string|max:500',
+        'pilihan_dukungan' => 'nullable|string',
+    ]);
+
+    $anggota = Keanggotaan::findOrFail($id_keanggotaan);
+
+    $anggota->update([
+        'status_keanggotaan' => 'ditolak',   // sesuaikan dengan nilai status di databasemu
+        'alasan_penolakan'   => $request->alasan_penolakan,
+    ]);
+
+    return back()->with('success', 'Permintaan keanggotaan telah ditolak.');
+}
 }

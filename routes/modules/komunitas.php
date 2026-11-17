@@ -9,6 +9,7 @@ Route::prefix('admin')->name('admin')->group(function () {
     Route::post('/komunitas', [KomunitasPerempuanController::class, 'store'])->name('komunitas.store');
     Route::get('/komunitas/permintaan', [KomunitasPerempuanController::class, 'daftarPermintaan'])->name('komunitas.permintaan.semua');
     Route::patch('/komunitas/keanggotaan/{id_keanggotaan}/setujui', [KomunitasPerempuanController::class, 'statusAnggota'])->name('komunitas.setujuiAnggota');
+    Route::patch('/komunitas/keanggotaan/{id_keanggotaan}/tolak', [KomunitasPerempuanController::class, 'tolakAnggota'])->name('komunitas.tolakAnggota');
     Route::get('/komunitas/{id_komunitas}', [KomunitasPerempuanController::class, 'show'])->name('komunitas.show');
     Route::get('/komunitas/{id_komunitas}/edit', [KomunitasPerempuanController::class, 'edit'])->name('komunitas.edit');
     Route::put('/komunitas/{id_komunitas}', [KomunitasPerempuanController::class, 'update'])->name('komunitas.update');
