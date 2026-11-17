@@ -76,8 +76,8 @@
                     <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] opacity-70">
                     <span>Verifikasi laporan</span>
                 </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar laporan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Pengaturan pertanyaan</a>
+                <a href="{{ route('admin.laporan.index') }}" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg hover:text-brand-purple">Daftar laporan</a>
+                <a href="{{ route('admin.pertanyaan.index') }}" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg hover:text-brand-purple">Pengaturan pertanyaan</a>
             </div>
 
             <!-- Manajemen Program -->
@@ -375,7 +375,7 @@
                     <h2 class="font-semibold text-[21px] leading-[1.25] tracking-[-0.6px] text-[#493653]">
                         Antrean laporan terbaru
                     </h2>
-                    <a href="#" class="bg-white border border-[#e7e0e7] px-[15px] py-[8px] rounded-[12px] text-[13px] font-semibold text-[#493653] hover:bg-[#faf8f6] transition-colors">
+                    <a href="{{ route('admin.laporan.index') }}" class="bg-white border border-[#e7e0e7] px-[15px] py-[8px] rounded-[12px] text-[13px] font-semibold text-[#493653] hover:bg-[#faf8f6] transition-colors">
                         Semua laporan
                     </a>
                 </div>
@@ -403,7 +403,7 @@
                                 <span class="badge-status {{ $laporan->kelas_status }}">{{ $laporan->label_status }}</span>
                             </div>
                             <div class="flex-1">
-                                <a href="#" class="font-semibold text-[13px] text-[#342c38] hover:text-[#493653]">Detail →</a>
+                                <a href="{{ route('admin.laporan.show', $laporan->id_laporan) }}" class="font-semibold text-[13px] text-[#342c38] hover:text-[#493653]">Detail →</a>
                             </div>
                         </div>
                     @empty

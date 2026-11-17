@@ -74,13 +74,14 @@
                     <span>Verifikasi laporan</span>
                 </div>
                 <a href="{{ route('admin.laporan.index') }}" class="{{ request()->routeIs('admin.laporan.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Daftar laporan</a>
-                <a href="{{ route('admin.pertanyaan.index') }}" class="{{ request()->routeIs('admin.pertanyaan.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Pengaturan pertanyaan</a>
+                <a href="{{ route('admin.pertanyaan.index') }}" class="{{ request()->routeIs('admin.pertanyaan.index') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Pengaturan pertanyaan</a>
+                <a href="{{ route('admin.pertanyaan.create') }}" class="{{ request()->routeIs('admin.pertanyaan.create', 'admin.pertanyaan.edit') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Tambah/edit pertanyaan</a>
             </div>
 
-            <!-- Manajemen Program (Aktif) -->
+            <!-- Manajemen Program -->
             <div class="flex flex-col gap-0.5 mt-1">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-purple font-medium">
-                    <img src="{{ asset('assets/icons/sprout.svg') }}" class="w-[18px] h-[18px]">
+                <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.program.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
+                    <img src="{{ asset('assets/icons/sprout.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.program.*') ? '' : 'opacity-70' }}">
                     <span>Manajemen program</span>
                 </div>
                 <a href="{{ route('admin.program.index') }}" class="{{ request()->routeIs('admin.program.index') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
@@ -168,6 +169,8 @@
             <p class="text-[13px] text-brand-muted">Langkah kecil, dukungan berarti.</p>
 
             <div class="flex items-center gap-4">
+                <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">Data contoh</span>
+
                 <button class="w-5 h-5 flex items-center justify-center text-brand-muted hover:text-brand-dark">
                     <img src="{{ asset('assets/icons/notifikasi.svg') }}" class="w-4 h-4 object-contain">
                 </button>

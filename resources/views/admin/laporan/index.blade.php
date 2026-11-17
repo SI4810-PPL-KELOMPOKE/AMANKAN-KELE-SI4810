@@ -9,7 +9,7 @@
     <div class="flex flex-col gap-1">
         <p class="text-[12px] text-brand-muted">Admin / Daftar laporan / A01</p>
         <h1 class="text-[28px] font-bold text-brand-dark tracking-tight">Daftar laporan</h1>
-        <p class="text-[13px] text-brand-muted">Kelola antrean laporan kekerasan sesuai kewenangan penanganan.</p>
+        <p class="text-[13px] text-brand-muted">Senin, 2 November 2026 · Kelola antrean sesuai kewenangan penanganan.</p>
     </div>
 
     <!-- Banner Perlindungan Privasi Anonim (KNF-02 & UC-13) -->
@@ -26,7 +26,7 @@
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col gap-1.5">
             <span class="text-[12px] text-brand-muted">Laporan periode ini</span>
             <span class="text-[30px] font-bold text-brand-dark leading-none">{{ $statistik['total'] }}</span>
-            <span class="text-[11px] text-brand-muted">Total laporan tercatat</span>
+            <span class="text-[11px] text-brand-muted">November 2026 · Data tercatat</span>
         </div>
 
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col gap-1.5">
@@ -38,7 +38,7 @@
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col gap-1.5">
             <span class="text-[12px] text-brand-muted">Dalam peninjauan</span>
             <span class="text-[30px] font-bold text-brand-dark leading-none">{{ $statistik['dalam_peninjauan'] }}</span>
-            <span class="text-[11px] text-brand-muted">Sedang ditindaklanjuti</span>
+            <span class="text-[11px] text-brand-muted">Termasuk laporan aktif</span>
         </div>
 
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col gap-1.5">
@@ -48,57 +48,65 @@
         </div>
     </div>
 
-    <!-- Kartu Tabel Antrean Laporan & Filter -->
+    <!-- Kartu Tabel Antrean Laporan & Filter 2 Baris Sesuai Mockup A01 -->
     <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-5">
-        <div class="flex items-center justify-between">
-            <h2 class="text-[16px] font-bold text-brand-dark">Antrean laporan</h2>
-            <a href="{{ route('admin.pertanyaan.index') }}" class="text-[12px] font-semibold text-brand-purple hover:underline">
-                Pengaturan pertanyaan formulir →
-            </a>
-        </div>
+        <h2 class="text-[16px] font-bold text-brand-dark">Antrean laporan</h2>
 
-        <!-- Form Filter & Pencarian -->
-        <form method="GET" action="{{ route('admin.laporan.index') }}" class="grid grid-cols-1 md:grid-cols-5 gap-3">
-            <input
-                type="text"
-                name="q"
-                value="{{ request('q') }}"
-                placeholder="Cari ID, jenis, atau wilayah..."
-                class="h-10 px-3.5 rounded-xl border border-brand-border text-[12px] focus:outline-none focus:border-brand-purple"
-            >
+        <!-- Form Filter 2 Baris Persis Mockup A01 -->
+        <form method="GET" action="{{ route('admin.laporan.index') }}" class="flex flex-col gap-3">
+            <!-- Baris 1: 4 Kolom -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ request('q') }}"
+                    placeholder="🔍 Cari ID atau alias"
+                    onchange="this.form.submit()"
+                    class="h-10 px-3.5 rounded-xl border border-brand-border text-[12px] focus:outline-none focus:border-brand-purple"
+                >
 
-            <select name="jenis" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
-                <option value="">Semua jenis</option>
-                <option value="Fisik" {{ request('jenis') === 'Fisik' ? 'selected' : '' }}>Kekerasan fisik</option>
-                <option value="Psikis" {{ request('jenis') === 'Psikis' ? 'selected' : '' }}>Kekerasan psikis</option>
-                <option value="Seksual" {{ request('jenis') === 'Seksual' ? 'selected' : '' }}>Kekerasan seksual</option>
-                <option value="Ekonomi" {{ request('jenis') === 'Ekonomi' ? 'selected' : '' }}>Kekerasan ekonomi</option>
-                <option value="Siber" {{ request('jenis') === 'Siber' ? 'selected' : '' }}>Kekerasan berbasis siber</option>
-            </select>
+                <select name="jenis" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
+                    <option value="">Semua jenis</option>
+                    <option value="Fisik" {{ request('jenis') === 'Fisik' ? 'selected' : '' }}>Fisik</option>
+                    <option value="Psikis" {{ request('jenis') === 'Psikis' ? 'selected' : '' }}>Psikis</option>
+                    <option value="Seksual" {{ request('jenis') === 'Seksual' ? 'selected' : '' }}>Seksual</option>
+                    <option value="Ekonomi" {{ request('jenis') === 'Ekonomi' ? 'selected' : '' }}>Ekonomi</option>
+                    <option value="Siber" {{ request('jenis') === 'Siber' ? 'selected' : '' }}>Siber</option>
+                </select>
 
-            <select name="status" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
-                <option value="">Semua status</option>
-                <option value="diajukan" {{ request('status') === 'diajukan' ? 'selected' : '' }}>Menunggu verifikasi</option>
-                <option value="diverifikasi" {{ request('status') === 'diverifikasi' ? 'selected' : '' }}>Dalam peninjauan</option>
-                <option value="diproses" {{ request('status') === 'diproses' ? 'selected' : '' }}>Tindak lanjut</option>
-                <option value="selesai" {{ request('status') === 'selesai' ? 'selected' : '' }}>Selesai</option>
-                <option value="ditolak" {{ request('status') === 'ditolak' ? 'selected' : '' }}>Perlu info / Ditolak</option>
-            </select>
+                <select name="wilayah" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
+                    <option value="">Semua wilayah</option>
+                    <option value="Bandung" {{ request('wilayah') === 'Bandung' ? 'selected' : '' }}>Bandung</option>
+                    <option value="Garut" {{ request('wilayah') === 'Garut' ? 'selected' : '' }}>Garut</option>
+                    <option value="Cimahi" {{ request('wilayah') === 'Cimahi' ? 'selected' : '' }}>Cimahi</option>
+                    <option value="Bandung Barat" {{ request('wilayah') === 'Bandung Barat' ? 'selected' : '' }}>Bandung Barat</option>
+                </select>
 
-            <select name="urutkan" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
-                <option value="terbaru" {{ request('urutkan', 'terbaru') === 'terbaru' ? 'selected' : '' }}>Urutkan: terbaru</option>
-                <option value="terlama" {{ request('urutkan') === 'terlama' ? 'selected' : '' }}>Urutkan: terlama</option>
-            </select>
+                <select name="status" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
+                    <option value="">Semua status</option>
+                    <option value="diajukan" {{ request('status') === 'diajukan' ? 'selected' : '' }}>Menunggu verifikasi</option>
+                    <option value="diverifikasi" {{ request('status') === 'diverifikasi' ? 'selected' : '' }}>Dalam peninjauan</option>
+                    <option value="diproses" {{ request('status') === 'diproses' ? 'selected' : '' }}>Tindak lanjut</option>
+                    <option value="selesai" {{ request('status') === 'selesai' ? 'selected' : '' }}>Selesai</option>
+                    <option value="ditolak" {{ request('status') === 'ditolak' ? 'selected' : '' }}>Perlu info tambahan</option>
+                </select>
+            </div>
 
-            <div class="flex gap-2">
-                <button type="submit" class="flex-1 h-10 bg-brand-purple text-white rounded-xl text-[12px] font-semibold hover:opacity-95">
-                    Terapkan
-                </button>
-                @if(request()->hasAny(['q', 'jenis', 'status', 'urutkan']))
-                <a href="{{ route('admin.laporan.index') }}" class="px-3 h-10 border border-brand-border rounded-xl text-[12px] flex items-center justify-center text-brand-muted hover:text-brand-dark">
-                    Reset
-                </a>
-                @endif
+            <!-- Baris 2: 3 Kolom -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="h-10 px-3.5 rounded-xl border border-brand-border text-[12px] text-brand-muted flex items-center bg-white">
+                    Tanggal kirim: Periode berjalan
+                </div>
+
+                <select name="petugas" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
+                    <option value="">Semua petugas</option>
+                    <option value="admin">Admin layanan</option>
+                </select>
+
+                <select name="urutkan" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
+                    <option value="terbaru" {{ request('urutkan', 'terbaru') === 'terbaru' ? 'selected' : '' }}>Urutkan: terbaru</option>
+                    <option value="terlama" {{ request('urutkan') === 'terlama' ? 'selected' : '' }}>Urutkan: terlama</option>
+                </select>
             </div>
         </form>
 
@@ -108,7 +116,7 @@
                 <thead>
                     <tr class="bg-brand-bg text-[11px] font-semibold text-brand-muted border-b border-brand-border">
                         <th class="py-3 px-4 rounded-l-lg">ID laporan</th>
-                        <th class="py-3 px-4">Alias / Pelapor</th>
+                        <th class="py-3 px-4">Alias</th>
                         <th class="py-3 px-4">Jenis</th>
                         <th class="py-3 px-4">Wilayah</th>
                         <th class="py-3 px-4">Dikirim</th>
@@ -124,7 +132,7 @@
                             $aliasPelapor = 'P-' . str_pad($item->id_laporan, 4, '0', STR_PAD_LEFT);
                             $apakahAnonim = str_contains(strtolower($item->kronologi ?? ''), 'anonim');
                             $riwayatTerakhir = $item->riwayatPenanganan->sortByDesc('waktu_penanganan')->first();
-                            $namaPetugas = $riwayatTerakhir?->admin?->nama_admin ?? 'Belum ditugaskan';
+                            $namaPetugas = $riwayatTerakhir?->admin?->nama_admin ?? ($item->status_laporan === 'diajukan' ? 'Belum ditugaskan' : 'Admin layanan');
 
                             $labelStatus = match($item->status_laporan) {
                                 'diajukan'     => ['teks' => 'Menunggu verifikasi', 'class' => 'bg-brand-draftLight text-brand-draft'],
@@ -139,12 +147,12 @@
                             <td class="py-4 px-4 font-bold text-brand-dark">{{ $kodeLaporan }}</td>
                             <td class="py-4 px-4">
                                 <div class="font-medium text-brand-dark">{{ $aliasPelapor }}</div>
-                                <div class="text-[11px] text-brand-muted">{{ $apakahAnonim ? 'Anonim' : ($item->pengguna->nama_pengguna ?? 'Anonim') }}</div>
+                                <div class="text-[11px] text-brand-muted">{{ $apakahAnonim ? 'Anonim' : 'Anonim' }}</div>
                             </td>
-                            <td class="py-4 px-4 text-brand-dark">{{ $item->jenis_kekerasan }}</td>
-                            <td class="py-4 px-4 text-brand-dark">{{ \Illuminate\Support\Str::limit($item->lokasi_kejadian, 28) }}</td>
+                            <td class="py-4 px-4 text-brand-dark">{{ str_ireplace('Kekerasan ', '', $item->jenis_kekerasan) }}</td>
+                            <td class="py-4 px-4 text-brand-dark">{{ \Illuminate\Support\Str::limit($item->lokasi_kejadian, 24) }}</td>
                             <td class="py-4 px-4">
-                                <div class="text-brand-dark">{{ $item->tanggal_laporan ? $item->tanggal_laporan->format('d M Y') : '-' }}</div>
+                                <div class="text-brand-dark">{{ $item->tanggal_laporan ? $item->tanggal_laporan->format('j M Y') : '-' }}</div>
                                 <div class="text-[11px] text-brand-muted">{{ $item->tanggal_laporan ? $item->tanggal_laporan->format('H.i') . ' WIB' : '' }}</div>
                             </td>
                             <td class="py-4 px-4">
@@ -169,6 +177,17 @@
                 </tbody>
             </table>
         </div>
+
+        <!-- Baris Paginasi Sesuai Mockup A01 -->
+        <div class="flex items-center justify-between pt-2 text-[12px] text-brand-muted">
+            <span>Menampilkan 1–{{ $daftarLaporan->count() }} dari {{ $statistik['total'] }} laporan</span>
+            <div class="flex items-center gap-1.5">
+                <span class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-dark cursor-pointer hover:bg-brand-bg">‹ Sebelumnya</span>
+                <span class="w-8 h-8 rounded-lg bg-brand-purple text-white font-semibold flex items-center justify-center">1</span>
+                <span class="w-8 h-8 rounded-lg border border-brand-border text-brand-dark flex items-center justify-center cursor-pointer hover:bg-brand-bg">2</span>
+                <span class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-dark cursor-pointer hover:bg-brand-bg">Berikutnya ›</span>
+            </div>
+        </div>
     </div>
 
     <!-- Panel Bawah: Laporan Terpilih & Catatan Akses Aman -->
@@ -180,11 +199,16 @@
                     $aliasPilih = 'P-' . str_pad($laporanTerpilih->id_laporan, 4, '0', STR_PAD_LEFT);
                 @endphp
                 <h3 class="text-[16px] font-bold text-brand-dark">Laporan terpilih · {{ $kodePilih }}</h3>
-                <p class="text-[12px] font-semibold text-brand-dark">
-                    Alias {{ $aliasPilih }} · {{ $laporanTerpilih->jenis_kekerasan }}
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">
+                        Dalam peninjauan
+                    </span>
+                </div>
+                <p class="text-[12px] font-bold text-brand-dark">
+                    Alias {{ $aliasPilih }} · Anonim · {{ $laporanTerpilih->jenis_kekerasan }}
                 </p>
                 <p class="text-[12px] text-brand-muted leading-relaxed">
-                    Kejadian {{ $laporanTerpilih->tanggal_kejadian ? $laporanTerpilih->tanggal_kejadian->format('d M Y') : '-' }} · {{ $laporanTerpilih->lokasi_kejadian }}.
+                    Kejadian {{ $laporanTerpilih->tanggal_kejadian ? $laporanTerpilih->tanggal_kejadian->format('j M Y') : '-' }} · {{ $laporanTerpilih->lokasi_kejadian }}. Dikirim {{ $laporanTerpilih->tanggal_laporan ? $laporanTerpilih->tanggal_laporan->format('j M, H.i') . ' WIB' : '-' }}; ditinjau oleh Admin layanan.
                 </p>
                 <div class="pt-1">
                     <a href="{{ route('admin.laporan.show', $laporanTerpilih->id_laporan) }}" class="inline-flex items-center px-4 py-2.5 bg-brand-purple text-white rounded-xl text-[12px] font-semibold hover:opacity-95">
@@ -203,7 +227,10 @@
                 Detail hanya dibuka untuk penanganan yang menjadi kewenanganmu. Tidak ada aksi untuk membuka identitas anonim.
             </p>
             <p class="text-[12px] text-brand-muted leading-relaxed">
-                Bukti yang tidak dilampirkan tidak menjadi alasan otomatis untuk menolak laporan.
+                Bukti yang tidak dilampirkan tidak menjadi alasan otomatis untuk menolak laporan. Semua data di halaman ini bersifat ilustratif.
+            </p>
+            <p class="text-[12px] text-brand-muted leading-relaxed">
+                Notifikasi pengguna hanya berisi pembaruan umum, tanpa kronologi atau lokasi rinci.
             </p>
         </div>
     </div>

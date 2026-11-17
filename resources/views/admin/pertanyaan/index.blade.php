@@ -3,7 +3,7 @@
 @section('title', 'Pengaturan Pertanyaan Laporan')
 
 @section('content')
-<div class="px-9 py-7 flex flex-col gap-6">
+<div class="px-9 py-7 flex flex-col gap-6 relative">
 
     <!-- Header Halaman -->
     <div class="flex flex-col gap-1">
@@ -21,24 +21,23 @@
         </div>
     </div>
 
-    <!-- Kartu Struktur Formulir -->
+    <!-- Kartu Struktur Formulir · Versi 3 (Sesuai Mockup A02) -->
     <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <h2 class="text-[16px] font-bold text-brand-dark">Struktur formulir pelaporan</h2>
-                <span class="px-3 py-1 rounded-full bg-brand-draftLight text-brand-draft text-[11px] font-semibold">
-                    {{ $daftarPertanyaan->where('status_aktif', true)->count() }} pertanyaan tambahan aktif
-                </span>
-            </div>
+        <h2 class="text-[16px] font-bold text-brand-dark">Struktur formulir · Versi 3</h2>
 
-            <div class="flex items-center gap-2.5">
-                <a href="{{ route('admin.pertanyaan.create') }}" class="px-4 py-2.5 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95">
-                    + Tambah pertanyaan
-                </a>
-                <a href="{{ route('laporan.create') }}" target="_blank" class="px-4 py-2.5 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg">
-                    Pratinjau formulir ↗
-                </a>
-            </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3.5 py-2 rounded-full bg-brand-draftLight text-brand-draft text-[11px] font-semibold">
+                Draf perubahan
+            </span>
+            <a href="{{ route('admin.pertanyaan.create') }}" class="px-4 py-2 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95">
+                + Tambah pertanyaan
+            </a>
+            <a href="{{ route('laporan.create') }}" target="_blank" class="px-4 py-2 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg">
+                Pratinjau formulir
+            </a>
+            <button type="button" onclick="document.getElementById('modalPublikasi').classList.remove('hidden')" class="px-4 py-2 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg">
+                Publikasikan
+            </button>
         </div>
 
         <div class="overflow-x-auto">
@@ -49,12 +48,10 @@
                         <th class="py-3 px-4">Label pertanyaan</th>
                         <th class="py-3 px-4">Tipe jawaban</th>
                         <th class="py-3 px-4">Ketentuan</th>
-                        <th class="py-3 px-4">Status</th>
                         <th class="py-3 px-4 rounded-r-lg">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-brand-border text-[13px]">
-                    <!-- 6 Field Inti Laporan (Terkunci sesuai Mockup A02 & A03) -->
                     @php
                         $fieldInti = [
                             ['urutan' => '01', 'label' => 'Jenis kekerasan', 'tipe' => 'Pilihan tunggal', 'ketentuan' => 'Wajib · Inti'],
@@ -66,30 +63,26 @@
                         ];
                     @endphp
                     @foreach($fieldInti as $inti)
-                        <tr class="bg-brand-bg/30">
+                        <tr>
                             <td class="py-3.5 px-4 font-bold text-brand-dark">↕ {{ $inti['urutan'] }}</td>
-                            <td class="py-3.5 px-4 font-medium text-brand-dark">{{ $inti['label'] }}</td>
-                            <td class="py-3.5 px-4 text-brand-muted">{{ $inti['tipe'] }}</td>
+                            <td class="py-3.5 px-4 text-brand-dark">{{ $inti['label'] }}</td>
+                            <td class="py-3.5 px-4 text-brand-dark">{{ $inti['tipe'] }}</td>
                             <td class="py-3.5 px-4">
                                 <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">
                                     {{ $inti['ketentuan'] }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4">
-                                <span class="px-2.5 py-1 rounded-full bg-brand-greenLight text-brand-green text-[11px] font-semibold">Aktif</span>
-                            </td>
-                            <td class="py-3.5 px-4 text-[12px] text-brand-muted">Terkunci</td>
+                            <td class="py-3.5 px-4 font-semibold text-brand-dark">Edit →</td>
                         </tr>
                     @endforeach
 
-                    <!-- Daftar Pertanyaan Tambahan dari Database (pertanyaan_laporan) -->
                     @foreach($daftarPertanyaan as $q)
                         @php
                             $labelTipe = match($q->tipe_isian) {
                                 'teks'          => 'Teks singkat',
-                                'paragraf'      => 'Teks panjang / Paragraf',
-                                'pilihan_ganda' => 'Pilihan tunggal (Radio/Select)',
-                                'checkbox'      => 'Pilihan jamak (Checkbox)',
+                                'paragraf'      => 'Teks panjang',
+                                'pilihan_ganda' => 'Pilihan tunggal',
+                                'checkbox'      => 'Pilihan jamak',
                                 'tanggal'       => 'Tanggal',
                                 'angka'         => 'Angka',
                                 default         => ucfirst($q->tipe_isian),
@@ -97,21 +90,12 @@
                         @endphp
                         <tr class="hover:bg-brand-bg/50 transition-colors">
                             <td class="py-4 px-4 font-bold text-brand-dark">↕ {{ str_pad($q->urutan, 2, '0', STR_PAD_LEFT) }}</td>
-                            <td class="py-4 px-4 font-medium text-brand-dark">{{ $q->teks_pertanyaan }}</td>
+                            <td class="py-4 px-4 text-brand-dark">{{ $q->teks_pertanyaan }}</td>
                             <td class="py-4 px-4 text-brand-dark">{{ $labelTipe }}</td>
                             <td class="py-4 px-4">
-                                <span class="px-3 py-1 rounded-full text-[11px] font-semibold {{ $q->wajib_diisi ? 'bg-brand-purpleLight text-brand-purple' : 'bg-gray-100 text-brand-muted' }}">
+                                <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">
                                     {{ $q->wajib_diisi ? 'Wajib diisi' : 'Opsional' }}
                                 </span>
-                            </td>
-                            <td class="py-4 px-4">
-                                <form method="POST" action="{{ route('admin.pertanyaan.toggle', $q->id_pertanyaan) }}" class="inline">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="px-2.5 py-1 rounded-full text-[11px] font-semibold {{ $q->status_aktif ? 'bg-brand-greenLight text-brand-green' : 'bg-gray-100 text-brand-muted' }}">
-                                        {{ $q->status_aktif ? 'Aktif' : 'Nonaktif' }}
-                                    </button>
-                                </form>
                             </td>
                             <td class="py-4 px-4">
                                 <div class="flex items-center gap-3">
@@ -134,11 +118,11 @@
         </div>
 
         <p class="text-[11px] text-brand-muted">
-            6 field inti tetap tersedia. Bukti selalu opsional; pilihan anonim dan perlindungan identitas tidak dapat dinonaktifkan.
+            Gunakan kontrol ↕ untuk mengatur urutan. Pengubahan label atau penambahan pertanyaan berlaku untuk laporan baru.
         </p>
     </div>
 
-    <!-- Panel Bawah: Pratinjau Formulir Pelapor -->
+    <!-- Panel Bawah: Pratinjau Formulir Pelapor & Status Publikasi -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
             <h3 class="text-[16px] font-bold text-brand-dark">Pratinjau formulir pelapor</h3>
@@ -154,8 +138,9 @@
                 <div>
                     <label class="text-[12px] font-semibold text-brand-dark block mb-1">Bukti pendukung · opsional</label>
                     <div class="h-10 px-3.5 rounded-xl border border-brand-border bg-brand-bg flex items-center text-[12px] text-brand-muted">
-                        + Pilih berkas (Kamu tetap dapat melapor tanpa bukti)
+                        + Pilih berkas
                     </div>
+                    <span class="text-[11px] text-brand-muted mt-1 block">Kamu tetap dapat melapor tanpa bukti.</span>
                 </div>
 
                 <div>
@@ -171,11 +156,45 @@
         <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-3">
             <h3 class="text-[16px] font-bold text-brand-dark">Status publikasi formulir</h3>
             <p class="text-[12px] text-brand-muted leading-relaxed">
-                Setiap pertanyaan tambahan yang berstatus <strong>Aktif</strong> akan otomatis tampil pada langkah ke-3 formulir pelaporan kekerasan pengguna.
+                Perubahan struktur formulir hanya diterapkan pada laporan baru yang dikirim setelah dipublikasikan.
             </p>
-            <div class="bg-brand-greenLight border border-[#d6e4da] rounded-xl p-4 mt-auto">
-                <p class="text-[12px] font-semibold text-brand-dark">Sinkron dengan Formulir Pengguna</p>
-                <p class="text-[11px] text-brand-muted mt-0.5">Jawaban dan laporan yang sudah dikirim sebelumnya tetap aman dan tidak berubah.</p>
+            <div class="bg-brand-greenLight border border-[#d6e4da] rounded-xl p-4 mt-auto flex items-start gap-3">
+                <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="w-4 h-4 mt-0.5 shrink-0">
+                <div>
+                    <p class="text-[12px] font-semibold text-brand-dark">Belum dipublikasikan</p>
+                    <p class="text-[11px] text-brand-muted mt-0.5">Draf tersimpan hanya di pengelolaan admin. Klik tombol Publikasikan untuk mengaktifkan versi 3.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Publikasikan Pertanyaan Laporan (Sesuai Mockup A02) -->
+    <div id="modalPublikasi" class="fixed inset-0 bg-black/30 z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-brand-border rounded-2xl shadow-xl max-w-lg w-full p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-[17px] font-bold text-brand-dark">Publikasikan pertanyaan laporan?</h3>
+                <button type="button" onclick="document.getElementById('modalPublikasi').classList.add('hidden')" class="text-brand-muted hover:text-brand-dark text-sm">✕</button>
+            </div>
+
+            <p class="text-[12px] text-brand-muted leading-relaxed">
+                Versi 3 akan digunakan pada laporan baru setelah diterbitkan. Jawaban dan laporan yang sudah dikirim tidak berubah.
+            </p>
+
+            <div class="bg-brand-purpleLight/70 rounded-xl p-4 text-[12px] text-brand-dark leading-relaxed">
+                6 field inti tetap tersedia. Bukti selalu opsional; pilihan anonim dan perlindungan identitas tidak dapat dinonaktifkan.
+            </div>
+
+            <p class="text-[11px] text-brand-muted leading-relaxed">
+                Hasil setelah konfirmasi: versi 3 aktif dan perubahan dicatat atas nama Admin. Tidak mengirim isi laporan dalam notifikasi.
+            </p>
+
+            <div class="flex items-center gap-2.5 pt-1">
+                <button type="button" onclick="document.getElementById('modalPublikasi').classList.add('hidden')" class="px-4 h-10 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg">
+                    Batal
+                </button>
+                <button type="button" onclick="document.getElementById('modalPublikasi').classList.add('hidden')" class="px-5 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95">
+                    Ya, publikasikan
+                </button>
             </div>
         </div>
     </div>
