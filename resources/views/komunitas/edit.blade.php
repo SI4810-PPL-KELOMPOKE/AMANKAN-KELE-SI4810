@@ -40,9 +40,10 @@
     </script>
 
     <!-- Asset CSS Modul Komunitas -->
-    <style>
-        {!! file_get_contents(resource_path('css/komunitas.css')) !!}
-    </style>
+    @vite([
+        'resources/css/komunitas.css', 
+        'resources/js/komunitas.js'
+    ])
 </head>
 <body class="bg-brand-bg font-sans text-brand-dark antialiased min-h-screen flex">
 
@@ -481,9 +482,6 @@
 
     </main>
 
-    <!-- Asset Script JS Interaktif Modul Komunitas -->
-    <script>
-        {!! file_get_contents(resource_path('js/komunitas.js')) !!}
-    </script>
+
 </body>
 </html>

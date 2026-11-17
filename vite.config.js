@@ -7,6 +7,21 @@ export default defineConfig({
             input: [
                 'resources/css/welcome.css',
                 'resources/js/welcome.js',
+
+                'resources/css/login-admin.css',
+                'resources/js/login-admin.js',
+
+                'resources/css/dashboard-admin.css',
+                'resources/js/dashboard-admin.js',
+
+                'resources/css/dashboard-psikolog.css',
+                'resources/js/dashboard-psikolog.js',
+
+                'resources/css/program.css',
+                'resources/js/program.js',
+                
+                'resources/css/komunitas.css',
+                'resources/js/komunitas.js',
             ],
             refresh: true,
         }),
