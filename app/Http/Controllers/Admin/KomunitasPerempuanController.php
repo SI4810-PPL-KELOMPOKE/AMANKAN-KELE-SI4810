@@ -113,7 +113,7 @@ class KomunitasPerempuanController extends Controller
     {
         $anggota = KeanggotaanKomunitas::findOrFail($id_keanggotaan);
         $anggota->update(['status_keanggotaan' => 'aktif']);
-        return back()->with('Succes', 'Permintaan keanggotaan berhasil disetujui');
+        return back()->with('success', 'Permintaan keanggotaan berhasil disetujui');
     }
 
     /**
@@ -158,10 +158,10 @@ class KomunitasPerempuanController extends Controller
         'pilihan_dukungan' => 'nullable|string',
          ]);
 
-        $anggota = Keanggotaan::findOrFail($id_keanggotaan);
+        $anggota = KeanggotaanKomunitas::findOrFail($id_keanggotaan);
 
         $anggota->update([
-        'status_keanggotaan' => 'ditolak',   // sesuaikan dengan nilai status di databasemu
+        'status_keanggotaan' => 'ditolak',   
         'alasan_penolakan'   => $request->alasan_penolakan,
         ]);
 
