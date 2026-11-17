@@ -1,4 +1,53 @@
 {
+  "_rolldown-runtime-DN1TCW_I.js": {
+    "file": "assets/rolldown-runtime-DN1TCW_I.js",
+    "name": "rolldown-runtime"
+  },
+  "resources/css/dashboard-admin.css": {
+    "file": "assets/dashboard-admin-CQCg83im.css",
+    "name": "dashboard-admin",
+    "names": [
+      "dashboard-admin.css"
+    ],
+    "src": "resources/css/dashboard-admin.css",
+    "isEntry": true
+  },
+  "resources/css/dashboard-psikolog.css": {
+    "file": "assets/dashboard-psikolog-0gsKtl4a.css",
+    "name": "dashboard-psikolog",
+    "names": [
+      "dashboard-psikolog.css"
+    ],
+    "src": "resources/css/dashboard-psikolog.css",
+    "isEntry": true
+  },
+  "resources/css/komunitas.css": {
+    "file": "assets/komunitas-Ba-aZ3KB.css",
+    "name": "komunitas",
+    "names": [
+      "komunitas.css"
+    ],
+    "src": "resources/css/komunitas.css",
+    "isEntry": true
+  },
+  "resources/css/login-admin.css": {
+    "file": "assets/login-admin-DkrJg35U.css",
+    "name": "login-admin",
+    "names": [
+      "login-admin.css"
+    ],
+    "src": "resources/css/login-admin.css",
+    "isEntry": true
+  },
+  "resources/css/program.css": {
+    "file": "assets/program-BIsTHAVt.css",
+    "name": "program",
+    "names": [
+      "program.css"
+    ],
+    "src": "resources/css/program.css",
+    "isEntry": true
+  },
   "resources/css/welcome.css": {
     "file": "assets/welcome-ULuv51mz.css",
     "name": "welcome",
@@ -8,10 +57,58 @@
     "src": "resources/css/welcome.css",
     "isEntry": true
   },
+  "resources/js/dashboard-admin.js": {
+    "file": "assets/dashboard-admin-AowJc2Xc.js",
+    "name": "dashboard-admin",
+    "src": "resources/js/dashboard-admin.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/dashboard-psikolog.js": {
+    "file": "assets/dashboard-psikolog-CYlR8MbG.js",
+    "name": "dashboard-psikolog",
+    "src": "resources/js/dashboard-psikolog.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/komunitas.js": {
+    "file": "assets/komunitas-2aY_yxun.js",
+    "name": "komunitas",
+    "src": "resources/js/komunitas.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/login-admin.js": {
+    "file": "assets/login-admin-BCJF9CNx.js",
+    "name": "login-admin",
+    "src": "resources/js/login-admin.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/program.js": {
+    "file": "assets/program-DgbAM1ca.js",
+    "name": "program",
+    "src": "resources/js/program.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
   "resources/js/welcome.js": {
-    "file": "assets/welcome-BL8xMGXq.js",
+    "file": "assets/welcome-DJHjH6Ac.js",
     "name": "welcome",
     "src": "resources/js/welcome.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
   }
 }

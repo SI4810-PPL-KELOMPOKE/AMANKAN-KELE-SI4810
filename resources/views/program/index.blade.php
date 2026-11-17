@@ -2,6 +2,13 @@
 
 @section('title', 'Manajemen Program')
 
+@push('styles')
+    @vite([
+        'resources/css/program.css', 
+        'resources/js/program.js'
+    ])
+@endpush
+
 @section('content')
 <div class="p-9 flex flex-col gap-6">
     <!-- Pengantar & Breadcrumb -->

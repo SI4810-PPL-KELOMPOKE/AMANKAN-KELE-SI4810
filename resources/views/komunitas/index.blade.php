@@ -2,6 +2,11 @@
 @section('title', 'Manajemen Komunitas')
 @section('content')
 
+@vite([
+        'resources/css/komunitas.css', 
+        'resources/js/komunitas.js'
+    ])
+
 <!-- KONTEN HALAMAN -->
 <div class="p-9 flex flex-col gap-[26px]">
 

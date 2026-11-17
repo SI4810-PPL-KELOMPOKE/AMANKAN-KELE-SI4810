@@ -12,6 +12,12 @@
         ? route('adminkomunitas.tolakAnggota', '__ID__') : '#';
 @endphp
 
+    <!-- Asset CSS Modul Komunitas -->
+    @vite([
+        'resources/css/komunitas.css', 
+        'resources/js/komunitas.js'
+    ])
+
 <div class="p-9 flex flex-col gap-[26px]">
 
     <!-- Pengantar halaman -->

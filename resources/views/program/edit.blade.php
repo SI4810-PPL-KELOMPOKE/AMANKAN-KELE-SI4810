@@ -2,6 +2,13 @@
 
 @section('title', 'Edit Program & Kuota')
 
+@push('styles')
+    @vite([
+        'resources/css/program.css', 
+        'resources/js/program.js'
+    ])
+@endpush
+
 @section('content')
 <!-- Formulir Edit Program A06 -->
 <form action="{{ route('admin.program.update', $program->id_program) }}" method="POST" enctype="multipart/form-data" class="p-9 flex flex-col gap-6">

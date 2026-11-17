@@ -37,10 +37,12 @@
         }
     </script>
     <!-- CSS Admin + Program (inline dari resources) -->
-    <style>
-        {!! file_get_contents(resource_path('css/dashboard-admin.css')) !!}
-        {!! file_get_contents(resource_path('css/program.css')) !!}
-    </style>
+    @vite([
+        'resources/css/dashboard-admin.css',
+        'resources/css/program.css',
+        'resources/js/dashboard-admin.js',
+        'resources/js/program.js',
+    ])
     @stack('styles')
 
 </head>
@@ -218,13 +220,6 @@
         </footer>
     </main>
 
-    <!-- JS Admin + Program (inline dari resources) -->
-    <script>
-        {!! file_get_contents(resource_path('js/dashboard-admin.js')) !!}
-    </script>
-    <script>
-        {!! file_get_contents(resource_path('js/program.js')) !!}
-    </script>
     @stack('scripts')
 </body>
 </html>

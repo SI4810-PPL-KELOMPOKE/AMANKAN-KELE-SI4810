@@ -2,6 +2,13 @@
 
 @section('title', 'Tambah Program Baru')
 
+@push('styles')
+    @vite([
+        'resources/css/program.css', 
+        'resources/js/program.js'
+    ])
+@endpush
+
 @section('content')
 <!-- Formulir Tambah Program A05 -->
 <form id="formTambahProgram" action="{{ route('admin.program.store') }}" method="POST" enctype="multipart/form-data" class="p-9 flex flex-col gap-6">
@@ -262,4 +269,5 @@
 
     </div>
 </form>
+
 @endsection
