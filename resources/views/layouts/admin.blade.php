@@ -36,11 +36,13 @@
             }
         }
     </script>
-    <!-- CSS Program -->
+    <!-- CSS Admin + Program (inline dari resources) -->
     <style>
+        {!! file_get_contents(resource_path('css/dashboard-admin.css')) !!}
         {!! file_get_contents(resource_path('css/program.css')) !!}
     </style>
     @stack('styles')
+
 </head>
 <body class="bg-brand-bg font-sans text-brand-dark antialiased min-h-screen flex">
 
@@ -216,7 +218,10 @@
         </footer>
     </main>
 
-    <!-- JS Program Script -->
+    <!-- JS Admin + Program (inline dari resources) -->
+    <script>
+        {!! file_get_contents(resource_path('js/dashboard-admin.js')) !!}
+    </script>
     <script>
         {!! file_get_contents(resource_path('js/program.js')) !!}
     </script>
