@@ -22,6 +22,9 @@ export default defineConfig({
                 
                 'resources/css/komunitas.css',
                 'resources/js/komunitas.js',
+
+                'resources/css/konsultasi.css',
+                'resources/js/konsultasi.js',
             ],
             refresh: true,
         }),

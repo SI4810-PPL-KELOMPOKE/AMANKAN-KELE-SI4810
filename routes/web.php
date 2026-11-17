@@ -20,3 +20,6 @@ require __DIR__ . '/modules/admin-auth.php';
 
 // Modul Dashboard Psikolog
 require __DIR__ . '/modules/dashboard-psikolog.php';
+
+// Modul Fitur Pendaftaran Konsultasi dan Pendampingan (USR-02)
+require __DIR__ . '/modules/konsultasi.php';

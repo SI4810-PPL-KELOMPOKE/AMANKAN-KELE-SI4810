@@ -10,8 +10,12 @@ class Pengguna extends Authenticatable
     use HasFactory;
 
     protected $table = 'pengguna';
+
     protected $primaryKey = 'id_pengguna';
+
     public $timestamps = false;
+
+    protected $rememberTokenName = null;
 
     protected $fillable = [
         'nama_pengguna',
@@ -23,4 +27,20 @@ class Pengguna extends Authenticatable
     protected $hidden = [
         'kata_sandi',
     ];
+
+    // Kolom kata sandi bernama kata_sandi, bukan password
+    public function getAuthPassword()
+    {
+        return $this->kata_sandi;
+    }
+
+    public function getRememberTokenName()
+    {
+        return null;
+    }
+
+    public function permintaanKonsultasi()
+    {
+        return $this->hasMany(PermintaanKonsultasi::class, 'id_pengguna', 'id_pengguna');
+    }
 }
