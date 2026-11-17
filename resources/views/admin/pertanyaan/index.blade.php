@@ -63,16 +63,24 @@
                         ];
                     @endphp
                     @foreach($fieldInti as $inti)
-                        <tr>
+                        <tr class="hover:bg-brand-bg/40 transition-colors">
                             <td class="py-3.5 px-4 font-bold text-brand-dark">↕ {{ $inti['urutan'] }}</td>
-                            <td class="py-3.5 px-4 text-brand-dark">{{ $inti['label'] }}</td>
+                            <td class="py-3.5 px-4 text-brand-dark font-medium">{{ $inti['label'] }}</td>
                             <td class="py-3.5 px-4 text-brand-dark">{{ $inti['tipe'] }}</td>
                             <td class="py-3.5 px-4">
                                 <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">
                                     {{ $inti['ketentuan'] }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 font-semibold text-brand-dark">Edit →</td>
+                            <td class="py-3.5 px-4">
+                                <button type="button" onclick="bukaModalFieldTerkunci('{{ $inti['label'] }}')" class="font-semibold text-brand-muted hover:text-brand-purple flex items-center gap-1 group text-[13px]" title="Field inti terkunci oleh sistem">
+                                    <span>Edit →</span>
+                                    <svg class="w-3.5 h-3.5 text-brand-muted group-hover:text-brand-purple inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-width="2"/>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </td>
                         </tr>
                     @endforeach
 
@@ -87,10 +95,11 @@
                                 'angka'         => 'Angka',
                                 default         => ucfirst($q->tipe_isian),
                             };
+                            $nomorUrutTampil = 6 + $loop->iteration;
                         @endphp
                         <tr class="hover:bg-brand-bg/50 transition-colors">
-                            <td class="py-4 px-4 font-bold text-brand-dark">↕ {{ str_pad($q->urutan, 2, '0', STR_PAD_LEFT) }}</td>
-                            <td class="py-4 px-4 text-brand-dark">{{ $q->teks_pertanyaan }}</td>
+                            <td class="py-4 px-4 font-bold text-brand-dark">↕ {{ str_pad($nomorUrutTampil, 2, '0', STR_PAD_LEFT) }}</td>
+                            <td class="py-4 px-4 text-brand-dark font-medium">{{ $q->teks_pertanyaan }}</td>
                             <td class="py-4 px-4 text-brand-dark">{{ $labelTipe }}</td>
                             <td class="py-4 px-4">
                                 <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">
@@ -169,7 +178,7 @@
     </div>
 
     <!-- Modal Publikasikan Pertanyaan Laporan (Sesuai Mockup A02) -->
-    <div id="modalPublikasi" class="fixed inset-0 bg-black/30 z-50 flex items-center justify-center p-4">
+    <div id="modalPublikasi" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white border border-brand-border rounded-2xl shadow-xl max-w-lg w-full p-6 flex flex-col gap-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-[17px] font-bold text-brand-dark">Publikasikan pertanyaan laporan?</h3>
@@ -198,6 +207,46 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal Informasi Field Inti Terkunci (Pemberitahuan Bisnis & Keamanan) -->
+    <div id="modalFieldTerkunci" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white border border-brand-border rounded-2xl shadow-xl max-w-md w-full p-6 flex flex-col gap-4">
+            <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-brand-purpleLight text-brand-purple flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke-width="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                    <h3 class="text-[16px] font-bold text-brand-dark">Field Inti Sistem Terkunci</h3>
+                    <p id="labelFieldTerkunci" class="text-[12px] font-semibold text-brand-purple"></p>
+                </div>
+            </div>
+
+            <div class="bg-brand-bg rounded-xl p-4 text-[12px] text-brand-dark leading-relaxed flex flex-col gap-2">
+                <p>
+                    Pertanyaan ini adalah <strong>field inti bawaan sistem AMANKAN</strong> yang terikat langsung dengan skema database utama laporan dan regulasi keamanan data.
+                </p>
+                <p class="text-[11px] text-brand-muted">
+                    Sesuai spesifikasi sistem (Mockup A02): <em>"6 field inti tetap terkunci. Pilihan anonim dan perlindungan identitas tidak dapat dinonaktifkan."</em>
+                </p>
+            </div>
+
+            <div class="flex justify-end pt-1">
+                <button type="button" onclick="document.getElementById('modalFieldTerkunci').classList.add('hidden')" class="px-5 h-10 rounded-xl bg-brand-dark text-white text-[12px] font-semibold hover:opacity-90">
+                    Saya Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function bukaModalFieldTerkunci(label) {
+            document.getElementById('labelFieldTerkunci').innerText = 'Field: ' + label;
+            document.getElementById('modalFieldTerkunci').classList.remove('hidden');
+        }
+    </script>
 
 </div>
 @endsection
