@@ -76,7 +76,8 @@
         </span>
     </div>
 
-    <!-- Banner Hijau Pengingat Privasi -->
+    <!-- Banner Privasi Dinamis (Sesuai Status Anonim) -->
+    @if($isAnonim)
     <div class="bg-brand-greenLight border border-[#d6e4da] rounded-2xl px-5 py-4 flex items-start gap-3.5">
         <svg class="w-5 h-5 text-brand-green mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
@@ -87,6 +88,18 @@
             <p class="text-[12px] text-brand-muted">Gunakan kanal pembaruan laporan untuk berkomunikasi. Jangan menambahkan nama, alamat aman, atau informasi identitas ke dalam catatan yang tidak diperlukan.</p>
         </div>
     </div>
+    @else
+    <div class="bg-brand-purpleLight/40 border border-brand-border rounded-2xl px-5 py-4 flex items-start gap-3.5">
+        <svg class="w-5 h-5 text-brand-purple mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <div class="flex flex-col gap-0.5">
+            <p class="text-[13px] font-semibold text-brand-dark">Identitas pelapor terbuka</p>
+            <p class="text-[12px] text-brand-muted">Pelapor mengizinkan identitas akunnya ditampilkan kepada petugas: <strong class="text-brand-dark">{{ $laporan->pengguna->nama_pengguna ?? 'Pengguna' }}</strong> (Email: {{ $laporan->pengguna->email ?? '-' }} · Kontak: {{ $laporan->pengguna->nomor_hp ?? '-' }}).</p>
+        </div>
+    </div>
+    @endif
 
     <!-- Grid 2 Kolom Sesuai Mockup -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">

@@ -147,7 +147,9 @@
                             <td class="py-4 px-4 font-bold text-brand-dark">{{ $kodeLaporan }}</td>
                             <td class="py-4 px-4">
                                 <div class="font-medium text-brand-dark">{{ $aliasPelapor }}</div>
-                                <div class="text-[11px] text-brand-muted">{{ $apakahAnonim ? 'Anonim' : 'Anonim' }}</div>
+                                <div class="text-[11px] {{ $apakahAnonim ? 'text-brand-muted' : 'text-brand-purple font-semibold' }}">
+                                    {{ $apakahAnonim ? 'Anonim' : ($item->pengguna->nama_pengguna ?? 'Terbuka') }}
+                                </div>
                             </td>
                             <td class="py-4 px-4 text-brand-dark">{{ str_ireplace('Kekerasan ', '', $item->jenis_kekerasan) }}</td>
                             <td class="py-4 px-4 text-brand-dark">{{ \Illuminate\Support\Str::limit($item->lokasi_kejadian, 24) }}</td>
