@@ -16,6 +16,13 @@
     $kronologiTerkirim = $dataActive['kronologi'] ?? 'Saya menerima ucapan merendahkan dan tekanan berulang pada percakapan di lingkungan tempat tinggal.';
     $isAnonimTerkirim  = $dataActive['is_anonim'] ?? true;
     $buktiTerkirim     = $dataActive['bukti'] ?? [];
+
+    // kelas Tailwind yang dipakai berulang
+    $card      = 'bg-white border border-amk-line rounded-[14px] px-6 py-[22px] mb-5 shadow-card';
+    $sideCard  = 'bg-white border border-amk-line rounded-[14px] px-5 py-[18px] mb-[18px] shadow-card';
+    $fieldName = 'text-xs text-amk-light mb-[3px]';
+    $row       = 'mb-[18px] pb-4 border-b border-amk-line';
+    $pillSage  = 'inline-flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-full bg-amk-sageBg text-amk-sageText border border-amk-sageBorder';
 @endphp
 
 @section('title', $sudahTerkirim ? 'Laporan Terkirim - AMANKAN' : 'Konfirmasi Laporan - AMANKAN')
@@ -23,51 +30,41 @@
 @section('content')
 
 <!-- BREADCRUMB -->
-<div class="breadcrumb-trail">
-    <a href="{{ route('laporan.index') }}">Laporan saya</a>
-    <span class="separator">/</span>
+<div class="flex items-center gap-2 text-xs text-amk-light mb-3">
+    <a href="{{ route('laporan.index') }}" class="text-amk-muted hover:text-amk-primary">Laporan saya</a>
+    <span class="text-[#cdbfd2]">/</span>
     @if($sudahTerkirim)
-        <span class="current">Laporan terkirim</span>
+        <span class="text-amk-primary font-semibold">Laporan terkirim</span>
     @else
-        <a href="{{ route('laporan.create') }}">Laporan baru</a>
-        <span class="separator">/</span>
-        <span class="current">Konfirmasi</span>
+        <a href="{{ route('laporan.create') }}" class="text-amk-muted hover:text-amk-primary">Laporan baru</a>
+        <span class="text-[#cdbfd2]">/</span>
+        <span class="text-amk-primary font-semibold">Konfirmasi</span>
     @endif
 </div>
 
 <!-- PAGE HEADER -->
-<div class="page-header">
+<div class="mb-[22px]">
     @if($sudahTerkirim)
-        <h1 class="page-title">Laporan berhasil dikirim ✓</h1>
-        <p class="page-subtitle">
+        <h1 class="text-2xl font-extrabold text-amk-ink tracking-tight mb-1">Laporan berhasil dikirim ✓</h1>
+        <p class="text-[13.5px] text-amk-muted leading-normal">
             Nomor laporan kamu: <strong>{{ $formattedId }}</strong>. Petugas akan meninjau dan memperbarui status di akunmu.
         </p>
     @else
-        <h1 class="page-title">Periksa sebelum mengirim</h1>
-        <p class="page-subtitle">
+        <h1 class="text-2xl font-extrabold text-amk-ink tracking-tight mb-1">Periksa sebelum mengirim</h1>
+        <p class="text-[13.5px] text-amk-muted leading-normal">
             Periksa sekilas apakah data laporanmu pas / dikirim saat kamu memilih konfirmasi ke layanan.
         </p>
     @endif
 
     <!-- STEPPER TAHAPAN (FIGMA U04) -->
-    <div style="display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-        <span class="stat-pill" style="background: var(--sage-bg); color: var(--sage-text); border: 1px solid var(--sage-border); display: inline-flex; align-items: center; gap: 4px;">
-            <span>✓</span>
-            <span>Isi kejadian</span>
-        </span>
-
-        <span class="stat-pill" style="background: var(--sage-bg); color: var(--sage-text); border: 1px solid var(--sage-border); display: inline-flex; align-items: center; gap: 4px;">
-            <span>✓</span>
-            <span>Pilih identitas</span>
-        </span>
+    <div class="flex flex-wrap items-center gap-2.5 mt-3.5">
+        <span class="{{ $pillSage }}"><span>✓</span><span>Isi kejadian</span></span>
+        <span class="{{ $pillSage }}"><span>✓</span><span>Pilih identitas</span></span>
 
         @if($sudahTerkirim)
-            <span class="stat-pill" style="background: var(--sage-bg); color: var(--sage-text); border: 1px solid var(--sage-border); display: inline-flex; align-items: center; gap: 4px; font-weight: 700;">
-                <span>✓</span>
-                <span>Terkirim</span>
-            </span>
+            <span class="{{ $pillSage }} font-bold"><span>✓</span><span>Terkirim</span></span>
         @else
-            <span class="stat-pill pill-purple" style="font-weight: 700;">
+            <span class="inline-flex items-center px-3 py-1 text-xs font-bold rounded-full bg-amk-purpleBg text-amk-primary border border-amk-purpleBorder">
                 03 · Periksa &amp; kirim
             </span>
         @endif
@@ -75,65 +72,65 @@
 </div>
 
 <!-- EMERGENCY BANNER -->
-<div class="banner-alert banner-rose">
-    <svg class="banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<div class="flex items-start gap-3 px-4 py-3 rounded-[10px] mb-5 bg-amk-roseBg border border-amk-roseBorder text-amk-roseText">
+    <svg class="w-[18px] h-[18px] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         <polyline points="9 12 11 14 15 10"/>
     </svg>
-    <div class="banner-body">
-        <div class="banner-title">Bukan bantuan darurat</div>
-        <div class="banner-text">
+    <div class="flex-1">
+        <div class="text-[13px] font-bold mb-0.5">Bukan bantuan darurat</div>
+        <div class="text-[12.5px] leading-normal">
             Formulir ini bukan layanan respons darurat. Jika dalam bahaya langsung, utamakan keselamatan dan hubungi layanan darurat setempat.
         </div>
     </div>
 </div>
 
 <!-- TWO COLUMN GRID (FIGMA U04) -->
-<div class="grid-content-side">
+<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-6 items-start">
 
     <!-- LEFT COLUMN: RINGKASAN -->
-    <div class="review-main-column">
+    <div>
 
         <!-- CARD 1: RINGKASAN LAPORAN -->
-        <div class="card-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h2 class="card-title" style="margin-bottom: 0;">
+        <div class="{{ $card }}">
+            <div class="flex justify-between items-center gap-3 mb-4">
+                <h2 class="text-[15px] font-bold text-amk-ink">
                     {{ $sudahTerkirim ? 'Ringkasan laporan terkirim' : 'Ringkasan laporan baru' }}
                 </h2>
                 @if($sudahTerkirim)
-                    <span class="stat-pill pill-purple" style="padding: 2px 10px; font-size: 11.5px; font-weight: 700;">{{ $formattedId }}</span>
+                    <span class="px-2.5 py-0.5 text-[11.5px] font-bold rounded-full bg-amk-purpleBg text-amk-primary border border-amk-purpleBorder">{{ $formattedId }}</span>
                 @else
-                    <span class="stat-pill pill-amber" style="padding: 2px 10px; font-size: 11.5px;" id="badgeStatusReview">Belum dikirim</span>
+                    <span id="badgeStatusReview" class="px-2.5 py-0.5 text-[11.5px] font-semibold rounded-full bg-amk-amberBg text-amk-amberText border border-amk-amberBorder">Belum dikirim</span>
                 @endif
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--border-card); padding-bottom: 16px;">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-[18px] {{ $row }}">
                 <div>
-                    <div style="font-size: 12px; color: var(--text-light); margin-bottom: 3px;">Jenis</div>
-                    <div style="font-size: 14px; font-weight: 600; color: var(--text-main);" id="reviewJenis">
+                    <div class="{{ $fieldName }}">Jenis</div>
+                    <div class="text-sm font-semibold text-amk-ink" id="reviewJenis">
                         {{ $sudahTerkirim ? $jenisTerkirim : '—' }}
                     </div>
                 </div>
 
                 <div>
-                    <div style="font-size: 12px; color: var(--text-light); margin-bottom: 3px;">Tanggal kejadian</div>
-                    <div style="font-size: 14px; font-weight: 600; color: var(--text-main);" id="reviewTanggal">
+                    <div class="{{ $fieldName }}">Tanggal kejadian</div>
+                    <div class="text-sm font-semibold text-amk-ink" id="reviewTanggal">
                         {{ $sudahTerkirim ? $tanggalTerkirim : '—' }}
                     </div>
                 </div>
             </div>
 
-            <div style="margin-bottom: 18px; border-bottom: 1px solid var(--border-card); padding-bottom: 16px;">
-                <div style="font-size: 12px; color: var(--text-light); margin-bottom: 3px;">Wilayah / Lokasi umum</div>
-                <div style="font-size: 13.5px; color: var(--text-main);" id="reviewLokasi">
+            <div class="{{ $row }}">
+                <div class="{{ $fieldName }}">Wilayah / Lokasi umum</div>
+                <div class="text-[13.5px] text-amk-ink" id="reviewLokasi">
                     {{ $sudahTerkirim ? $lokasiTerkirim : '—' }}
                 </div>
             </div>
 
             <!-- KRONOLOGI SINGKAT (FIGMA U04) -->
-            <div style="margin-bottom: 18px; border-bottom: 1px solid var(--border-card); padding-bottom: 16px;">
-                <div style="font-size: 12px; color: var(--text-light); margin-bottom: 4px;">Kronologi singkat</div>
-                <div style="font-size: 13px; color: var(--text-main); line-height: 1.6;" id="reviewKronologi">
+            <div class="{{ $row }}">
+                <div class="{{ $fieldName }} !mb-1">Kronologi singkat</div>
+                <div class="text-[13px] text-amk-ink leading-relaxed" id="reviewKronologi">
                     @if($sudahTerkirim)
                         {{ $kronologiTerkirim ?: '—' }}
                     @else
@@ -143,31 +140,31 @@
             </div>
 
             <!-- BUKTI PENDUKUNG (FIGMA U04) -->
-            <div style="margin-bottom: 18px; border-bottom: 1px solid var(--border-card); padding-bottom: 16px;">
-                <div style="font-size: 12px; color: var(--text-light); margin-bottom: 4px;">Bukti pendukung <span style="font-weight: normal; color: var(--text-muted);">· opsional</span></div>
-                <div style="font-size: 13px; color: var(--text-main);" id="reviewBukti">
+            <div class="{{ $row }}">
+                <div class="{{ $fieldName }} !mb-1">Bukti pendukung <span class="font-normal text-amk-muted">· opsional</span></div>
+                <div class="text-[13px] text-amk-ink" id="reviewBukti">
                     @if($sudahTerkirim && !empty($buktiTerkirim))
-                        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">
+                        <div class="flex flex-col gap-1.5 mt-1.5">
                             @foreach($buktiTerkirim as $b)
-                                <div style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; background: #faf7fb; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border-card);">
+                                <div class="flex items-center gap-2 text-[12.5px] bg-[#faf7fb] px-2.5 py-1.5 rounded-md border border-amk-line">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                                    <a href="{{ asset('storage/' . $b['path_file']) }}" target="_blank" style="color: var(--amk-purple); font-weight: 600; text-decoration: underline;">
+                                    <a href="{{ asset('storage/' . $b['path_file']) }}" target="_blank" class="text-amk-primary font-semibold underline">
                                         {{ $b['nama_file'] }}
                                     </a>
                                 </div>
                             @endforeach
                         </div>
                     @elseif($sudahTerkirim)
-                        <span style="color: var(--text-muted);">Tidak ada berkas dilampirkan</span>
+                        <span class="text-amk-muted">Tidak ada berkas dilampirkan</span>
                     @else
-                        <span style="color: var(--text-muted);">Belum ada berkas</span>
+                        <span class="text-amk-muted">Belum ada berkas</span>
                     @endif
                 </div>
             </div>
 
-            <div style="margin-bottom: 20px;">
-                <div style="font-size: 12px; color: var(--text-light); margin-bottom: 3px;">Identitas laporan</div>
-                <div style="font-size: 13px; color: var(--text-main);" id="reviewAnonim">
+            <div class="mb-5">
+                <div class="{{ $fieldName }}">Identitas laporan</div>
+                <div class="text-[13px] text-amk-ink" id="reviewAnonim">
                     @if($sudahTerkirim)
                         {{ $isAnonimTerkirim ? 'Disembunyikan (Kirim anonim)' : 'Nama terdaftar' }}
                     @else
@@ -177,11 +174,11 @@
             </div>
 
             @if(!$sudahTerkirim)
-                <a href="{{ route('laporan.create') }}" class="btn-secondary-amk" style="font-size: 12.5px;">
+                <a href="{{ route('laporan.create') }}" class="amk-btn-secondary !text-[12.5px]">
                     Ubah isi laporan
                 </a>
             @else
-                <a href="{{ route('laporan.show', $laporanTerkirim['id_laporan']) }}" class="btn-secondary-amk" style="font-size: 12.5px;">
+                <a href="{{ route('laporan.show', $laporanTerkirim['id_laporan']) }}" class="amk-btn-secondary !text-[12.5px]">
                     Lihat detail laporan
                 </a>
             @endif
@@ -189,32 +186,42 @@
 
         @if(!$sudahTerkirim)
         <!-- CARD 2: IDENTITAS DAN PERSETUJUAN (FIGMA U04) -->
-        <div class="card-box">
-            <h2 class="card-title" style="margin-bottom: 16px;">Identitas dan persetujuan</h2>
+        <div class="{{ $card }}">
+            <h2 class="text-[15px] font-bold text-amk-ink mb-4">Identitas dan persetujuan</h2>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-                <span class="status-badge selesai" style="background: #eaf5f2; color: #1c685b; border-color: #c9ede4;">
-                    Anonim aktif
-                </span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                @if($isAnonimTerkirim)
+                    <span class="inline-block px-2.5 py-[3px] text-[11.5px] font-bold rounded-full bg-[#eaf5f2] text-[#1c685b] border border-[#c9ede4]">
+                        Anonim aktif
+                    </span>
+                @else
+                    <span class="inline-block px-2.5 py-[3px] text-[11.5px] font-bold rounded-full bg-amk-purpleBg text-amk-primary border border-amk-purpleBorder">
+                        Identitas terbuka
+                    </span>
+                @endif
 
-                <a href="{{ route('laporan.create') }}" class="btn-secondary-amk" style="padding: 4px 12px; font-size: 12px;">
+                <a href="{{ route('laporan.create') }}" class="amk-btn-secondary !px-3 !py-1 !text-xs">
                     Ubah pilihan identitas
                 </a>
             </div>
 
-            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px;">
-                Nama dan kontak tidak dicantumkan pada ringkasan laporan. Periksa agar kronologi tidak berisi identitas yang tidak ingin dibagikan.
+            <p class="text-[12.5px] text-amk-muted leading-normal mb-[18px]">
+                @if($isAnonimTerkirim)
+                    Nama dan kontak tidak dicantumkan pada ringkasan laporan. Periksa agar kronologi tidak berisi identitas yang tidak ingin dibagikan.
+                @else
+                    Nama dan kontak akunmu akan terlihat oleh petugas penanganan.
+                @endif
             </p>
 
-            <label class="checkbox-agree">
-                <input type="checkbox" id="checkSetujuReview" checked>
+            <label class="flex items-start gap-2.5 text-[12.5px] text-amk-ink cursor-pointer mb-5 leading-[1.45]">
+                <input type="checkbox" id="checkSetujuReview" class="mt-[3px] accent-amk-primary" checked>
                 <span>Saya memahami informasi ini digunakan untuk meninjau dan menindaklanjuti laporan saya.</span>
             </label>
 
-            <div class="form-actions-row">
-                <form action="{{ route('laporan.store') }}" method="POST" style="display: inline; margin: 0;">
+            <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
+                <form action="{{ route('laporan.store') }}" method="POST" class="inline m-0">
                     @csrf
-                    <button type="submit" class="btn-primary-amk">
+                    <button type="submit" class="amk-btn-primary">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <line x1="22" y1="2" x2="11" y2="13"/>
                             <polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -223,7 +230,7 @@
                     </button>
                 </form>
 
-                <a href="{{ route('laporan.create') }}" class="btn-secondary-amk">
+                <a href="{{ route('laporan.create') }}" class="amk-btn-secondary">
                     <span>Kembali mengubah</span>
                 </a>
             </div>
@@ -232,16 +239,16 @@
 
         @if($sudahTerkirim)
         <!-- NEXT STEPS setelah terkirim -->
-        <div class="card-box">
-            <h2 class="card-title" style="margin-bottom: 14px;">Langkah selanjutnya</h2>
-            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
+        <div class="{{ $card }}">
+            <h2 class="text-[15px] font-bold text-amk-ink mb-3.5">Langkah selanjutnya</h2>
+            <p class="text-[13px] text-amk-muted leading-relaxed mb-4">
                 Petugas akan memeriksa laporan dan memperbarui status di akunmu. Kamu dapat melacak status terkini langsung di menu "Laporan saya".
             </p>
-            <div class="form-actions-row">
-                <a href="{{ route('laporan.index') }}" class="btn-primary-amk">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="{{ route('laporan.index') }}" class="amk-btn-primary">
                     <span>Pantau laporan saya</span>
                 </a>
-                <a href="{{ route('laporan.create') }}" class="btn-secondary-amk">
+                <a href="{{ route('laporan.create') }}" class="amk-btn-secondary">
                     <span>Buat laporan baru</span>
                 </a>
             </div>
@@ -251,29 +258,29 @@
     </div>
 
     <!-- RIGHT COLUMN: PANDUAN DAN STATUS (FIGMA U04) -->
-    <div class="review-side-column">
+    <div>
 
         @if(!$sudahTerkirim)
         <!-- CARD SIDEBAR: KIRIM LAPORAN SEKARANG? (FIGMA U04) -->
-        <div class="side-card" style="border: 1.5px solid var(--amk-purple); background: #fdfaff;">
-            <h3 class="side-card-title" style="color: var(--amk-purple); font-size: 15px; margin-bottom: 8px;">Kirim laporan sekarang?</h3>
-            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+        <div class="{{ $sideCard }} !border-[1.5px] !border-amk-primary !bg-[#fdfaff]">
+            <h3 class="text-[15px] font-bold text-amk-primary mb-2">Kirim laporan sekarang?</h3>
+            <p class="text-xs text-amk-muted leading-normal mb-3.5">
                 Kamu akan mengirim ringkasan ini sebagai anonim. Setelah dikirim, nomor laporan dan riwayat penanganan akan tersedia.
             </p>
-            <div style="display: flex; gap: 8px;">
-                <a href="{{ route('laporan.create') }}" class="btn-secondary-amk" style="flex: 1; justify-content: center; font-size: 12px; padding: 7px 10px;">
+            <div class="flex gap-2">
+                <a href="{{ route('laporan.create') }}" class="amk-btn-secondary flex-1 !text-xs !px-2.5 !py-[7px]">
                     Kembali
                 </a>
-                <a href="{{ route('laporan.create') }}" class="btn-primary-amk" style="flex: 1.3; justify-content: center; font-size: 12px; padding: 7px 10px; text-decoration: none;">
+                <button type="button" data-modal-target="modalKonfirmasiReview" class="amk-btn-primary flex-[1.3] !text-xs !px-2.5 !py-[7px]">
                     Ya, kirim laporan
-                </a>
+                </button>
             </div>
         </div>
         @endif
 
-        <div class="side-card-banner banner-sage" style="margin-bottom: 20px;">
-            <div class="side-card-banner-head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="px-4 py-3.5 rounded-[10px] mb-5 bg-amk-sageBg border border-amk-sageBorder text-amk-sageText">
+            <div class="flex items-center gap-2 text-[12.5px] font-bold mb-1">
+                <svg class="w-[15px] h-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                     <polyline points="9 12 11 14 15 10"/>
                 </svg>
@@ -283,7 +290,7 @@
                     <span>Periksa sekali lagi</span>
                 @endif
             </div>
-            <p style="margin-bottom: 0;">
+            <p class="text-xs leading-normal">
                 @if($sudahTerkirim)
                     Laporan telah masuk ke sistem. Nomor <strong>{{ $formattedId }}</strong> dapat digunakan untuk melacak status penanganan.
                 @else
@@ -293,24 +300,24 @@
         </div>
 
         @if(!$sudahTerkirim)
-        <div class="side-card">
-            <h3 class="side-card-title">Merasa jalan belum dipilih?</h3>
-            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+        <div class="{{ $sideCard }}">
+            <h3 class="text-sm font-bold text-amk-ink mb-3">Merasa jalan belum dipilih?</h3>
+            <p class="text-[12.5px] text-amk-muted leading-normal">
                 Jika ragu mengirim saat ini, gunakan draf atau konsultasi untuk memikirkan pengiriman.
             </p>
-            <a href="#" class="side-card-link">
+            <a href="#" class="flex items-center justify-between text-[12.5px] font-semibold text-amk-primary mt-3 pt-2.5 border-t border-amk-line">
                 <span>Pilih konsultasi</span>
                 <span>→</span>
             </a>
         </div>
         @endif
 
-        <div class="side-card">
-            <h3 class="side-card-title">Setelah laporan terkirim</h3>
-            <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+        <div class="{{ $sideCard }}">
+            <h3 class="text-sm font-bold text-amk-ink mb-3">Setelah laporan terkirim</h3>
+            <p class="text-[12.5px] text-amk-muted leading-normal mb-3.5">
                 Petugas memeriksa informasi awal dan kebutuhan pendampingan. Status akan diperbarui dalam waktu 1×24 jam kerja.
             </p>
-            <a href="{{ route('laporan.index') }}" class="btn-secondary-amk" style="width: 100%; justify-content: center;">
+            <a href="{{ route('laporan.index') }}" class="amk-btn-secondary w-full">
                 Lihat semua laporan
             </a>
         </div>
@@ -321,21 +328,22 @@
 
 @if(!$sudahTerkirim)
 <!-- POPUP DIALOG REVIEW JIKA DIKLIK DARI HALAMAN REVIEW -->
-<div class="modal-overlay" id="modalKonfirmasiReview">
-    <div class="modal-box">
-        <button type="button" class="modal-close-btn" data-modal-close>✕</button>
-        <h3 class="modal-title">Kirim laporan sekarang?</h3>
-        <p class="modal-desc">
+<div id="modalKonfirmasiReview" class="modal-overlay fixed inset-0 z-[9999] hidden [&.active]:flex items-center justify-center p-4 bg-[rgba(26,17,33,0.45)] backdrop-blur-[3px]">
+    <div class="relative w-full max-w-[460px] bg-white rounded-[18px] px-7 py-[26px] shadow-modal">
+        <button type="button" data-modal-close
+                class="modal-close-btn absolute top-4 right-4 w-7 h-7 rounded-full border border-amk-line bg-[#faf7fb] text-amk-muted text-xs flex items-center justify-center hover:bg-[#f0e6f2]">✕</button>
+        <h3 class="text-[17px] font-extrabold text-amk-ink mb-1.5">Kirim laporan sekarang?</h3>
+        <p class="text-[12.5px] text-amk-muted leading-normal mb-4">
             Kamu akan mengirim ringkasan ini sebagai anonim. Setelah dikirim, nomor laporan dan riwayat penanganan akan tersedia.
         </p>
 
-        <div class="modal-actions">
-            <button type="button" class="btn-secondary-amk" data-modal-close>
+        <div class="flex justify-end gap-2.5">
+            <button type="button" class="amk-btn-secondary" data-modal-close>
                 Kembali
             </button>
-            <form action="{{ route('laporan.store') }}" method="POST" style="display: inline; margin: 0;">
+            <form action="{{ route('laporan.store') }}" method="POST" class="inline m-0">
                 @csrf
-                <button type="submit" class="btn-primary-amk">
+                <button type="submit" class="amk-btn-primary">
                     Ya, kirim laporan
                 </button>
             </form>
