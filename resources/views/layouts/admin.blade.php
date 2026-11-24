@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#493653">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <title>@yield('title', 'Manajemen Program') - AMANKAN</title>
     <!-- Google Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +224,13 @@
     <!-- JS Program Script -->
     <script>
         {!! file_get_contents(resource_path('js/program.js')) !!}
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
     </script>
     @stack('scripts')
 </body>
