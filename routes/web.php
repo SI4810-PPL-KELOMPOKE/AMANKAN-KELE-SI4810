@@ -24,3 +24,6 @@ require __DIR__ . '/modules/dashboard-psikolog.php';
 
 // Modul Fitur Lowongan Kerja
 require __DIR__ . '/modules/lowongan-kerja.php';
+
+// Modul Fitur Pengelolaan Profil Admin (ADM-08 / AKES-18)
+require __DIR__ . '/modules/admin-profil.php';

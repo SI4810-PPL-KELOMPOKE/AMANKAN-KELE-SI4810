@@ -145,10 +145,10 @@
                 <span>Pengaduan</span>
             </div>
 
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
-                <img src="{{ asset('assets/icons/user-round.svg') }}" class="w-[18px] h-[18px] opacity-70">
+            <a href="{{ route('admin.profil.index') }}" class="{{ request()->routeIs('admin.profil.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-bg' }} flex items-center gap-2.5 h-[34px] px-3 rounded-lg transition-colors">
+                <img src="{{ asset('assets/icons/user-round.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.profil.*') ? '' : 'opacity-70' }}">
                 <span>Profil</span>
-            </div>
+            </a>
         </nav>
 
         <!-- Pengingat Privasi -->
@@ -177,13 +177,13 @@
                 </button>
 
                 <div class="w-px h-6 bg-brand-border"></div>
-                <div class="flex items-center gap-2.5 cursor-pointer">
+                <a href="{{ route('admin.profil.index') }}" class="flex items-center gap-2.5 cursor-pointer hover:opacity-85 transition-opacity">
                     <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple text-[12px] font-semibold">
-                        AD
+                        {{ strtoupper(substr(auth('admin')->user()->nama_admin ?? 'AD', 0, 2)) }}
                     </div>
-                    <span class="text-[13px] font-semibold text-brand-dark">Administrator</span>
+                    <span class="text-[13px] font-semibold text-brand-dark">{{ auth('admin')->user()->nama_admin ?? 'Administrator' }}</span>
                     <span class="text-[14px] text-brand-purple">⌄</span>
-                </div>
+                </a>
             </div>
         </header>
 
