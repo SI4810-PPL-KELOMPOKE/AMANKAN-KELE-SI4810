@@ -409,7 +409,7 @@
                 <span>Komunitas</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('edukasi.index') }}" class="sidebar-link {{ request()->routeIs('edukasi.*') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/book-open.svg') }}" alt="">
                 <span>Artikel edukasi</span>
             </a>

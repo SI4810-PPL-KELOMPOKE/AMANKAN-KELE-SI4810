@@ -11,7 +11,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-
         $this->call([
             AdminSeeder::class,
             PenggunaSeeder::class,
@@ -20,6 +19,7 @@ class DatabaseSeeder extends Seeder
             PendaftaranProgramSeeder::class,
             PsikologSeeder::class,
             MateriPsikoedukasiSeeder::class,
+            ArtikelEdukasiSeeder::class,
         ]);
     }
 }

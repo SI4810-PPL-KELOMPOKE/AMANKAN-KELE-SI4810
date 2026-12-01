@@ -1,0 +1,122 @@
+/* ==========================================================================
+   AMANKAN — Artikel Edukasi Stylesheet (A15, A16, U19)
+   ========================================================================== */
+
+.card-hover {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 10px 30px 0px rgba(73, 54, 83, 0.08);
+}
+
+.table-row-hover {
+    transition: background-color 0.15s ease;
+}
+.table-row-hover:hover {
+    background-color: #faf8f6;
+}
+
+/* Status Pill Badges */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+}
+
+/* Status: Draf */
+.status-draft {
+    background-color: #f8f0e2;
+    color: #98601f;
+}
+.status-draft .status-dot {
+    background-color: #98601f;
+}
+
+/* Status: Terbit */
+.status-terbit {
+    background-color: #edf3ef;
+    color: #456754;
+}
+.status-terbit .status-dot {
+    background-color: #456754;
+}
+
+/* Status: Arsip */
+.status-arsip {
+    background-color: #f0eaf3;
+    color: #493653;
+}
+.status-arsip .status-dot {
+    background-color: #493653;
+}
+
+/* Form Input Focus */
+.input-focus {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-focus:focus {
+    outline: none;
+    border-color: #493653;
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.1);
+}
+
+/* Editor Toolbar Button */
+.editor-toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid #e7e0e7;
+    background-color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    color: #342c38;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.editor-toolbar-btn:hover {
+    background-color: #f0eaf3;
+    color: #493653;
+    border-color: #d6c9dc;
+}
+
+/* Prose / Reader formatting */
+.artikel-prose h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #493653;
+    letter-spacing: -0.4px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.artikel-prose p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #342c38;
+    margin-bottom: 12px;
+}
+.artikel-prose ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 14px;
+}
+.artikel-prose li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #342c38;
+    margin-bottom: 6px;
+}
+

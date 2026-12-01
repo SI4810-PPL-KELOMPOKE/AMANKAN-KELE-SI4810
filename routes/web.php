@@ -40,3 +40,5 @@ require __DIR__ . '/modules/admin-profil.php';
 // Modul Fitur Pengelolaan Materi Psikoedukasi (PBI 7.2 / AKES-29)
 require __DIR__ . '/modules/materi-psikoedukasi.php';
 
+// Modul Fitur Pengelolaan Artikel Edukasi (PBI 7.1 / AKES-10)
+require __DIR__ . '/modules/artikel.php';
