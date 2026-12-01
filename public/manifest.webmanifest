@@ -1,0 +1,20 @@
+{
+    "name": "AMANKAN - Ruang Aman & Pelaporan Kekerasan",
+    "short_name": "AMANKAN",
+    "description": "Aplikasi pelaporan kekerasan aman, anonim, dan pendampingan terpadu.",
+    "start_url": "/laporan",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#f8f6f9",
+    "theme_color": "#493653",
+    "lang": "id",
+    "icons": [
+        {
+            "src": "/assets/icons/lambang.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

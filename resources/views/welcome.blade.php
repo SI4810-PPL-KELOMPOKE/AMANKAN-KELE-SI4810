@@ -941,6 +941,7 @@
 
         </section>
 
+       
         <!-- ARTIKEL EDUKASI -->
         <section class="articles-section" id="artikel">
 
@@ -950,7 +951,7 @@
                 <div class="articles-heading">
 
                     <div class="articles-heading-content">
-                        <span class="section-label">
+                        <span class="section-kicker">
                             BEKAL UNTUK DIRIMU
                         </span>
 
@@ -965,14 +966,13 @@
 
                 </div>
 
-
                 <!-- DAFTAR ARTIKEL -->
                 <div class="articles-grid">
 
                     <!-- ARTIKEL 1 -->
                     <article class="article-card">
 
-                        <a href="#" class="article-image-link">
+                        <a href="{{ url('/login') }}" class="article-image-link">
                             <img
                                 src="{{ asset('assets/images/welcome/artikel1.png') }}"
                                 alt="Perempuan membaca buku di dekat jendela"
@@ -992,18 +992,17 @@
                             </h3>
 
                             <a href="{{ url('/login') }}" class="card-link">
-                                Baca selengkapnya ↗<span>→</span>
+                                Baca selengkapnya ↗
                             </a>
 
                         </div>
 
                     </article>
 
-
                     <!-- ARTIKEL 2 -->
                     <article class="article-card">
 
-                        <a href="#" class="article-image-link">
+                        <a href="{{ url('/login') }}" class="article-image-link">
                             <img
                                 src="{{ asset('assets/images/welcome/artikel2.png') }}"
                                 alt="Cangkir teh dan buku catatan di atas meja"
@@ -1023,18 +1022,17 @@
                             </h3>
 
                             <a href="{{ url('/login') }}" class="card-link">
-                                Baca selengkapnya ↗<span>→</span>
+                                Baca selengkapnya ↗
                             </a>
 
                         </div>
 
                     </article>
 
-
                     <!-- ARTIKEL 3 -->
                     <article class="article-card">
 
-                        <a href="#" class="article-image-link">
+                        <a href="{{ url('/login') }}" class="article-image-link">
                             <img
                                 src="{{ asset('assets/images/welcome/artikel3.png') }}"
                                 alt="Perempuan mengelola keuangan dengan buku dan kalkulator"
@@ -1054,7 +1052,7 @@
                             </h3>
 
                             <a href="{{ url('/login') }}" class="card-link">
-                                Baca selengkapnya ↗<span>→</span>
+                                Baca selengkapnya ↗
                             </a>
 
                         </div>
@@ -1066,6 +1064,7 @@
             </div>
 
         </section>
+
 
 
         <!-- =========================
@@ -1115,7 +1114,7 @@
     <!-- =========================
          FOOTER
     ========================== -->
-    <footer class="site-footer" id="artikel">
+    <footer class="site-footer" id="footer">
 
         <div class="container footer-main">
 

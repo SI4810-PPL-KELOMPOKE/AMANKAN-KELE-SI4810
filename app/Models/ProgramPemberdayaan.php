@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\File;
 
 class ProgramPemberdayaan extends Model
 {
@@ -34,6 +35,74 @@ class ProgramPemberdayaan extends Model
         'tenggat_pendaftaran',
         'status_program',
     ];
+
+    protected $casts = [
+        'tanggal_mulai' => 'date',
+        'tanggal_selesai' => 'date',
+        'tenggat_pendaftaran' => 'datetime',
+        'kapasitas' => 'integer',
+    ];
+
+    /**
+     * Booted method untuk membersihkan file fisik saat data dihapus
+     */
+    protected static function booted()
+    {
+        static::deleting(function ($program) {
+            if ($program->gambar && !str_starts_with($program->gambar, 'http')) {
+                $filePath = public_path('assets/images/programs/' . $program->gambar);
+                if (File::exists($filePath)) {
+                    File::delete($filePath);
+                }
+            }
+        });
+    }
+
+    /**
+     * Relasi ke Pendaftaran Program
+     */
+    public function pendaftar()
+    {
+        return $this->hasMany(PendaftaranProgram::class, 'id_program', 'id_program');
+    }
+
+    /**
+     * Jumlah peserta berstatus diterima
+     */
+    public function getPesertaDiterimaAttribute(): int
+    {
+        if (isset($this->attributes['diterima_count'])) {
+            return (int) $this->attributes['diterima_count'];
+        }
+        return $this->pendaftar()->where('status_pendaftaran', 'diterima')->count();
+    }
+
+    /**
+     * Jumlah peserta berstatus menunggu
+     */
+    public function getPesertaMenungguAttribute(): int
+    {
+        if (isset($this->attributes['menunggu_count'])) {
+            return (int) $this->attributes['menunggu_count'];
+        }
+        return $this->pendaftar()->where('status_pendaftaran', 'menunggu')->count();
+    }
+
+    /**
+     * Sisa tempat kuota
+     */
+    public function getSisaTempatAttribute(): int
+    {
+        return max(0, $this->kapasitas - $this->peserta_diterima);
+    }
+
+    /**
+     * Kode Program PG-00X
+     */
+    public function getKodeProgramAttribute(): string
+    {
+        return 'PG-' . str_pad($this->id_program, 3, '0', STR_PAD_LEFT);
+    }
 
     /**
      * Accessor untuk URL gambar program yang ramah tampilan (Admin & POV User)
