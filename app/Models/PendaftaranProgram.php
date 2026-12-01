@@ -25,7 +25,7 @@ class PendaftaranProgram extends Model
         'persetujuan_aturan',
         'tanggal_daftar',
         'status_pendaftaran',
-        'status_kehadiran',
+        'status_kehadir',
     ];
 
     /**
