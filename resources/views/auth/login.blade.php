@@ -103,10 +103,14 @@
                     </a>
                 </div>
 
+                @php
+                    $showRecoveryInitially = session('recovery_sent') || $errors->has('recovery_email');
+                @endphp
+
                 <!-- ==========================================
                      PANEL 1: FORMULIR LOGIN (MASUK AKUN)
                 =========================================== -->
-                <section id="loginPanel" class="auth-card" aria-labelledby="loginHeading">
+                <section id="loginPanel" class="auth-card {{ $showRecoveryInitially ? 'is-hidden' : '' }}" aria-labelledby="loginHeading">
 
                     <span class="auth-eyebrow">SELAMAT DATANG DI AMANKAN</span>
 
@@ -248,7 +252,7 @@
                 <!-- ==========================================
                      PANEL 2: PEMULIHAN KATA SANDI (SESUAI MOCKUP)
                 =========================================== -->
-                <section id="recoveryPanel" class="auth-card is-hidden" aria-labelledby="recoveryHeading">
+                <section id="recoveryPanel" class="auth-card {{ $showRecoveryInitially ? '' : 'is-hidden' }}" aria-labelledby="recoveryHeading">
 
                     <span class="auth-eyebrow">SELAMAT DATANG DI AMANKAN</span>
 
@@ -258,7 +262,19 @@
                         Masukkan email akunmu. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi.
                     </p>
 
-                    <form id="recoveryForm" action="#" method="POST" novalidate>
+                    @if ($errors->has('recovery_email'))
+                        <div class="auth-alert auth-alert-error" role="alert">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="12" />
+                                <line x1="12" y1="16" x2="12.01" y2="16" />
+                            </svg>
+                            <span>{{ $errors->first('recovery_email') }}</span>
+                        </div>
+                    @endif
+
+                    <form id="recoveryForm" action="{{ route('password.email') }}" method="POST" novalidate>
+                        @csrf
                         <div class="form-group">
                             <label for="recoveryEmail" class="form-label">Email terdaftar · wajib</label>
                             <div class="input-wrapper">
@@ -266,8 +282,9 @@
                                     type="email"
                                     id="recoveryEmail"
                                     name="recovery_email"
-                                    class="form-input"
+                                    class="form-input @error('recovery_email') is-invalid @enderror"
                                     placeholder="nara@email.com"
+                                    value="{{ old('recovery_email', session('recovery_email')) }}"
                                     required
                                 >
                             </div>
