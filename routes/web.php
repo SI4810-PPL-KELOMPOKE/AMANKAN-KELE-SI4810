@@ -10,7 +10,7 @@ Route::get('/', function () {
 // Modul Fitur Pengelolaan Program
 require __DIR__ . '/modules/program.php';
 
-//Fitur Komunitas
+// Fitur Komunitas
 require __DIR__ . '/modules/komunitas.php';
 
 // Modul Fitur Dashboard Admin
@@ -24,6 +24,12 @@ require __DIR__ . '/modules/dashboard-psikolog.php';
 
 // Modul Fitur Lowongan Kerja
 require __DIR__ . '/modules/lowongan-kerja.php';
+
+// Modul Fitur Pelaporan Kekerasan (USR-01 / AKES-7)
+require __DIR__ . '/modules/laporan.php';
+
+// Modul Fitur Verifikasi Laporan & Pengelolaan Formulir (ADM-01 / AKES-99)
+require __DIR__ . '/modules/admin-laporan.php';
 
 // Modul Fitur Pengelolaan Profil Admin (ADM-08 / AKES-18)
 require __DIR__ . '/modules/admin-profil.php';
