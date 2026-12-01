@@ -454,13 +454,18 @@
             <!-- MATERI TERSIMPAN (Figma Node 6:7135) -->
             <div class="bg-white border border-brand-border rounded-[20px] p-[24px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-[18px]">
                 
-                <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px] leading-[1.25]">
-                    Materi tersimpan
-                </h2>
+                <div class="flex items-center justify-between">
+                    <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px] leading-[1.25]">
+                        Materi tersimpan
+                    </h2>
+                    <a href="{{ route('psikolog.materi.index') }}" class="text-[12px] font-semibold text-brand-purple hover:underline">
+                        Kelola pustaka →
+                    </a>
+                </div>
 
                 <div class="flex flex-col divide-y divide-brand-border">
                     @forelse($materis as $mat)
-                        <div class="py-[13px] flex items-center justify-between gap-[18px]">
+                        <a href="{{ route('psikolog.materi.show', $mat->id_materi) }}" class="py-[13px] flex items-center justify-between gap-[18px] hover:bg-brand-bg/60 rounded-lg px-1 transition-colors">
                             <div class="flex flex-col gap-[3px] flex-1 min-w-0">
                                 <p class="text-[14px] font-semibold text-brand-dark truncate">
                                     {{ $mat->judul_materi }}
@@ -472,7 +477,7 @@
                             <span class="bg-brand-purpleLight text-brand-purple text-[12px] font-medium px-[10px] py-[5px] rounded-[100px] shrink-0">
                                 {{ $mat->status_materi === 'terbit' ? 'Terbit' : 'Draf' }}
                             </span>
-                        </div>
+                        </a>
                     @empty
                         <p class="text-[13px] text-brand-muted py-3">
                             Belum ada materi tersimpan.

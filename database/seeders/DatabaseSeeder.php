@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             KomunitasPerempuanSeeder::class,
             PendaftaranProgramSeeder::class,
             PsikologSeeder::class,
+            MateriPsikoedukasiSeeder::class,
         ]);
     }
 }
