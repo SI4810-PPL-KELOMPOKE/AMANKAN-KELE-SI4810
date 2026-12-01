@@ -19,6 +19,9 @@ require __DIR__ . '/modules/dashboard.php';
 // Modul Fitur Login Admin
 require __DIR__ . '/modules/admin-auth.php';
 
+// Modul Fitur Login Pengguna & Dashboard Pengguna (PBI 7.4.1 / AKES-15)
+require __DIR__ . '/modules/pengguna-auth.php';
+
 // Modul Dashboard Psikolog
 require __DIR__ . '/modules/dashboard-psikolog.php';
 
