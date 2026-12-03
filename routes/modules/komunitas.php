@@ -2,6 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\KomunitasPerempuanController;
+use App\Http\Controllers\User\KomunitasController;
+
+// Rute Komunitas Ruang Pengguna
+Route::get('/komunitas', [KomunitasController::class, 'index'])->name('user.komunitas.index');
+Route::get('/komunitas/{id_komunitas}', [KomunitasController::class, 'show'])->name('user.komunitas.show');
+Route::post('/komunitas/{id_komunitas}/join', [KomunitasController::class, 'join'])->name('user.komunitas.join');
 
 Route::prefix('admin')->name('admin')->group(function () {
     Route::get('/komunitas', [KomunitasPerempuanController::class, 'index'])->name('komunitas.index');

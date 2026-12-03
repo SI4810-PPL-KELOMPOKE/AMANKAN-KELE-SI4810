@@ -156,6 +156,10 @@
             font-weight: 600;
         }
 
+        .sidebar-link.active img {
+            opacity: 1;
+        }
+
         .privacy-card {
             margin-top: 27px;
             padding: 16px;
@@ -390,8 +394,9 @@
                 <span>Pemberdayaan</span>
             </a>
 
-            <a href="#" class="sidebar-link">
-                <img src="{{ asset('assets/icons/users.svg') }}" alt="">
+            <a href="{{ route('user.komunitas.index') }}"
+               class="sidebar-link {{ request()->routeIs('user.komunitas.*') ? 'active' : '' }}">
+                <img src="{{ asset(request()->routeIs('user.komunitas.*') ? 'assets/icons/users-active.svg' : 'assets/icons/users.svg') }}" alt="">
                 <span>Komunitas</span>
             </a>
 
@@ -406,7 +411,7 @@
             </a>
 
             <a href="{{ url('/lowongan-kerja') }}"
-               class="sidebar-link active">
+               class="sidebar-link {{ request()->routeIs('lowongan.*') || request()->is('lowongan-kerja*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="7" width="18" height="14" rx="2"/>
                     <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>

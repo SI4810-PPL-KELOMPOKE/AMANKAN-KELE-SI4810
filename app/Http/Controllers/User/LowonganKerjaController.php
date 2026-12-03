@@ -1,9 +1,8 @@
-
 <?php
 
 namespace App\Http\Controllers\User;
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\User\Controller;
 
 class LowonganKerjaController extends Controller
 {
