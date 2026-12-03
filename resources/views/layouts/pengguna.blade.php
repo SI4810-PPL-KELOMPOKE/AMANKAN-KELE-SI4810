@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @stack('styles')
 
     <style>
         :root {
@@ -367,14 +368,27 @@
             <strong>Ruang tumbuh bersama</strong>
         </div>
 
+        @php
+            $authPengguna = \Illuminate\Support\Facades\Auth::guard('web')->user();
+            if (!$authPengguna && session()->has('pengguna_simulasi')) {
+                $simData = session('pengguna_simulasi');
+                $authPengguna = new \App\Models\Pengguna([
+                    'nama_pengguna' => $simData['nama_pengguna'] ?? 'Nara',
+                    'email' => $simData['email'] ?? 'nara@email.com',
+                ]);
+            }
+            $displayNamaPengguna = $authPengguna ? $authPengguna->nama_depan : 'Nara';
+            $displayInisialPengguna = $authPengguna ? $authPengguna->inisial : 'NR';
+        @endphp
+
         <nav class="sidebar-menu">
 
-            <a href="{{ route('home') }}" class="sidebar-link">
+            <a href="{{ route('pengguna.dashboard') }}" class="sidebar-link {{ request()->routeIs('pengguna.dashboard') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" alt="">
                 <span>Ringkasan</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('laporan.index') }}" class="sidebar-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/file-heart.svg') }}" alt="">
                 <span>Laporan saya</span>
             </a>
@@ -400,7 +414,7 @@
                 <span>Komunitas</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('edukasi.index') }}" class="sidebar-link {{ request()->routeIs('edukasi.*') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/book-open.svg') }}" alt="">
                 <span>Artikel edukasi</span>
             </a>
@@ -411,7 +425,7 @@
             </a>
 
             <a href="{{ url('/lowongan-kerja') }}"
-               class="sidebar-link {{ request()->routeIs('lowongan.*') || request()->is('lowongan-kerja*') ? 'active' : '' }}">
+               class="sidebar-link {{ request()->is('lowongan-kerja*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="7" width="18" height="14" rx="2"/>
                     <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
@@ -434,10 +448,14 @@
             <p>Bagikan hanya yang kamu rasa nyaman.</p>
         </div>
 
-        <a href="{{ route('home') }}" class="quick-logout">
-            <img src="{{ asset('assets/icons/log-out.svg') }}" alt="">
-            <span>Keluar cepat ↗</span>
-        </a>
+        <form action="{{ route('logout') }}" method="POST" style="margin:0;">
+            @csrf
+            <input type="hidden" name="quick_exit" value="1">
+            <button type="submit" class="quick-logout" style="background:none;border:none;padding:0;cursor:pointer;width:100%;text-align:left;">
+                <img src="{{ asset('assets/icons/log-out.svg') }}" alt="">
+                <span>Keluar cepat ↗</span>
+            </button>
+        </form>
 
     </aside>
 
@@ -462,11 +480,16 @@
 
                 <span class="account-divider"></span>
 
-                <div class="account-avatar">NR</div>
+                <div class="account-avatar">{{ $displayInisialPengguna }}</div>
 
-                <span class="account-name">Nara</span>
+                <span class="account-name">{{ $displayNamaPengguna }}</span>
 
-                <span class="account-chevron">⌄</span>
+                <form action="{{ route('logout') }}" method="POST" style="margin:0;display:inline-flex;align-items:center;">
+                    @csrf
+                    <button type="submit" title="Keluar dari akun" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:var(--muted);font-size:12px;">
+                        ⌄
+                    </button>
+                </form>
 
             </div>
 
