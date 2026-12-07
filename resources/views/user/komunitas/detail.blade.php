@@ -17,7 +17,7 @@
             <nav class="komunitas-breadcrumb" aria-label="Breadcrumb">
                 <span>Pemberdayaan</span>
                 <span>/</span>
-                <a href="{{ route('user.komunitas.index') }}">Komunitas</a>
+                <a href="{{ route('pengguna.komunitas.index') }}">Komunitas</a>
                 <span>/</span>
                 <span>{{ $komunitas->nama_komunitas }}</span>
             </nav>
@@ -27,7 +27,7 @@
             </p>
         </div>
 
-        <a href="{{ route('user.komunitas.index') }}" class="btn-back-komunitas">
+        <a href="{{ route('pengguna.komunitas.index') }}" class="btn-back-komunitas">
             ← Kembali ke daftar komunitas
         </a>
     </div>

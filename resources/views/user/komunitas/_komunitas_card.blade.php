@@ -14,8 +14,9 @@
     data-wilayah-display="{{ $item->wilayah }}"
     data-kontak-display="{{ $item->kontak ?: 'Kirim pesan melalui kanal komunitas AMANKAN' }}"
     data-anggota="{{ $item->total_anggota ?? 0 }}"
-    data-detail-url="{{ route('user.komunitas.show', $item->id_komunitas) }}"
-    data-join-url="{{ route('user.komunitas.join', $item->id_komunitas) }}"
+    data-detail-url="{{ route('pengguna.komunitas.show', $item->id_komunitas) }}"
+    data-ajukan-url="{{ route('pengguna.komunitas.ajukan', $item->id_komunitas) }}"
+    data-join-url="{{ route('pengguna.komunitas.join', $item->id_komunitas) }}"
     data-member-status="{{ $memberStatus }}"
 >
     <div class="komunitas-card-icon">
@@ -43,7 +44,7 @@
     </p>
 
     <div class="komunitas-card-actions">
-        <a href="{{ route('user.komunitas.show', $item->id_komunitas) }}" class="btn-card-outline">
+        <a href="{{ route('pengguna.komunitas.show', $item->id_komunitas) }}" class="btn-card-outline">
             Lihat komunitas
         </a>
     </div>

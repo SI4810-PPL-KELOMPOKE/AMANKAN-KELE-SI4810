@@ -47,7 +47,7 @@
 
             @if($showFullDetailLink)
                 <div class="detail-action-row">
-                    <a id="detailFullLink" href="{{ route('user.komunitas.show', $activeKomunitas->id_komunitas) }}" class="link-detail-full">
+                    <a id="detailFullLink" href="{{ route('pengguna.komunitas.show', $activeKomunitas->id_komunitas) }}" class="link-detail-full">
                         Buka halaman detail komunitas →
                     </a>
                 </div>
@@ -64,102 +64,35 @@
         </div>
     </div>
 
-    <!-- Kolom Kanan: Form Ajukan Keanggotaan & Status Permintaan Saya -->
+    <!-- Kolom Kanan: Tombol Ajukan Keanggotaan & Status Permintaan Saya -->
     <div class="komunitas-form-col">
-        <!-- Panel Form Pengajuan -->
+        <!-- Panel Ajukan Keanggotaan (Tombol Menuju Halaman Formulir) -->
         <section class="panel-card" aria-labelledby="headingAjukanKeanggotaan">
             <h2 id="headingAjukanKeanggotaan" class="panel-heading">Ajukan keanggotaan</h2>
 
-            <form id="formAjukanKeanggotaan"
-                  class="membership-form"
-                  method="POST"
-                  action="{{ route('user.komunitas.join', $activeKomunitas->id_komunitas) }}">
-                @csrf
+            <p id="ajukanKomunitasDesc" class="request-desc">
+                Tertarik bergabung dengan <strong>{{ $activeKomunitas->nama_komunitas }}</strong>? Lengkapi formulir minat dan kesepakatan ruang aman sebelum mengirim pengajuan.
+            </p>
 
-                <div class="form-field">
-                    <label for="namaPanggilan">Nama panggilan · wajib</label>
-                    <input
-                        id="namaPanggilan"
-                        name="nama_panggilan"
-                        type="text"
-                        class="form-input"
-                        value="{{ old('nama_panggilan', $pengguna->nama_pengguna ?? '') }}"
-                        placeholder="Masukkan nama panggilanmu"
-                        required
-                    >
-                    @if(isset($errors) && $errors->has('nama_panggilan'))
-                        <span class="form-error">{{ $errors->first('nama_panggilan') }}</span>
-                    @endif
-                </div>
-
-                <div class="form-field">
-                    <label for="wilayahDomisili">Wilayah domisili · wajib</label>
-                    <input
-                        id="wilayahDomisili"
-                        name="wilayah_domisili"
-                        type="text"
-                        class="form-input"
-                        value="{{ old('wilayah_domisili', $activeKomunitas->wilayah) }}"
-                        placeholder="Contoh: Kota Bandung"
-                        required
-                    >
-                    @if(isset($errors) && $errors->has('wilayah_domisili'))
-                        <span class="form-error">{{ $errors->first('wilayah_domisili') }}</span>
-                    @endif
-                </div>
-
-                <div class="form-field">
-                    <label for="alasanBergabung">Alasan bergabung · wajib</label>
-                    <textarea
-                        id="alasanBergabung"
-                        name="alasan_bergabung"
-                        class="form-textarea"
-                        placeholder="Ceritakan minat atau harapanmu secara singkat."
-                        required
-                    >{{ old('alasan_bergabung') }}</textarea>
-                    @if(isset($errors) && $errors->has('alasan_bergabung'))
-                        <span class="form-error">{{ $errors->first('alasan_bergabung') }}</span>
-                    @endif
-                </div>
-
-                <div class="form-field">
-                    <label class="consent-check" for="setujuPrivasi">
-                        <input
-                            id="setujuPrivasi"
-                            name="setuju_privasi"
-                            type="checkbox"
-                            class="consent-native"
-                            value="1"
-                            {{ old('setuju_privasi', true) ? 'checked' : '' }}
-                        >
-                        <span class="consent-box" aria-hidden="true">
-                            <img src="{{ asset('assets/icons/check-white.svg') }}" alt="">
-                        </span>
-                        <span class="consent-text">
-                            Saya bersedia menjaga privasi dan menghormati kesepakatan komunitas.
-                        </span>
-                    </label>
-                    <span id="consentError" class="form-error" style="display: {{ (isset($errors) && $errors->has('setuju_privasi')) ? 'block' : 'none' }};">
-                        @if(isset($errors) && $errors->has('setuju_privasi'))
-                            {{ $errors->first('setuju_privasi') }}
-                        @endif
-                    </span>
-                </div>
-
-                <button
-                    type="submit"
-                    class="btn-primary-komunitas"
-                    @if(!$showFullDetailLink && $isMemberOrPending) disabled @endif
-                >
-                    @if(!$showFullDetailLink && $memberStatus === 'aktif')
-                        Sudah menjadi anggota aktif
-                    @elseif(!$showFullDetailLink && $memberStatus === 'menunggu')
-                        Permintaan sedang menunggu
-                    @else
-                        Ajukan bergabung
-                    @endif
+            @if(!$showFullDetailLink && $memberStatus === 'aktif')
+                <button type="button" class="btn-primary-komunitas" disabled>
+                    Sudah menjadi anggota aktif
                 </button>
-            </form>
+            @elseif(!$showFullDetailLink && $memberStatus === 'menunggu')
+                <button type="button" class="btn-primary-komunitas" disabled>
+                    Permintaan sedang menunggu
+                </button>
+            @else
+                <a id="btnAjukanKeanggotaan"
+                   href="{{ route('pengguna.komunitas.ajukan', $activeKomunitas->id_komunitas) }}"
+                   class="btn-primary-komunitas">
+                    Ajukan keanggotaan
+                </a>
+            @endif
+
+            <p class="request-note">
+                Status menunggu baru berlaku setelah formulir dikirim.
+            </p>
         </section>
 
         <!-- Panel Permintaan Saya -->
@@ -178,13 +111,25 @@
                 <p id="permintaanStatusDesc" class="request-desc">
                     Permintaan bergabungmu telah diajukan. Koordinator akan meninjau kesesuaian dan kapasitas kelompok.
                 </p>
+            @elseif($memberStatus === 'ditolak')
+                <span id="permintaanStatusBadge" class="status-pill rose">Pengajuan ditolak</span>
+                <p id="permintaanKomunitasNama" class="request-community-name">{{ $activeKomunitas->nama_komunitas }}</p>
+                <p id="permintaanStatusDesc" class="request-desc">
+                    Pengajuan sebelumnya belum dapat diterima. Kamu dapat mengajukan kembali atau memilih komunitas lain.
+                </p>
             @else
                 <span id="permintaanStatusBadge" class="status-pill purple">Belum diajukan</span>
                 <p id="permintaanKomunitasNama" class="request-community-name">{{ $activeKomunitas->nama_komunitas }}</p>
                 <p id="permintaanStatusDesc" class="request-desc">
-                    Lengkapi formulir di atas untuk mengajukan permohonan bergabung ke komunitas ini.
+                    Klik tombol Ajukan keanggotaan di atas untuk mengisi formulir permohonan bergabung ke komunitas ini.
                 </p>
             @endif
+
+            <div class="detail-action-row">
+                <a href="{{ route('pengguna.komunitas.saya') }}" class="link-detail-full">
+                    Lihat semua komunitas saya →
+                </a>
+            </div>
 
             <p class="request-note">Kontak anggota tidak ditampilkan kepada publik.</p>
         </section>

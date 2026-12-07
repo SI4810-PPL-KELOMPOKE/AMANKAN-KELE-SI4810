@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
         wilayahSelect.addEventListener('change', filterKomunitas);
     }
 
-    // 2. Sinkronisasi Pratinjau Detail & Form Keanggotaan saat memilih kartu (Index)
+    // 2. Sinkronisasi Pratinjau Detail & Tombol Ajukan Keanggotaan saat memilih kartu (Index)
     const previewContainer = document.getElementById('detailDanPermohonan');
     const detailNama = document.getElementById('detailNamaKomunitas');
     const detailDeskripsi = document.getElementById('detailDeskripsiKomunitas');
@@ -61,8 +61,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const detailAnggota = document.getElementById('detailAnggotaKomunitas');
     const detailKontak = document.getElementById('detailKontakKomunitas');
     const detailFullLink = document.getElementById('detailFullLink');
-    const joinForm = document.getElementById('formAjukanKeanggotaan');
-    const inputDomisili = document.getElementById('wilayahDomisili');
+    const btnAjukan = document.getElementById('btnAjukanKeanggotaan');
+    const ajukanDesc = document.getElementById('ajukanKomunitasDesc');
     const requestStatusBadge = document.getElementById('permintaanStatusBadge');
     const requestKomunitasNama = document.getElementById('permintaanKomunitasNama');
     const requestStatusDesc = document.getElementById('permintaanStatusDesc');
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const kontak = card.dataset.kontakDisplay || 'Kirim pesan melalui kanal komunitas AMANKAN';
         const totalAnggota = card.dataset.anggota || '0';
         const detailUrl = card.dataset.detailUrl || '#';
-        const joinUrl = card.dataset.joinUrl || '#';
+        const ajukanUrl = card.dataset.ajukanUrl || '#';
         const memberStatus = card.dataset.memberStatus || '';
 
         if (detailNama) detailNama.textContent = nama;
@@ -90,9 +90,20 @@ document.addEventListener('DOMContentLoaded', function () {
         if (detailAnggota) detailAnggota.textContent = totalAnggota + ' anggota aktif · Terbuka untuk anggota baru';
         if (detailKontak) detailKontak.textContent = kontak;
         if (detailFullLink) detailFullLink.href = detailUrl;
-        if (joinForm) joinForm.action = joinUrl;
-        if (inputDomisili && !inputDomisili.dataset.userEdited) {
-            inputDomisili.value = wilayah;
+
+        if (ajukanDesc) {
+            ajukanDesc.innerHTML = `Tertarik bergabung dengan <strong>${nama}</strong>? Lengkapi formulir minat dan kesepakatan ruang aman sebelum mengirim pengajuan.`;
+        }
+
+        if (btnAjukan) {
+            btnAjukan.href = ajukanUrl;
+            if (memberStatus === 'aktif') {
+                btnAjukan.textContent = 'Sudah menjadi anggota aktif';
+            } else if (memberStatus === 'menunggu') {
+                btnAjukan.textContent = 'Lihat status pengajuan';
+            } else {
+                btnAjukan.textContent = 'Ajukan keanggotaan';
+            }
         }
 
         if (requestKomunitasNama) {
@@ -109,18 +120,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 requestStatusBadge.classList.add('amber');
                 requestStatusBadge.textContent = 'Menunggu persetujuan';
                 requestStatusDesc.textContent = 'Permohonanmu sedang ditinjau oleh koordinator komunitas.';
+            } else if (memberStatus === 'ditolak') {
+                requestStatusBadge.classList.add('rose');
+                requestStatusBadge.textContent = 'Pengajuan ditolak';
+                requestStatusDesc.textContent = 'Pengajuan sebelumnya belum dapat diterima. Kamu dapat mengajukan kembali atau memilih komunitas lain.';
             } else {
                 requestStatusBadge.classList.add('purple');
-                requestStatusBadge.textContent = 'Siap diajukan';
-                requestStatusDesc.textContent = 'Isi formulir pengajuan di atas untuk mengajukan keanggotaan komunitas ini.';
+                requestStatusBadge.textContent = 'Belum diajukan';
+                requestStatusDesc.textContent = 'Klik tombol Ajukan keanggotaan di atas untuk mengisi formulir permohonan bergabung ke komunitas ini.';
             }
         }
-    }
-
-    if (inputDomisili) {
-        inputDomisili.addEventListener('input', function () {
-            inputDomisili.dataset.userEdited = 'true';
-        });
     }
 
     // Klik pada kartu (selain tombol Lihat komunitas) mengganti pratinjau di bawah
@@ -133,54 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 3. Validasi Formulir Pengajuan Keanggotaan
-    if (joinForm) {
-        const consentCheckbox = document.getElementById('setujuPrivasi');
-        const consentError = document.getElementById('consentError');
-
-        joinForm.addEventListener('submit', function (e) {
-            const namaInput = document.getElementById('namaPanggilan');
-            const domisiliInput = document.getElementById('wilayahDomisili');
-            const alasanInput = document.getElementById('alasanBergabung');
-
-            let isValid = true;
-
-            if (namaInput && namaInput.value.trim() === '') {
-                namaInput.focus();
-                isValid = false;
-            } else if (domisiliInput && domisiliInput.value.trim() === '') {
-                domisiliInput.focus();
-                isValid = false;
-            } else if (alasanInput && alasanInput.value.trim() === '') {
-                alasanInput.focus();
-                isValid = false;
-            }
-
-            if (consentCheckbox && !consentCheckbox.checked) {
-                isValid = false;
-                if (consentError) {
-                    consentError.textContent = 'Centang persetujuan privasi dan kesepakatan komunitas terlebih dahulu.';
-                    consentError.style.display = 'block';
-                }
-            } else if (consentError) {
-                consentError.style.display = 'none';
-            }
-
-            if (!isValid) {
-                e.preventDefault();
-            }
-        });
-
-        if (consentCheckbox && consentError) {
-            consentCheckbox.addEventListener('change', function () {
-                if (consentCheckbox.checked) {
-                    consentError.style.display = 'none';
-                }
-            });
-        }
-    }
-
-    // 4. Tutup Alert Flash
+    // 3. Tutup Alert Flash
     document.querySelectorAll('.komunitas-alert-close').forEach(function (btn) {
         btn.addEventListener('click', function () {
             const alertBox = this.closest('.komunitas-alert');
