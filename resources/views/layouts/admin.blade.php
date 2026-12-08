@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#493653">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <title>@yield('title', 'Manajemen Program') - AMANKAN</title>
     <!-- Google Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,18 +75,19 @@
 
             <!-- Verifikasi Laporan -->
             <div class="flex flex-col gap-0.5">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted">
-                    <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] opacity-70">
+                <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.laporan.*', 'admin.pertanyaan.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
+                    <img src="{{ asset('assets/icons/clipboard-check.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.laporan.*', 'admin.pertanyaan.*') ? '' : 'opacity-70' }}">
                     <span>Verifikasi laporan</span>
                 </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar laporan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Pengaturan pertanyaan</a>
+                <a href="{{ route('admin.laporan.index') }}" class="{{ request()->routeIs('admin.laporan.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Daftar laporan</a>
+                <a href="{{ route('admin.pertanyaan.index') }}" class="{{ request()->routeIs('admin.pertanyaan.index') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Pengaturan pertanyaan</a>
+                <a href="{{ route('admin.pertanyaan.create') }}" class="{{ request()->routeIs('admin.pertanyaan.create', 'admin.pertanyaan.edit') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">Tambah/edit pertanyaan</a>
             </div>
 
-            <!-- Manajemen Program (Aktif) -->
+            <!-- Manajemen Program -->
             <div class="flex flex-col gap-0.5 mt-1">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-purple font-medium">
-                    <img src="{{ asset('assets/icons/sprout.svg') }}" class="w-[18px] h-[18px]">
+                <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.program.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
+                    <img src="{{ asset('assets/icons/sprout.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.program.*') ? '' : 'opacity-70' }}">
                     <span>Manajemen program</span>
                 </div>
                 <a href="{{ route('admin.program.index') }}" class="{{ request()->routeIs('admin.program.index') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
@@ -116,10 +119,10 @@
                 <span>Layanan bantuan</span>
             </div>
 
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
+            <a href="{{ route('admin.artikel.index') }}" class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg hover:text-brand-dark rounded-lg transition-colors">
                 <img src="{{ asset('assets/icons/book-open.svg') }}" class="w-[18px] h-[18px] opacity-70">
                 <span>Artikel</span>
-            </div>
+            </a>
 
             <!-- Komunitas -->
             <div class="flex flex-col mt-1">
@@ -145,10 +148,10 @@
                 <span>Pengaduan</span>
             </div>
 
-            <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
-                <img src="{{ asset('assets/icons/user-round.svg') }}" class="w-[18px] h-[18px] opacity-70">
+            <a href="{{ route('admin.profil.index') }}" class="{{ request()->routeIs('admin.profil.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-bg' }} flex items-center gap-2.5 h-[34px] px-3 rounded-lg transition-colors">
+                <img src="{{ asset('assets/icons/user-round.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.profil.*') ? '' : 'opacity-70' }}">
                 <span>Profil</span>
-            </div>
+            </a>
         </nav>
 
         <!-- Pengingat Privasi -->
@@ -172,18 +175,20 @@
             <p class="text-[13px] text-brand-muted">Langkah kecil, dukungan berarti.</p>
 
             <div class="flex items-center gap-4">
+                <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">Data contoh</span>
+
                 <button class="w-5 h-5 flex items-center justify-center text-brand-muted hover:text-brand-dark">
                     <img src="{{ asset('assets/icons/notifikasi.svg') }}" class="w-4 h-4 object-contain">
                 </button>
 
                 <div class="w-px h-6 bg-brand-border"></div>
-                <div class="flex items-center gap-2.5 cursor-pointer">
+                <a href="{{ route('admin.profil.index') }}" class="flex items-center gap-2.5 cursor-pointer hover:opacity-85 transition-opacity">
                     <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft flex items-center justify-center text-brand-purple text-[12px] font-semibold">
-                        AD
+                        {{ strtoupper(substr(auth('admin')->user()->nama_admin ?? 'AD', 0, 2)) }}
                     </div>
-                    <span class="text-[13px] font-semibold text-brand-dark">Administrator</span>
+                    <span class="text-[13px] font-semibold text-brand-dark">{{ auth('admin')->user()->nama_admin ?? 'Administrator' }}</span>
                     <span class="text-[14px] text-brand-purple">⌄</span>
-                </div>
+                </a>
             </div>
         </header>
 
@@ -219,6 +224,13 @@
         </footer>
     </main>
 
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
     @stack('scripts')
 </body>
 </html>
