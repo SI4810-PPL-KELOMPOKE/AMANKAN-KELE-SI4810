@@ -48,7 +48,7 @@
         </div>
     </div>
 
-    <!-- Banner Ungu Kode Laporan & Status (Sesuai Mockup) -->
+    <!-- banner kode laporan dan status -->
     <div class="bg-brand-purpleLight border border-brand-border rounded-2xl px-6 py-5 flex items-center justify-between">
         <div class="flex items-center gap-4">
             <div class="w-11 h-11 rounded-full bg-white/80 flex items-center justify-center text-brand-purple shrink-0">
@@ -76,7 +76,7 @@
         </span>
     </div>
 
-    <!-- Banner Privasi Dinamis (Sesuai Status Anonim) -->
+    <!-- banner privasi pelapor -->
     @if($isAnonim)
     <div class="bg-brand-greenLight border border-[#d6e4da] rounded-2xl px-5 py-4 flex items-start gap-3.5">
         <svg class="w-5 h-5 text-brand-green mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -101,10 +101,10 @@
     </div>
     @endif
 
-    <!-- Grid 2 Kolom Sesuai Mockup -->
+    <!-- layout 2 kolom -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-        <!-- KOLOM KIRI (2/3 Lebar): Informasi Kejadian, Histori Penanganan, Catatan yang Terlihat oleh Pelapor -->
+        <!-- kolom kiri: informasi kejadian dan histori -->
         <div class="lg:col-span-2 flex flex-col gap-6">
 
             <!-- 1. Kartu Informasi Kejadian -->
@@ -227,7 +227,7 @@
                 </div>
             </div>
 
-            <!-- 3. Kartu Catatan yang Terlihat oleh Pelapor (Sesuai Mockup) -->
+            <!-- catatan untuk pelapor -->
             <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-2">
                 <h3 class="text-[16px] font-bold text-brand-dark">Catatan yang terlihat oleh pelapor</h3>
                 <span class="text-[11px] text-brand-muted">
@@ -240,7 +240,7 @@
 
         </div>
 
-        <!-- KOLOM KANAN: Form Verifikasi & Pembaruan + Kartu Pilihan Status -->
+        <!-- kolom kanan: form verifikasi laporan -->
         <div class="flex flex-col gap-5 sticky top-6">
 
             <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-5">
@@ -329,7 +329,7 @@
                 </form>
             </div>
 
-            <!-- Kartu Hijau Pilihan Status (Sesuai Mockup) -->
+            <!-- info pilihan status -->
             <div class="bg-brand-greenLight border border-[#d6e4da] rounded-2xl p-5 flex items-start gap-3">
                 <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="w-4 h-4 mt-0.5 shrink-0">
                 <div class="flex flex-col gap-1">

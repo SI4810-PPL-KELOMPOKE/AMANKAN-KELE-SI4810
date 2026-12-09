@@ -51,10 +51,10 @@
         </div>
     @endif
 
-    <!-- Grid 2 Kolom (Sesuai Mockup Figma A22) -->
+    <!-- layout 2 kolom -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-        <!-- KOLOM KIRI (2/3 Lebar): Informasi Akun & Notifikasi -->
+        <!-- kolom kiri: informasi akun dan notifikasi -->
         <form method="POST" action="{{ route('admin.profil.update') }}" id="formProfilAdmin" class="lg:col-span-2 flex flex-col gap-6">
             @csrf
             @method('PUT')
@@ -187,7 +187,7 @@
             </div>
         </form>
 
-        <!-- KOLOM KANAN (1/3 Lebar): Keamanan Akun & Batas Kewenangan -->
+        <!-- kolom kanan: keamanan akun dan batas kewenangan -->
         <div class="flex flex-col gap-6">
 
             <!-- Kartu Keamanan Akun -->
@@ -205,7 +205,7 @@
                     </div>
                 </div>
 
-                <!-- 2 Tombol Keamanan (Sesuai Mockup Figma A22) -->
+                <!-- tombol keamanan akun -->
                 <div class="flex flex-wrap items-center gap-2.5 pt-1">
                     <button type="button" onclick="document.getElementById('kata_sandi_lama').focus()"
                             class="px-4 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
@@ -280,7 +280,7 @@
         </div>
     </div>
 
-    <!-- Kartu Bawah Full-Width: Simpan Preferensi (Sesuai Mockup Figma A22) -->
+    <!-- tombol simpan preferensi -->
     <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
         <div>
             <h2 class="text-[16px] font-bold text-brand-dark">Simpan preferensi</h2>

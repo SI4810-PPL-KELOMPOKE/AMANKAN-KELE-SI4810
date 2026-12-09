@@ -12,7 +12,7 @@
         <p class="text-[13px] text-brand-muted">Senin, 2 November 2026 · Kelola antrean sesuai kewenangan penanganan.</p>
     </div>
 
-    <!-- Banner Perlindungan Privasi Anonim (KNF-02 & UC-13) -->
+    <!-- banner privasi anonim -->
     <div class="bg-brand-greenLight border border-[#d6e4da] rounded-2xl px-5 py-4 flex items-start gap-3.5">
         <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="w-5 h-5 mt-0.5 shrink-0">
         <div class="flex flex-col gap-0.5">
@@ -48,11 +48,11 @@
         </div>
     </div>
 
-    <!-- Kartu Tabel Antrean Laporan & Filter 2 Baris Sesuai Mockup A01 -->
+    <!-- daftar antrean laporan dan filter -->
     <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-5">
         <h2 class="text-[16px] font-bold text-brand-dark">Antrean laporan</h2>
 
-        <!-- Form Filter 2 Baris Persis Mockup A01 -->
+        <!-- form filter laporan -->
         <form method="GET" action="{{ route('admin.laporan.index') }}" class="flex flex-col gap-3">
             <!-- Baris 1: 4 Kolom -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
@@ -180,7 +180,7 @@
             </table>
         </div>
 
-        <!-- Baris Paginasi Sesuai Mockup A01 -->
+        <!-- paginasi -->
         <div class="flex items-center justify-between pt-2 text-[12px] text-brand-muted">
             <span>Menampilkan 1–{{ $daftarLaporan->count() }} dari {{ $statistik['total'] }} laporan</span>
             <div class="flex items-center gap-1.5">

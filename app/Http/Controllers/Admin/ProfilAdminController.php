@@ -10,7 +10,7 @@ use Illuminate\Validation\Rule;
 
 class ProfilAdminController extends Controller
 {
-    // Menampilkan halaman profil admin yang sedang login
+    // menampilkan halaman profil admin
     public function index()
     {
         $admin = Auth::guard('admin')->user();
@@ -18,7 +18,7 @@ class ProfilAdminController extends Controller
         return view('admin.profil.index', compact('admin'));
     }
 
-    // Memperbarui informasi profil admin
+    // mengubah informasi profil admin
     public function update(Request $request)
     {
         $admin = Auth::guard('admin')->user();
@@ -53,7 +53,7 @@ class ProfilAdminController extends Controller
             ->with('success', 'Profil admin berhasil diperbarui.');
     }
 
-    // Memperbarui kata sandi admin dengan enkripsi bcrypt
+    // mengubah kata sandi admin
     public function updatePassword(Request $request)
     {
         $admin = Auth::guard('admin')->user();
