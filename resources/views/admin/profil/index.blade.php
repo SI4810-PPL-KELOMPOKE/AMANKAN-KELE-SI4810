@@ -5,7 +5,7 @@
 @section('content')
 <div class="px-5 sm:px-9 py-7 flex flex-col gap-6">
 
-    <!-- Header Halaman (Sesuai Mockup Figma A22) -->
+    <!-- Header Halaman  -->
     <div class="flex flex-col gap-1">
         <p class="text-[12px] text-brand-muted">Admin / Profil / A22</p>
         <h1 class="text-[28px] font-bold text-brand-dark tracking-tight">Profil admin</h1>
@@ -14,7 +14,7 @@
         </p>
     </div>
 
-    <!-- Banner Hijau Atas (Sesuai Mockup Figma A22) -->
+    <!-- Banner Hijau Atas -->
     <div class="bg-brand-greenLight border border-[#d6e4da] rounded-2xl px-5 py-4 flex items-start gap-3.5">
         <svg class="w-5 h-5 text-brand-green mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
