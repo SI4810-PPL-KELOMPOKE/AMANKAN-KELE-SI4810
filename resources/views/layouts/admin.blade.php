@@ -174,9 +174,6 @@
         <header class="h-[84px] bg-white border-b border-brand-border flex items-center justify-between px-9 shrink-0">
             <p class="text-[13px] text-brand-muted">Langkah kecil, dukungan berarti.</p>
 
-            <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">Data contoh</span>
-
                 <button class="w-5 h-5 flex items-center justify-center text-brand-muted hover:text-brand-dark">
                     <img src="{{ asset('assets/icons/notifikasi.svg') }}" class="w-4 h-4 object-contain">
                 </button>
