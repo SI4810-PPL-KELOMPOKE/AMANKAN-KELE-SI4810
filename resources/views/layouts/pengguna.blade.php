@@ -500,7 +500,6 @@
 
         <form action="{{ route('logout') }}" method="POST" style="margin:0;">
             @csrf
-            <input type="hidden" name="quick_exit" value="1">
             <button type="submit" class="quick-logout" style="background:none;border:none;padding:0;cursor:pointer;width:100%;text-align:left;">
                 <img src="{{ asset('assets/icons/log-out.svg') }}" alt="">
                 <span>Keluar cepat ↗</span>

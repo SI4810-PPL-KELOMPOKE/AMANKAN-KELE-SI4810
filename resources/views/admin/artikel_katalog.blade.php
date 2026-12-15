@@ -142,9 +142,12 @@
             <p class="text-[12px] font-normal text-brand-muted leading-relaxed">Bagikan hanya yang kamu rasa nyaman.</p>
         </div>
 
-        <a href="{{ url('/') }}" class="text-[13px] text-brand-dark hover:text-brand-purple transition-colors pt-1">
-            [→ Keluar cepat ↗
-        </a>
+        <form action="{{ route('logout') }}" method="POST" class="inline pt-1">
+            @csrf
+            <button type="submit" class="text-[13px] text-brand-dark hover:text-brand-purple transition-colors cursor-pointer bg-transparent border-0 p-0 font-normal">
+                Keluar cepat ↗
+            </button>
+        </form>
     </aside>
 
     <!-- Area Utama Katalog Edukasi -->

@@ -167,6 +167,9 @@ class LaporanKekerasanController extends Controller
         $reviewData = session('laporan_review', []);
         if (!empty($reviewData)) {
             foreach ($reviewData as $k => $v) {
+                if ($k === 'bukti') {
+                    continue;
+                }
                 if (!$request->has($k) && $v !== null) {
                     $request->merge([$k => $v]);
                 }
@@ -203,9 +206,10 @@ class LaporanKekerasanController extends Controller
             $field = 'jawaban.' . $item->id_pertanyaan;
             $wajib = $item->wajib_diisi ? 'required' : 'nullable';
 
-            $pilihan = array_filter(
-                array_map('trim', explode(',', $item->pilihan_jawaban ?? ''))
-            );
+            $decoded = json_decode($item->pilihan_jawaban ?? '', true);
+            $pilihan = is_array($decoded)
+                ? array_values(array_filter(array_map('trim', $decoded)))
+                : array_values(array_filter(array_map('trim', explode(',', $item->pilihan_jawaban ?? ''))));
 
             if (in_array($item->tipe_isian, ['teks', 'paragraf'])) {
                 $rules[$field] = [$wajib, 'string'];
@@ -254,8 +258,8 @@ class LaporanKekerasanController extends Controller
             Log::warning('Check/create pengguna failed: ' . $e->getMessage());
         }
 
-        // simpan file bukti upload
-        $savedBukti = [];
+        // ambil file bukti yang sudah diunggah pada tahap review, plus upload baru jika ada
+        $savedBukti = is_array($reviewData['bukti'] ?? null) ? $reviewData['bukti'] : [];
         if ($request->hasFile('bukti')) {
             foreach ($request->file('bukti') as $file) {
                 if ($file && $file->isValid()) {
