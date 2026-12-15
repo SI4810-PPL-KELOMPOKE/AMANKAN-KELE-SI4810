@@ -163,9 +163,12 @@
             <p class="text-[12px] font-normal text-brand-muted leading-relaxed">Bagikan hanya yang kamu rasa nyaman.</p>
         </div>
 
-        <a href="{{ route('home') }}" class="text-[13px] text-brand-dark hover:text-brand-purple transition-colors pt-1">
-            Keluar cepat ↗
-        </a>
+        <form action="{{ route('admin.logout') }}" method="POST" class="pt-1">
+            @csrf
+            <button type="submit" class="text-[13px] text-brand-dark hover:text-brand-purple transition-colors text-left cursor-pointer">
+                Keluar cepat ↗
+            </button>
+        </form>
     </aside>
 
     <!-- Area Kerja Utama -->

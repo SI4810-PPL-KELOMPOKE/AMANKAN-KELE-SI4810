@@ -173,10 +173,6 @@ class LoginPenggunaController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        if ($request->boolean('quick_exit')) {
-            return redirect()->route('home');
-        }
-
         return redirect()->route('login')
             ->with('status', 'Kamu telah keluar dari akun dengan aman.');
     }

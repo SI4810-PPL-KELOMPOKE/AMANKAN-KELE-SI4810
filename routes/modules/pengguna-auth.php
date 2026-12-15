@@ -12,6 +12,7 @@ use App\Http\Controllers\User\DashboardPenggunaController;
 
 // Portal Masuk Akun Utama (/login) — terhubung langsung dengan tombol "Masuk" di Landing Page
 Route::get('/login', [LoginPenggunaController::class, 'showLoginForm'])
+    ->middleware('prevent.back')
     ->name('login');
 
 Route::post('/login', [LoginPenggunaController::class, 'login'])
@@ -26,6 +27,7 @@ Route::post('/logout', [LoginPenggunaController::class, 'logout'])
 // Alias khusus prefix /pengguna
 Route::prefix('pengguna')->name('pengguna.')->group(function () {
     Route::get('/login', [LoginPenggunaController::class, 'showLoginForm'])
+        ->middleware('prevent.back')
         ->name('login');
 
     Route::post('/login', [LoginPenggunaController::class, 'login'])
@@ -37,6 +39,7 @@ Route::prefix('pengguna')->name('pengguna.')->group(function () {
 
 // Halaman Ringkasan / Dashboard Pengguna setelah berhasil masuk (ui/Dashboard pengguna.png)
 Route::get('/dashboard', [DashboardPenggunaController::class, 'index'])
+    ->middleware('prevent.back')
     ->name('pengguna.dashboard');
 
 Route::redirect('/home', '/dashboard');
