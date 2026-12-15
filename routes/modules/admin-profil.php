@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProfilAdminController;
 
 //Pengelolaan Profil Admin 
-Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'prevent.back'])->group(function () {
     Route::get('/profil', [ProfilAdminController::class, 'index'])
         ->name('profil.index');
 

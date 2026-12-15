@@ -220,7 +220,11 @@
                                           {{ $item->wajib_diisi ? 'required' : '' }}>{{ old('jawaban.' . $item->id_pertanyaan) }}</textarea>
 
                             @elseif ($item->tipe_isian == 'pilihan_ganda')
-                                @foreach (explode(',', $item->pilihan_jawaban ?? '') as $pilihan)
+                                @php
+                                    $opsiDecoded = json_decode($item->pilihan_jawaban ?? '', true);
+                                    $opsiList = is_array($opsiDecoded) ? $opsiDecoded : explode(',', $item->pilihan_jawaban ?? '');
+                                @endphp
+                                @foreach ($opsiList as $pilihan)
                                     <label class="{{ $option }}">
                                         <input type="radio"
                                                class="accent-amk-primary"
@@ -233,7 +237,11 @@
                                 @endforeach
 
                             @elseif ($item->tipe_isian == 'checkbox')
-                                @foreach (explode(',', $item->pilihan_jawaban ?? '') as $pilihan)
+                                @php
+                                    $opsiDecoded = json_decode($item->pilihan_jawaban ?? '', true);
+                                    $opsiList = is_array($opsiDecoded) ? $opsiDecoded : explode(',', $item->pilihan_jawaban ?? '');
+                                @endphp
+                                @foreach ($opsiList as $pilihan)
                                     <label class="{{ $option }}">
                                         <input type="checkbox"
                                                class="accent-amk-primary"
