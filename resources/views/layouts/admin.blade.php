@@ -38,7 +38,7 @@
             }
         }
     </script>
-    <!-- CSS Admin + Program (inline dari resources) -->
+    <!-- CSS Admin + Program -->
     @vite([
         'resources/css/dashboard-admin.css',
         'resources/css/program.css',

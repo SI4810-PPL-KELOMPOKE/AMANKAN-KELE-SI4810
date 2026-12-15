@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <!-- Kartu Struktur Formulir · Versi 3 (Sesuai Mockup A02) -->
+    <!-- daftar struktur formulir -->
     <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-5">
         <h2 class="text-[16px] font-bold text-brand-dark">Struktur formulir · Versi 3</h2>
 
@@ -177,7 +177,7 @@
         </div>
     </div>
 
-    <!-- Modal Publikasikan Pertanyaan Laporan (Sesuai Mockup A02) -->
+    <!-- modal publikasi formulir -->
     <div id="modalPublikasi" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white border border-brand-border rounded-2xl shadow-xl max-w-lg w-full p-6 flex flex-col gap-4">
             <div class="flex items-center justify-between">
@@ -208,7 +208,7 @@
         </div>
     </div>
 
-    <!-- Modal Informasi Field Inti Terkunci (Pemberitahuan Bisnis & Keamanan) -->
+    <!-- modal info field terkunci -->
     <div id="modalFieldTerkunci" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white border border-brand-border rounded-2xl shadow-xl max-w-md w-full p-6 flex flex-col gap-4">
             <div class="flex items-start gap-3.5">

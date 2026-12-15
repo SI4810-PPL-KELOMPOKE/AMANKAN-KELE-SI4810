@@ -1,9 +1,5 @@
-// Service Worker PWA - AMANKAN
-// Referensi: https://web.dev/learn/pwa/service-workers & laravel-pwa-service-worker
-// Strategi:
-// 1. Pre-cache aset statis & halaman offline saat install
-// 2. Network-First dengan offline fallback untuk navigasi halaman
-// 3. Cache-First untuk aset statis (JS, CSS, ikon, gambar)
+// service worker PWA AMANKAN
+// menyimpan cache aset statis dan halaman offline
 
 const CACHE_VERSION = 'amankan-pwa-v1';
 const OFFLINE_URL = '/offline.html';
@@ -15,7 +11,7 @@ const PRECACHE_ASSETS = [
     '/js/laporan.js',
 ];
 
-// 1. Install: simpan aset dasar & halaman fallback offline ke Cache Storage
+// simpan aset dasar ke cache saat install
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_ASSETS))
@@ -23,7 +19,7 @@ self.addEventListener('install', (event) => {
     self.skipWaiting();
 });
 
-// 2. Activate: hapus cache versi lama agar tidak menumpuk
+// hapus cache versi lama saat activate
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((keys) =>
@@ -37,17 +33,17 @@ self.addEventListener('activate', (event) => {
     self.clients.claim();
 });
 
-// 3. Fetch: cegat permintaan jaringan
+// menangani request jaringan dan mode offline
 self.addEventListener('fetch', (event) => {
     const { request } = event;
 
-    // Hanya tangani method GET & origin yang sama (agar POST form/CSRF aman)
+    // hanya proses request GET dari domain yang sama
     if (request.method !== 'GET') return;
 
     const url = new URL(request.url);
     if (url.origin !== self.location.origin) return;
 
-    // A. Navigasi halaman HTML -> Network-First, jika offline tampilkan offline.html
+    // untuk halaman html, tampilkan offline.html kalau internet putus
     if (request.mode === 'navigate') {
         event.respondWith(
             fetch(request).catch(() => caches.match(OFFLINE_URL))
@@ -55,7 +51,7 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // B. Aset statis -> Cache-First, jika belum ada ambil dari jaringan lalu simpan
+    // untuk file statis, ambil dari cache dulu lalu jaringan
     const isStaticAsset = /\.(?:css|js|svg|png|jpg|jpeg|webp|ico|webmanifest)$/i.test(url.pathname);
     if (isStaticAsset) {
         event.respondWith(

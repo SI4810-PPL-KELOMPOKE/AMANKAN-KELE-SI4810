@@ -76,7 +76,7 @@ $urutan = $request->get('urutkan', 'terbaru');
     }
   public function updateStatus(Request $request, $id)
     {
-        // validasi sesuai UC-13: status dan catatan penanganan wajib diisi
+        // validasi status dan catatan penanganan
         $validated = $request->validate([
             'status_laporan'   => 'required|in:diajukan,diverifikasi,diproses,selesai,ditolak',
             'catatan'          => 'required|string|min:5',
@@ -101,7 +101,7 @@ $urutan = $request->get('urutkan', 'terbaru');
             ?? Auth::guard('admin')->id()
             ?? Admin::value('id_admin');
             
-        // 2. simpan ke tabel riwayat_penanganan
+        // simpan ke riwayat penanganan
         RiwayatPenanganan::create([
             'id_laporan'       => $laporan->id_laporan,
             'id_admin'         => $idAdmin,

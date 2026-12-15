@@ -2,6 +2,18 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\KomunitasPerempuanController;
+use App\Http\Controllers\User\KomunitasController;
+
+// Rute Komunitas Ruang Pengguna
+Route::prefix('pengguna')->name('pengguna.')->group(function () {
+    Route::get('/komunitas', [KomunitasController::class, 'index'])->name('komunitas.index');
+    Route::get('/komunitas/ajukan', [KomunitasController::class, 'ajukanForm'])->name('komunitas.ajukan.semua');
+    Route::get('/komunitas/saya', [KomunitasController::class, 'komunitasSaya'])->name('komunitas.saya');
+    Route::delete('/komunitas/keanggotaan/{id_keanggotaan}/keluar', [KomunitasController::class, 'keluar'])->name('komunitas.keluar');
+    Route::get('/komunitas/{id_komunitas}', [KomunitasController::class, 'show'])->name('komunitas.show');
+    Route::get('/komunitas/{id_komunitas}/ajukan', [KomunitasController::class, 'ajukanForm'])->name('komunitas.ajukan');
+    Route::post('/komunitas/{id_komunitas}/join', [KomunitasController::class, 'join'])->name('komunitas.join');
+});
 
 Route::prefix('admin')->name('admin')->group(function () {
     Route::get('/komunitas', [KomunitasPerempuanController::class, 'index'])->name('komunitas.index');

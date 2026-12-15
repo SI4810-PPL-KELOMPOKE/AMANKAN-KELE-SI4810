@@ -157,6 +157,44 @@
             font-weight: 600;
         }
 
+        .sidebar-link.active img {
+            opacity: 1;
+        }
+
+        .sidebar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sidebar-submenu {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-top: 2px;
+        }
+
+        .sidebar-sublink {
+            display: flex;
+            align-items: center;
+            padding: 7px 10px 7px 41px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .sidebar-sublink:hover {
+            background: var(--purple-light);
+            color: var(--purple);
+        }
+
+        .sidebar-sublink.active {
+            background: var(--purple-light);
+            color: var(--purple);
+            font-weight: 600;
+        }
+
         .privacy-card {
             margin-top: 27px;
             padding: 16px;
@@ -404,10 +442,27 @@
                 <span>Pemberdayaan</span>
             </a>
 
-            <a href="#" class="sidebar-link">
-                <img src="{{ asset('assets/icons/users.svg') }}" alt="">
-                <span>Komunitas</span>
-            </a>
+            <div class="sidebar-group">
+                <a href="{{ route('pengguna.komunitas.index') }}"
+                   class="sidebar-link {{ request()->routeIs('pengguna.komunitas.*') ? 'active' : '' }}">
+                    <img src="{{ asset(request()->routeIs('pengguna.komunitas.*') ? 'assets/icons/users-active.svg' : 'assets/icons/users.svg') }}" alt="">
+                    <span>Komunitas</span>
+                </a>
+                <div class="sidebar-submenu">
+                    <a href="{{ route('pengguna.komunitas.index') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.komunitas.index', 'pengguna.komunitas.show') ? 'active' : '' }}">
+                        Daftar Komunitas
+                    </a>
+                    <a href="{{ route('pengguna.komunitas.ajukan.semua') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.komunitas.ajukan*') ? 'active' : '' }}">
+                        Ajukan Keanggotaan
+                    </a>
+                    <a href="{{ route('pengguna.komunitas.saya') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.komunitas.saya*') ? 'active' : '' }}">
+                        Komunitas Saya
+                    </a>
+                </div>
+            </div>
 
             <a href="{{ route('edukasi.index') }}" class="sidebar-link {{ request()->routeIs('edukasi.*') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/book-open.svg') }}" alt="">
@@ -464,8 +519,6 @@
             </span>
 
             <div class="topbar-account">
-
-                <span class="sample-badge">Data contoh</span>
 
                 <img
                     src="{{ asset('assets/icons/bell.svg') }}"
