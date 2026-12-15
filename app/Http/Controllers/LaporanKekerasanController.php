@@ -258,8 +258,8 @@ class LaporanKekerasanController extends Controller
             Log::warning('Check/create pengguna failed: ' . $e->getMessage());
         }
 
-        // simpan file bukti upload
-        $savedBukti = [];
+        // ambil file bukti yang sudah diunggah pada tahap review, plus upload baru jika ada
+        $savedBukti = is_array($reviewData['bukti'] ?? null) ? $reviewData['bukti'] : [];
         if ($request->hasFile('bukti')) {
             foreach ($request->file('bukti') as $file) {
                 if ($file && $file->isValid()) {
