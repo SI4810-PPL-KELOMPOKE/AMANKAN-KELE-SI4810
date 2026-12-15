@@ -11,6 +11,7 @@ use App\Http\Controllers\Psikolog\MateriPsikoedukasiController;
 
 Route::prefix('psikolog')
     ->name('psikolog.')
+    ->middleware('prevent.back')
     ->group(function () {
         Route::get('/materi', [MateriPsikoedukasiController::class, 'index'])->name('materi.index');
         Route::get('/materi/create', [MateriPsikoedukasiController::class, 'create'])->name('materi.create');
