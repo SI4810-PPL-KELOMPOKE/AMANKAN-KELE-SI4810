@@ -394,73 +394,83 @@ function initDraftStorage() {
     const rowDraft = document.getElementById('rowDraftLaporan');
     const badgeDraft = document.getElementById('badgeDraftCount');
 
-    // 1. Cek & pulihkan isian di form laporan
-    if (form) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                const kronologi = document.getElementById('kronologi');
-                if (kronologi && !kronologi.value.trim() && data.kronologi) {
-                    restoreDraftValues(data);
-                }
-            } catch (err) {
-                console.warn('Draft parse error:', err);
-            }
-        }
+    restoreDraftIntoForm(form);
+    syncDraftRowUI(rowDraft, badgeDraft);
+    bindSaveDraftButton(btnSimpanDraf);
+    bindDeleteDraftButton(rowDraft, badgeDraft);
+}
+
+function readStoredDraft() {
+    const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
+    if (!raw) return null;
+
+    try {
+        return JSON.parse(raw);
+    } catch (err) {
+        console.warn('Draft parse error:', err);
+        return null;
+    }
+}
+
+function restoreDraftIntoForm(form) {
+    if (!form) return;
+    const data = readStoredDraft();
+    const kronologi = document.getElementById('kronologi');
+
+    if (data && kronologi && !kronologi.value.trim() && data.kronologi) {
+        restoreDraftValues(data);
+    }
+}
+
+function setDraftVisibility(rowDraft, badgeDraft, visible) {
+    const displayVal = visible ? '' : 'none';
+    if (rowDraft) rowDraft.style.display = displayVal;
+    if (badgeDraft) badgeDraft.style.display = displayVal;
+}
+
+function syncDraftRowUI(rowDraft, badgeDraft) {
+    if (!rowDraft) return;
+    const data = readStoredDraft();
+    if (!data) {
+        setDraftVisibility(rowDraft, badgeDraft, false);
+        return;
     }
 
-    // 2. Cek status draf di halaman Laporan Saya (index)
-    if (rowDraft) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                rowDraft.style.display = '';
-                if (badgeDraft) badgeDraft.style.display = '';
-                const savedEl = document.getElementById('draftSavedAt');
-                if (savedEl && data.saved_at) {
-                    const d = new Date(data.saved_at);
-                    savedEl.textContent = 'Diubah ' + d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' +
-                        d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-                }
-            } catch (err) {
-                rowDraft.style.display = 'none';
-                if (badgeDraft) badgeDraft.style.display = 'none';
-            }
-        } else {
-            rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
-        }
+    setDraftVisibility(rowDraft, badgeDraft, true);
+    const savedEl = document.getElementById('draftSavedAt');
+    if (savedEl && data.saved_at) {
+        const d = new Date(data.saved_at);
+        const datePart = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+        const timePart = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        savedEl.textContent = `Diubah ${datePart} · ${timePart} WIB`;
     }
+}
 
-    if (btnSimpanDraf) {
-        btnSimpanDraf.addEventListener('click', function (e) {
-            e.preventDefault();
-            saveDraft();
-        });
-    }
+function bindSaveDraftButton(btnSimpanDraf) {
+    if (!btnSimpanDraf) return;
+    btnSimpanDraf.addEventListener('click', function (e) {
+        e.preventDefault();
+        saveDraft();
+    });
+}
 
-    // 3. Tombol konfirmasi hapus draf di popup modal
+function bindDeleteDraftButton(rowDraft, badgeDraft) {
     const btnConfirmHapusDraf = document.getElementById('btnConfirmHapusDraf');
-    if (btnConfirmHapusDraf) {
-        btnConfirmHapusDraf.addEventListener('click', function () {
-            localStorage.removeItem(STORAGE_KEY_DRAFT);
-            localStorage.removeItem('amankan_laporan_draft_v1');
-            localStorage.removeItem('amk_draft_laporan');
-            sessionStorage.removeItem(STORAGE_KEY_DRAFT);
+    if (!btnConfirmHapusDraf) return;
 
-            // Sembunyikan baris draf dan badge draf secara instan di UI
-            if (rowDraft) rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
+    btnConfirmHapusDraf.addEventListener('click', function () {
+        localStorage.removeItem(STORAGE_KEY_DRAFT);
+        localStorage.removeItem('amankan_laporan_draft_v1');
+        localStorage.removeItem('amk_draft_laporan');
+        sessionStorage.removeItem(STORAGE_KEY_DRAFT);
 
-            // Tutup modal popup
-            const modal = document.getElementById('modalHapusDraf');
-            if (modal) modal.classList.remove('active');
+        setDraftVisibility(rowDraft, badgeDraft, false);
 
-            alert('Draf laporan berhasil dihapus.');
-        });
-    }
+        const modal = document.getElementById('modalHapusDraf');
+        if (modal) modal.classList.remove('active');
+
+        alert('Draf laporan berhasil dihapus.');
+    });
 }
 
 function saveDraft() {
