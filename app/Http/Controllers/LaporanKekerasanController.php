@@ -16,131 +16,162 @@ class LaporanKekerasanController extends Controller
 {
     public function index(Request $request)
     {
-        $dbConnected = true;
         try {
-            $laporan = LaporanKekerasan::orderByDesc('tanggal_laporan')
-                ->when($request->filled('cari'), function ($q) use ($request) {
-                    // cari nomor id laporan atau kata kunci
-                    $cari = preg_replace('/^AMK-\d{4}-0*/i', '', $request->cari);
-                    $q->where(function ($sub) use ($cari, $request) {
-                        $sub->where('id_laporan', 'like', "%{$cari}%")
-                            ->orWhere('jenis_kekerasan', 'like', "%{$request->cari}%")
-                            ->orWhere('kronologi', 'like', "%{$request->cari}%");
-                    });
-                })
-                ->when($request->filled('status'), function ($q) use ($request) {
-                    $status = $request->status;
-                    if ($status === 'diajukan') {
-                        $q->whereIn('status_laporan', ['diajukan', 'dalam_peninjauan', 'diverifikasi']);
-                    } else {
-                        $q->where('status_laporan', $status);
-                    }
-                })
-                ->when($request->filled('tanggal'), function ($q) use ($request) {
-                    if ($request->tanggal === 'current_month') {
-                        $q->whereMonth('tanggal_laporan', now()->month)
-                          ->whereYear('tanggal_laporan', now()->year);
-                    } elseif ($request->tanggal === 'last_month') {
-                        $q->whereMonth('tanggal_laporan', now()->subMonth()->month)
-                          ->whereYear('tanggal_laporan', now()->subMonth()->year);
-                    }
-                })
-                ->get();
+            $laporan = $this->queryLaporanFromDatabase($request);
         } catch (\Throwable $e) {
-            $dbConnected = false;
             Log::warning('Database connection failed on laporan.index: ' . $e->getMessage());
-            $laporan = collect();
             session()->flash('db_error', 'Tidak dapat terhubung ke database server (' . config('database.connections.mysql.host') . '). Menampilkan data lokal/simulasi.');
-        }
-
-        // data dummy kalau database offline
-        if (!$dbConnected) {
-            $simulasiList = session()->get('laporan_simulasi_list', []);
-
-            // contoh data awal
-            if (empty($simulasiList)) {
-                $simulasiList = [
-                    [
-                        'id_laporan'       => 142,
-                        'id_pengguna'      => 1,
-                        'jenis_kekerasan'  => 'Kekerasan psikis',
-                        'tanggal_kejadian' => '2026-11-01',
-                        'lokasi_kejadian'  => 'Area permukiman di Kota Bandung, Kota Bandung, Jawa Barat',
-                        'kronologi'        => 'Pada 1 November 2026, saya menerima intimidasi dan tekanan berulang dalam percakapan di lingkungan sekitar.',
-                        'is_anonim'        => true,
-                        'status_laporan'   => 'diajukan',
-                        'tanggal_laporan'  => '2026-11-01 19:42:00',
-                    ],
-                    [
-                        'id_laporan'       => 138,
-                        'id_pengguna'      => 1,
-                        'jenis_kekerasan'  => 'Perundungan / Bullying',
-                        'tanggal_kejadian' => '2026-10-24',
-                        'lokasi_kejadian'  => 'Area kampus dan media daring',
-                        'kronologi'        => 'Penyebaran pesan yang mengganggu di grup percakapan non-resmi kampus.',
-                        'is_anonim'        => true,
-                        'status_laporan'   => 'selesai',
-                        'tanggal_laporan'  => '2026-10-25 09:15:00',
-                    ],
-                ];
-            }
-
-            // bungkus ke objek model
-            $pool = collect($simulasiList)->map(function ($item) {
-                $obj = new LaporanKekerasan([
-                    'id_pengguna'      => $item['id_pengguna'] ?? 1,
-                    'jenis_kekerasan'  => $item['jenis_kekerasan'],
-                    'tanggal_kejadian' => $item['tanggal_kejadian'],
-                    'lokasi_kejadian'  => $item['lokasi_kejadian'],
-                    'kronologi'        => $item['kronologi'],
-                    'status_laporan'   => $item['status_laporan'] ?? 'diajukan',
-                    'tanggal_laporan'  => $item['tanggal_laporan'] ?? now(),
-                ]);
-                $obj->id_laporan = $item['id_laporan'];
-                $obj->perkiraan_waktu = $item['perkiraan_waktu'] ?? null;
-                $obj->is_anonim = $item['is_anonim'] ?? true;
-                return $obj;
-            });
-
-            // filter search
-            if ($request->filled('cari')) {
-                $cari = strtolower(trim(preg_replace('/^AMK-\d{4}-0*/i', '', $request->cari)));
-                $pool = $pool->filter(function ($item) use ($cari) {
-                    return str_contains(strtolower((string)$item->id_laporan), $cari) ||
-                           str_contains(strtolower($item->jenis_kekerasan ?? ''), $cari) ||
-                           str_contains(strtolower($item->kronologi ?? ''), $cari);
-                });
-            }
-
-            // filter status
-            if ($request->filled('status')) {
-                $status = $request->status;
-                if ($status === 'diajukan') {
-                    $pool = $pool->whereIn('status_laporan', ['diajukan', 'dalam_peninjauan', 'diverifikasi']);
-                } else {
-                    $pool = $pool->where('status_laporan', $status);
-                }
-            }
-
-            // filter tanggal
-            if ($request->filled('tanggal')) {
-                if ($request->tanggal === 'current_month') {
-                    $pool = $pool->filter(function ($item) {
-                        $tgl = Carbon::parse($item->tanggal_laporan ?? $item->tanggal_kejadian);
-                        return $tgl->month === now()->month && $tgl->year === now()->year;
-                    });
-                } elseif ($request->tanggal === 'last_month') {
-                    $pool = $pool->filter(function ($item) {
-                        $tgl = Carbon::parse($item->tanggal_laporan ?? $item->tanggal_kejadian);
-                        return $tgl->month === now()->subMonth()->month && $tgl->year === now()->subMonth()->year;
-                    });
-                }
-            }
-
-            $laporan = $pool->values();
+            $laporan = $this->buildSimulasiLaporan($request);
         }
 
         return view('laporan.index', compact('laporan'));
+    }
+
+    // mengambil dan memfilter daftar laporan dari database
+    private function queryLaporanFromDatabase(Request $request)
+    {
+        $query = LaporanKekerasan::orderByDesc('tanggal_laporan');
+
+        if ($request->filled('cari')) {
+            $cari = preg_replace('/^AMK-\d{4}-0*/i', '', $request->cari);
+            $query->where(function ($sub) use ($cari, $request) {
+                $sub->where('id_laporan', 'like', "%{$cari}%")
+                    ->orWhere('jenis_kekerasan', 'like', "%{$request->cari}%")
+                    ->orWhere('kronologi', 'like', "%{$request->cari}%");
+            });
+        }
+
+        if ($request->filled('status')) {
+            $this->applyStatusFilter($query, $request->status);
+        }
+
+        if ($request->filled('tanggal')) {
+            $this->applyTanggalFilter($query, $request->tanggal);
+        }
+
+        return $query->get();
+    }
+
+    // menerapkan filter status pada query database
+    private function applyStatusFilter($query, string $status): void
+    {
+        if ($status === 'diajukan') {
+            $query->whereIn('status_laporan', ['diajukan', 'dalam_peninjauan', 'diverifikasi']);
+            return;
+        }
+
+        $query->where('status_laporan', $status);
+    }
+
+    // menerapkan filter periode tanggal pada query database
+    private function applyTanggalFilter($query, string $periode): void
+    {
+        $target = match ($periode) {
+            'current_month' => now(),
+            'last_month'    => now()->subMonth(),
+            default         => null,
+        };
+
+        if ($target) {
+            $query->whereMonth('tanggal_laporan', $target->month)
+                ->whereYear('tanggal_laporan', $target->year);
+        }
+    }
+
+    // menyiapkan data laporan simulasi saat database tidak terjangkau
+    private function buildSimulasiLaporan(Request $request)
+    {
+        $simulasiList = session()->get('laporan_simulasi_list', []);
+        if (empty($simulasiList)) {
+            $simulasiList = $this->defaultSimulasiLaporan();
+        }
+
+        $pool = collect($simulasiList)->map(fn ($item) => $this->mapSimulasiItem($item));
+
+        return $this->filterSimulasiLaporan($pool, $request)->values();
+    }
+
+    // data contoh awal untuk mode simulasi
+    private function defaultSimulasiLaporan(): array
+    {
+        return [
+            [
+                'id_laporan'       => 142,
+                'id_pengguna'      => 1,
+                'jenis_kekerasan'  => 'Kekerasan psikis',
+                'tanggal_kejadian' => '2026-11-01',
+                'lokasi_kejadian'  => 'Area permukiman di Kota Bandung, Kota Bandung, Jawa Barat',
+                'kronologi'        => 'Pada 1 November 2026, saya menerima intimidasi dan tekanan berulang dalam percakapan di lingkungan sekitar.',
+                'is_anonim'        => true,
+                'status_laporan'   => 'diajukan',
+                'tanggal_laporan'  => '2026-11-01 19:42:00',
+            ],
+            [
+                'id_laporan'       => 138,
+                'id_pengguna'      => 1,
+                'jenis_kekerasan'  => 'Perundungan / Bullying',
+                'tanggal_kejadian' => '2026-10-24',
+                'lokasi_kejadian'  => 'Area kampus dan media daring',
+                'kronologi'        => 'Penyebaran pesan yang mengganggu di grup percakapan non-resmi kampus.',
+                'is_anonim'        => true,
+                'status_laporan'   => 'selesai',
+                'tanggal_laporan'  => '2026-10-25 09:15:00',
+            ],
+        ];
+    }
+
+    // mengubah array simulasi menjadi objek model LaporanKekerasan
+    private function mapSimulasiItem(array $item): LaporanKekerasan
+    {
+        $obj = new LaporanKekerasan([
+            'id_pengguna'      => $item['id_pengguna'] ?? 1,
+            'jenis_kekerasan'  => $item['jenis_kekerasan'],
+            'tanggal_kejadian' => $item['tanggal_kejadian'],
+            'lokasi_kejadian'  => $item['lokasi_kejadian'],
+            'kronologi'        => $item['kronologi'],
+            'status_laporan'   => $item['status_laporan'] ?? 'diajukan',
+            'tanggal_laporan'  => $item['tanggal_laporan'] ?? now(),
+        ]);
+        $obj->id_laporan      = $item['id_laporan'];
+        $obj->perkiraan_waktu = $item['perkiraan_waktu'] ?? null;
+        $obj->is_anonim       = $item['is_anonim'] ?? true;
+
+        return $obj;
+    }
+
+    // menerapkan filter pencarian, status, dan tanggal pada data simulasi
+    private function filterSimulasiLaporan($pool, Request $request)
+    {
+        if ($request->filled('cari')) {
+            $cari = strtolower(trim(preg_replace('/^AMK-\d{4}-0*/i', '', $request->cari)));
+            $pool = $pool->filter(fn ($item) =>
+                str_contains(strtolower((string) $item->id_laporan), $cari) ||
+                str_contains(strtolower($item->jenis_kekerasan ?? ''), $cari) ||
+                str_contains(strtolower($item->kronologi ?? ''), $cari)
+            );
+        }
+
+        if ($request->filled('status')) {
+            $status = $request->status;
+            $pool   = $status === 'diajukan'
+                ? $pool->whereIn('status_laporan', ['diajukan', 'dalam_peninjauan', 'diverifikasi'])
+                : $pool->where('status_laporan', $status);
+        }
+
+        $target = match ($request->input('tanggal')) {
+            'current_month' => now(),
+            'last_month'    => now()->subMonth(),
+            default         => null,
+        };
+
+        if ($target) {
+            $pool = $pool->filter(function ($item) use ($target) {
+                $tgl = Carbon::parse($item->tanggal_laporan ?? $item->tanggal_kejadian);
+                return $tgl->month === $target->month && $tgl->year === $target->year;
+            });
+        }
+
+        return $pool;
     }
 
     // halaman form laporan baru
