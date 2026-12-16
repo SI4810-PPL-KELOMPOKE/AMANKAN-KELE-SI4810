@@ -236,10 +236,10 @@ class LaporanKekerasanController extends Controller
         }
     }
 
-    // menyusun aturan validasi form laporan
-    private function buildStoreValidationRules($pertanyaan): array
+    // aturan validasi dasar form laporan
+    private function buildBaseValidationRules(): array
     {
-        $rules = [
+        return [
             'id_pengguna'      => 'nullable|integer',
             'jenis_kekerasan'  => 'required|string|max:100',
             'tanggal_kejadian' => 'required',
@@ -255,6 +255,12 @@ class LaporanKekerasanController extends Controller
             'bukti'            => 'nullable|array|max:5',
             'bukti.*'          => 'file|mimes:jpg,jpeg,png,pdf,mp3|max:10240',
         ];
+    }
+
+    // menyusun aturan validasi form laporan
+    private function buildStoreValidationRules($pertanyaan): array
+    {
+        $rules = $this->buildBaseValidationRules();
 
         foreach ($pertanyaan as $item) {
             $this->appendPertanyaanRule($rules, $item);
@@ -495,67 +501,22 @@ class LaporanKekerasanController extends Controller
     // proses review sebelum kirim final
     public function review(Request $request)
     {
-        $validated = $request->validate([
-            'id_pengguna'      => 'nullable|integer',
-            'jenis_kekerasan'  => 'required|string|max:100',
-            'tanggal_kejadian' => 'required',
-            'perkiraan_waktu'  => 'nullable|string|max:50',
-            'provinsi'         => 'nullable|string|max:100',
-            'kabupaten_kota'   => 'nullable|string|max:100',
-            'lokasi_detail'    => 'nullable|string|max:255',
-            'lokasi_kejadian'  => 'nullable|string|max:255',
-            'kronologi'        => 'required|string|min:5',
-            'is_anonim'        => 'nullable',
-            'persetujuan'      => 'nullable',
-            'jawaban'          => 'nullable|array',
-            'bukti'            => 'nullable|array|max:5',
-            'bukti.*'          => 'file|mimes:jpg,jpeg,png,pdf,mp3|max:10240',
-        ]);
-
-        $lokasiKejadian = $validated['lokasi_kejadian'] ?? null;
-        if (empty($lokasiKejadian)) {
-            $parts = array_filter([
-                $request->input('lokasi_detail'),
-                $request->input('kabupaten_kota'),
-                $request->input('provinsi')
-            ]);
-            $lokasiKejadian = !empty($parts) ? implode(', ', $parts) : 'Area permukiman di Kota Bandung, Kota Bandung, Jawa Barat';
-        }
-
-        $savedBukti = [];
-        if ($request->hasFile('bukti')) {
-            foreach ($request->file('bukti') as $file) {
-                if ($file && $file->isValid()) {
-                    $path = $file->store('bukti-laporan', 'public');
-                    $savedBukti[] = [
-                        'nama_file'  => $file->getClientOriginalName(),
-                        'path_file'  => $path,
-                        'jenis_file' => $file->getClientMimeType(),
-                    ];
-                }
-            }
-        }
-
-        try {
-            $tglFormatted = Carbon::parse($validated['tanggal_kejadian'])->translatedFormat('j F Y');
-        } catch (\Throwable $te) {
-            $tglFormatted = $validated['tanggal_kejadian'];
-        }
+        $validated = $request->validate($this->buildBaseValidationRules());
 
         $reviewData = [
-            'id_pengguna'      => auth()->id() ?? ($validated['id_pengguna'] ?? 1),
-            'jenis_kekerasan'  => $validated['jenis_kekerasan'],
-            'tanggal_kejadian' => $validated['tanggal_kejadian'],
-            'tanggal_kejadian_formatted' => $tglFormatted,
-            'perkiraan_waktu'  => $validated['perkiraan_waktu'] ?? null,
-            'provinsi'         => $request->input('provinsi'),
-            'kabupaten_kota'   => $request->input('kabupaten_kota'),
-            'lokasi_detail'    => $request->input('lokasi_detail'),
-            'lokasi_kejadian'  => $lokasiKejadian,
-            'kronologi'        => $validated['kronologi'],
-            'is_anonim'        => $request->boolean('is_anonim', true),
-            'jawaban'          => $validated['jawaban'] ?? [],
-            'bukti'            => $savedBukti,
+            'id_pengguna'                => auth()->id() ?? ($validated['id_pengguna'] ?? 1),
+            'jenis_kekerasan'            => $validated['jenis_kekerasan'],
+            'tanggal_kejadian'           => $validated['tanggal_kejadian'],
+            'tanggal_kejadian_formatted' => $this->formatTanggalKejadian($validated['tanggal_kejadian']),
+            'perkiraan_waktu'            => $validated['perkiraan_waktu'] ?? null,
+            'provinsi'                   => $request->input('provinsi'),
+            'kabupaten_kota'             => $request->input('kabupaten_kota'),
+            'lokasi_detail'              => $request->input('lokasi_detail'),
+            'lokasi_kejadian'            => $this->resolveLokasiKejadian($request, $validated),
+            'kronologi'                  => $validated['kronologi'],
+            'is_anonim'                  => $request->boolean('is_anonim', true),
+            'jawaban'                    => $validated['jawaban'] ?? [],
+            'bukti'                      => $this->collectBuktiFiles($request, []),
         ];
 
         session()->put('laporan_review', $reviewData);
