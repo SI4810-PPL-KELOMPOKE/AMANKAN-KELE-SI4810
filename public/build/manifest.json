@@ -30,15 +30,6 @@
     "src": "resources/css/komunitas.css",
     "isEntry": true
   },
-  "resources/css/konsultasi.css": {
-    "file": "assets/konsultasi-CQtbxZIb.css",
-    "name": "konsultasi",
-    "names": [
-      "konsultasi.css"
-    ],
-    "src": "resources/css/konsultasi.css",
-    "isEntry": true
-  },
   "resources/css/login-admin.css": {
     "file": "assets/login-admin-DkrJg35U.css",
     "name": "login-admin",
@@ -88,15 +79,6 @@
     "file": "assets/komunitas-2aY_yxun.js",
     "name": "komunitas",
     "src": "resources/js/komunitas.js",
-    "isEntry": true,
-    "imports": [
-      "_rolldown-runtime-DN1TCW_I.js"
-    ]
-  },
-  "resources/js/konsultasi.js": {
-    "file": "assets/konsultasi-CMivqZm0.js",
-    "name": "konsultasi",
-    "src": "resources/js/konsultasi.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-DN1TCW_I.js"

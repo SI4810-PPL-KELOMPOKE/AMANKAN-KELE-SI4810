@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,189 +6,571 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Ruang Pengguna') - AMANKAN</title>
+    <title>@yield('title', 'AMANKAN') - AMANKAN</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    @stack('styles')
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            purple: '#493653',
-                            purpleLight: '#f0eaf3',
-                            purpleSoft: '#f8ebed',
-                            dark: '#342c38',
-                            muted: '#756c78',
-                            border: '#e7e0e7',
-                            bg: '#faf8f6',
-                            green: '#456754',
-                            greenLight: '#edf3ef',
-                            amber: '#8a5a12',
-                            amberLight: '#fbf1df',
-                            red: '#9b2c45'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    }
-                }
+    <style>
+        :root {
+            --purple: #493653;
+            --purple-light: #f0eaf3;
+            --pink-light: #f8ebed;
+            --dark: #342c38;
+            --muted: #756c78;
+            --border: #e7e0e7;
+            --bg: #faf8f6;
+            --green-light: #edf3ef;
+            --green: #456754;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 244px;
+            min-width: 244px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            padding: 27px 18px 24px;
+            background: #fff;
+            border-right: 1px solid var(--border);
+        }
+
+        .brand {
+            height: 38px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand img {
+            width: 34px;
+            height: 38px;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            color: var(--purple);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+        }
+
+        .user-role {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .user-role span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .user-role strong {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 29px;
+        }
+
+        .sidebar-link {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .sidebar-link img,
+        .sidebar-link svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-link img {
+            opacity: .75;
+        }
+
+        .sidebar-link svg {
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .sidebar-link:hover {
+            background: var(--bg);
+        }
+
+        .sidebar-link.active {
+            color: var(--purple);
+            background: var(--purple-light);
+            font-weight: 600;
+        }
+
+        .sidebar-link.active img {
+            opacity: 1;
+        }
+
+        .sidebar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sidebar-submenu {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-top: 2px;
+        }
+
+        .sidebar-sublink {
+            display: flex;
+            align-items: center;
+            padding: 7px 10px 7px 41px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--muted);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .sidebar-sublink:hover {
+            background: var(--purple-light);
+            color: var(--purple);
+        }
+
+        .sidebar-sublink.active {
+            background: var(--purple-light);
+            color: var(--purple);
+            font-weight: 600;
+        }
+
+        .privacy-card {
+            margin-top: 27px;
+            padding: 16px;
+            background: var(--green-light);
+            border-radius: 12px;
+        }
+
+        .privacy-card img {
+            display: block;
+            width: 20px;
+            height: 20px;
+            margin-bottom: 10px;
+        }
+
+        .privacy-card strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .privacy-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .quick-logout {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--dark);
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        .quick-logout img {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* AREA UTAMA */
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            height: 84px;
+            min-height: 84px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 36px;
+        }
+
+        .topbar-message {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .topbar-account {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .sample-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 11px;
+            background: var(--purple-light);
+            color: var(--purple);
+            border-radius: 30px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .notification-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .account-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+        }
+
+        .account-avatar {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--pink-light);
+            color: var(--purple);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .account-name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .account-chevron {
+            color: var(--muted);
+            margin-left: -6px;
+        }
+
+        /* CONTENT */
+
+        .workspace {
+            flex: 1;
+            width: 100%;
+            padding: 34px 36px 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-footer {
+            min-height: 57px;
+            padding: 20px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        @media (max-width: 1100px) {
+            .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .workspace {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+
+            .topbar {
+                padding-left: 24px;
+                padding-right: 24px;
             }
         }
-    </script>
 
-    @vite([
-        'resources/css/konsultasi.css',
-        'resources/js/konsultasi.js'
-    ])
+        @media (max-width: 760px) {
+            .sidebar {
+                display: none;
+            }
+
+            .topbar {
+                height: 68px;
+                min-height: 68px;
+                padding: 0 18px;
+            }
+
+            .workspace {
+                padding: 22px 16px 0;
+            }
+
+            .page-footer {
+                padding: 20px 16px;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .account-name,
+            .account-divider,
+            .account-chevron {
+                display: none;
+            }
+        }
+    </style>
+
     @stack('styles')
 </head>
 
-@php
-    $namaPengguna = $pengguna->nama_pengguna ?? 'Pengguna';
-    $namaDepan = explode(' ', trim($namaPengguna))[0];
-    $bagianNama = preg_split('/\s+/', trim($namaPengguna));
-    $inisial = strtoupper(substr($bagianNama[0] ?? 'P', 0, 1) . substr($bagianNama[1] ?? '', 0, 1));
-@endphp
+<body>
 
-<body class="bg-brand-bg font-sans text-brand-dark antialiased min-h-screen flex">
+<div class="app-layout">
 
-    <!-- SIDEBAR PENGGUNA -->
-    <aside id="sidebar"
-        class="ksl-sidebar w-[244px] bg-white border-r border-brand-border
-               flex flex-col gap-[28px] px-[20px] py-[30px] shrink-0 min-h-screen sticky top-0 z-40 overflow-y-auto">
+    <aside class="sidebar">
 
-        <a href="{{ route('konsultasi.index') }}" class="flex items-center gap-[10px] select-none">
-            <div class="w-[34px] h-[38px] shrink-0 flex items-center justify-center">
-                <img src="{{ asset('assets/icons/lambang.svg') }}" alt="Logo AMANKAN" class="w-full h-full object-contain">
-            </div>
-            <span class="font-bold text-[22px] tracking-[1.4px] text-brand-purple leading-none">AMANKAN</span>
+        <a href="{{ route('home') }}" class="brand">
+            <img src="{{ asset('assets/icons/lambang.svg') }}" alt="AMANKAN">
+            <span class="brand-name">AMANKAN</span>
         </a>
 
-        <div class="flex flex-col gap-[5px] leading-[1.55]">
-            <span class="text-[11px] text-brand-muted tracking-wider uppercase">Ruang pengguna</span>
-            <span class="text-[13px] font-semibold text-brand-dark">Ruang tumbuh bersama</span>
+        <div class="user-role">
+            <span>RUANG PENGGUNA</span>
+            <strong>Ruang tumbuh bersama</strong>
         </div>
 
-        <nav class="flex flex-col gap-[3px] flex-1 text-[13px]">
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
+        @php
+            $authPengguna = \Illuminate\Support\Facades\Auth::guard('web')->user();
+            if (!$authPengguna && session()->has('pengguna_simulasi')) {
+                $simData = session('pengguna_simulasi');
+                $authPengguna = new \App\Models\Pengguna([
+                    'nama_pengguna' => $simData['nama_pengguna'] ?? 'Nara',
+                    'email' => $simData['email'] ?? 'nara@email.com',
+                ]);
+            }
+            $displayNamaPengguna = $authPengguna ? $authPengguna->nama_depan : 'Nara';
+            $displayInisialPengguna = $authPengguna ? $authPengguna->inisial : 'NR';
+        @endphp
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ route('pengguna.dashboard') }}" class="sidebar-link {{ request()->routeIs('pengguna.dashboard') ? 'active' : '' }}">
+                <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" alt="">
                 <span>Ringkasan</span>
             </a>
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/file-heart.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
+
+            <a href="{{ route('laporan.index') }}" class="sidebar-link {{ request()->routeIs('laporan.*') ? 'active' : '' }}">
+                <img src="{{ asset('assets/icons/file-heart.svg') }}" alt="">
                 <span>Laporan saya</span>
             </a>
-            <a href="{{ route('konsultasi.index') }}"
-               class="ksl-menu-item {{ request()->routeIs('konsultasi.*') ? 'active' : '' }}">
-                <img src="{{ asset('assets/icons/heart-handshake.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span>Konsultasi</span>
-            </a>
-            <a href="{{ route('konsultasi.index') }}"
-               class="ksl-submenu-item {{ request()->routeIs('konsultasi.index', 'konsultasi.psikolog') ? 'active' : '' }}">Cari psikolog</a>
-            <a href="{{ route('konsultasi.saya') }}"
-               class="ksl-submenu-item {{ request()->routeIs('konsultasi.saya', 'konsultasi.detail') ? 'active' : '' }}">Konsultasi saya</a>
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/phone.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
+
+            <div class="sidebar-group">
+                <a href="{{ route('pengguna.konsultasi.index') }}"
+                   class="sidebar-link {{ request()->routeIs('pengguna.konsultasi.*') ? 'active' : '' }}">
+                    <img src="{{ asset('assets/icons/message-square-warning.svg') }}" alt="">
+                    <span>Konsultasi</span>
+                </a>
+                <div class="sidebar-submenu">
+                    <a href="{{ route('pengguna.konsultasi.index') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.konsultasi.index', 'pengguna.konsultasi.psikolog') ? 'active' : '' }}">
+                        Cari Psikolog
+                    </a>
+                    <a href="{{ route('pengguna.konsultasi.saya') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.konsultasi.saya', 'pengguna.konsultasi.detail') ? 'active' : '' }}">
+                        Konsultasi Saya
+                    </a>
+                </div>
+            </div>
+
+            <a href="#" class="sidebar-link">
+                <img src="{{ asset('assets/icons/phone.svg') }}" alt="">
                 <span>Bantuan darurat</span>
             </a>
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/sprout.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span>Program pemberdayaan</span>
+
+            <a href="#" class="sidebar-link">
+                <img src="{{ asset('assets/icons/sprout.svg') }}" alt="">
+                <span>Pemberdayaan</span>
             </a>
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/users.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span>Komunitas</span>
-            </a>
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/book-open.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
+
+            <div class="sidebar-group">
+                <a href="{{ route('pengguna.komunitas.index') }}"
+                   class="sidebar-link {{ request()->routeIs('pengguna.komunitas.*') ? 'active' : '' }}">
+                    <img src="{{ asset(request()->routeIs('pengguna.komunitas.*') ? 'assets/icons/users-active.svg' : 'assets/icons/users.svg') }}" alt="">
+                    <span>Komunitas</span>
+                </a>
+                <div class="sidebar-submenu">
+                    <a href="{{ route('pengguna.komunitas.index') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.komunitas.index', 'pengguna.komunitas.show') ? 'active' : '' }}">
+                        Daftar Komunitas
+                    </a>
+                    <a href="{{ route('pengguna.komunitas.ajukan.semua') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.komunitas.ajukan*') ? 'active' : '' }}">
+                        Ajukan Keanggotaan
+                    </a>
+                    <a href="{{ route('pengguna.komunitas.saya') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.komunitas.saya*') ? 'active' : '' }}">
+                        Komunitas Saya
+                    </a>
+                </div>
+            </div>
+
+            <a href="{{ route('edukasi.index') }}" class="sidebar-link {{ request()->routeIs('edukasi.*') ? 'active' : '' }}">
+                <img src="{{ asset('assets/icons/book-open.svg') }}" alt="">
                 <span>Artikel edukasi</span>
             </a>
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/notebook-pen.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
+
+            <a href="#" class="sidebar-link">
+                <img src="{{ asset('assets/icons/notebook-pen.svg') }}" alt="">
                 <span>Jurnal &amp; target</span>
             </a>
-            <a href="#" class="ksl-menu-item">
-                <img src="{{ asset('assets/icons/user-round.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
-                <span>Profil &amp; pengaturan</span>
+
+            <a href="{{ url('/lowongan-kerja') }}"
+               class="sidebar-link {{ request()->is('lowongan-kerja*') ? 'active' : '' }}">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                    <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+                </svg>
+                <span>Lowongan kerja</span>
             </a>
+
+            <a href="#" class="sidebar-link">
+                <svg viewBox="0 0 24 24">
+                    <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+                </svg>
+                <span>Ulasan program</span>
+            </a>
+
         </nav>
 
-        <div class="bg-brand-greenLight rounded-[12px] p-[16px] flex flex-col gap-[10px]">
-            <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="w-[20px] h-[20px]">
-            <p class="text-[12px] font-semibold text-brand-dark leading-[1.55]">Ruangmu, kendalimu.</p>
-            <p class="text-[12px] text-brand-muted leading-[1.55]">Bagikan hanya yang kamu rasa nyaman.</p>
+        <div class="privacy-card">
+            <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="">
+            <strong>Ruangmu, kendalimu.</strong>
+            <p>Bagikan hanya yang kamu rasa nyaman.</p>
         </div>
 
-        <form action="{{ route('logout') }}" method="POST">
+        <form action="{{ route('logout') }}" method="POST" style="margin:0;">
             @csrf
-            <button type="submit" class="w-full flex items-center gap-[10px] text-[13px] text-brand-dark hover:text-brand-purple py-1 text-left">
-                <img src="{{ asset('assets/icons/log-out.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
+            <button type="submit" class="quick-logout" style="background:none;border:none;padding:0;cursor:pointer;width:100%;text-align:left;">
+                <img src="{{ asset('assets/icons/log-out.svg') }}" alt="">
                 <span>Keluar cepat ↗</span>
             </button>
         </form>
+
     </aside>
 
-    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
 
-        <header class="h-[84px] bg-white border-b border-brand-border flex items-center justify-between px-[20px] md:px-[36px] shrink-0 sticky top-0 z-30">
-            <div class="flex items-center gap-3">
-                <button id="kslMenuToggle" class="ksl-menu-toggle" aria-label="Buka navigasi">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-                <p class="text-[13px] text-brand-muted hidden sm:block">Langkah kecil, dukungan berarti.</p>
+    <div class="main-area">
+
+        <header class="topbar">
+
+            <span class="topbar-message">
+                Langkah kecil, dukungan berarti.
+            </span>
+
+            <div class="topbar-account">
+
+                <img
+                    src="{{ asset('assets/icons/bell.svg') }}"
+                    class="notification-icon"
+                    alt="Notifikasi"
+                >
+
+                <span class="account-divider"></span>
+
+                <div class="account-avatar">{{ $displayInisialPengguna }}</div>
+
+                <span class="account-name">{{ $displayNamaPengguna }}</span>
+
+                <form action="{{ route('logout') }}" method="POST" style="margin:0;display:inline-flex;align-items:center;">
+                    @csrf
+                    <button type="submit" title="Keluar dari akun" style="background:none;border:none;padding:2px 4px;cursor:pointer;color:var(--muted);font-size:12px;">
+                        ⌄
+                    </button>
+                </form>
+
             </div>
-            <div class="flex items-center gap-[18px]">
-                <img src="{{ asset('assets/icons/bell.svg') }}" alt="Notifikasi" class="w-[20px] h-[20px]">
-                <div class="w-px h-[24px] bg-brand-border"></div>
-                <div class="flex items-center gap-[10px]">
-                    <div class="w-[34px] h-[34px] rounded-full bg-brand-purpleSoft text-brand-purple flex items-center justify-center text-[12px] font-semibold">
-                        {{ $inisial }}
-                    </div>
-                    <span class="text-[13px] font-semibold hidden md:inline">{{ $namaDepan }}</span>
-                </div>
-            </div>
+
         </header>
 
-        @if(session('success'))
-            <div class="ksl-alert ksl-alert-success" role="status">
-                <img src="{{ asset('assets/icons/check.svg') }}" alt="" class="w-4 h-4 shrink-0">
-                <span>{{ session('success') }}</span>
-            </div>
-        @endif
 
-        @if(session('error'))
-            <div class="ksl-alert ksl-alert-error" role="alert">
-                <span>{{ session('error') }}</span>
-            </div>
-        @endif
-
-        @if(isset($errors) && $errors->any())
-            <div class="ksl-alert ksl-alert-error" role="alert">
-                <ul class="list-disc pl-4">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <main class="flex-1 px-[20px] md:px-[36px] py-[32px]">
+        <div class="workspace">
             @yield('content')
-        </main>
+        </div>
 
-        <footer class="border-t border-brand-border px-[20px] md:px-[36px] py-[22px] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-brand-muted">
-            <p>© 2026 AMANKAN · Bertumbuh dengan dukungan</p>
-            <p>Privasi · Pusat bantuan</p>
+
+        <footer class="page-footer">
+            <span>© 2026 AMANKAN · Bertumbuh dengan dukungan</span>
+            <span>Privasi · Pusat bantuan</span>
         </footer>
+
     </div>
 
-    @stack('scripts')
+</div>
+
+@stack('scripts')
+
 </body>
 </html>

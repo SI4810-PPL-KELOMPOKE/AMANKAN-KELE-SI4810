@@ -1,0 +1,600 @@
+/* ==========================================================================
+   AMANKAN — Konsultasi & Pendampingan (Ruang Pengguna) · USR-02
+   Mockup: Daftar psikolog, Detail dan pendaftaran konsultasi, U05–U08
+   ========================================================================== */
+
+:root {
+    --ksl-purple: #493653;
+    --ksl-purple-hover: #3b2b43;
+    --ksl-purple-light: #f0eaf3;
+    --ksl-dark: #342c38;
+    --ksl-muted: #756c78;
+    --ksl-border: #e7e0e7;
+    --ksl-bg: #faf8f6;
+    --ksl-green: #456754;
+    --ksl-green-light: #edf3ef;
+    --ksl-amber: #88612d;
+    --ksl-amber-light: #f8f0e2;
+    --ksl-red: #9b2c45;
+    --ksl-red-light: #fdf2f4;
+    --ksl-shadow: 0 6px 24px 0 rgba(73, 54, 83, 0.04);
+}
+
+.konsultasi-page {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    max-width: 1124px;
+    padding-bottom: 16px;
+}
+
+/* Header */
+.konsultasi-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.konsultasi-breadcrumb {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ksl-muted);
+}
+
+.konsultasi-breadcrumb a {
+    color: var(--ksl-muted);
+}
+
+.konsultasi-breadcrumb a:hover {
+    color: var(--ksl-purple);
+}
+
+.konsultasi-title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--ksl-purple);
+}
+
+.konsultasi-subtitle {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ksl-muted);
+}
+
+/* Alert */
+.konsultasi-alert {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.konsultasi-alert.success {
+    background: var(--ksl-green-light);
+    color: var(--ksl-green);
+    border: 1px solid #cfe0d5;
+}
+
+.konsultasi-alert.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.konsultasi-alert ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* Kotak info */
+.konsultasi-info {
+    display: flex;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--ksl-green-light);
+}
+
+.konsultasi-info.muted {
+    background: var(--ksl-purple-light);
+}
+
+.konsultasi-info img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.konsultasi-info strong {
+    display: block;
+    font-size: 14px;
+    color: var(--ksl-dark);
+}
+
+.konsultasi-info p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ksl-muted);
+}
+
+/* Kartu */
+.konsultasi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--ksl-border);
+    border-radius: 20px;
+    box-shadow: var(--ksl-shadow);
+    min-width: 0;
+}
+
+.konsultasi-card h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--ksl-purple);
+}
+
+.konsultasi-card p {
+    margin: 0;
+}
+
+.konsultasi-muted {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ksl-muted);
+}
+
+.konsultasi-small {
+    font-size: 12px;
+    color: var(--ksl-muted);
+}
+
+/* Grid */
+.konsultasi-grid-2,
+.konsultasi-grid-3 {
+    display: grid;
+    gap: 20px;
+}
+
+.konsultasi-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.konsultasi-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.konsultasi-split {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.konsultasi-split.reverse {
+    grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+.konsultasi-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Filter & form */
+.konsultasi-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.konsultasi-filter.empat {
+    grid-template-columns: 1fr 1fr 1fr auto;
+}
+
+.konsultasi-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.konsultasi-field > span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ksl-dark);
+}
+
+.konsultasi-input {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    border: 1px solid var(--ksl-border);
+    border-radius: 12px;
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ksl-dark);
+}
+
+textarea.konsultasi-input {
+    resize: vertical;
+    line-height: 1.55;
+}
+
+.konsultasi-input:focus {
+    outline: none;
+    border-color: var(--ksl-purple);
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.12);
+}
+
+.konsultasi-error {
+    font-size: 12px;
+    color: #b91c1c;
+}
+
+.konsultasi-check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.konsultasi-check input {
+    margin-top: 3px;
+    accent-color: var(--ksl-purple);
+}
+
+/* Tombol */
+.ksl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ksl-btn.primary {
+    background: var(--ksl-purple);
+    color: #ffffff;
+    border: 1px solid var(--ksl-purple);
+}
+
+.ksl-btn.primary:hover { background: var(--ksl-purple-hover); }
+
+.ksl-btn.secondary {
+    background: #ffffff;
+    color: var(--ksl-dark);
+    border: 1px solid var(--ksl-border);
+}
+
+.ksl-btn.secondary:hover { border-color: var(--ksl-purple); }
+
+.ksl-btn.danger {
+    background: #ffffff;
+    color: var(--ksl-red);
+    border: 1px solid var(--ksl-red);
+}
+
+.ksl-btn.danger:hover { background: var(--ksl-red-light); }
+
+.ksl-btn.full { width: 100%; }
+
+.konsultasi-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.konsultasi-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ksl-purple);
+}
+
+.konsultasi-link:hover { text-decoration: underline; }
+
+/* Badge status */
+.ksl-badge {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.ksl-badge.menunggu { background: var(--ksl-amber-light); color: var(--ksl-amber); }
+.ksl-badge.disetujui { background: var(--ksl-green-light); color: var(--ksl-green); }
+.ksl-badge.selesai,
+.ksl-badge.ungu { background: var(--ksl-purple-light); color: var(--ksl-purple); }
+.ksl-badge.ditolak,
+.ksl-badge.dibatalkan { background: #f5f2f4; color: var(--ksl-muted); }
+
+/* Kartu psikolog */
+.psikolog-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 150px;
+    border-radius: 16px;
+    background: var(--ksl-purple-light);
+    color: var(--ksl-purple);
+    font-size: 40px;
+    font-weight: 600;
+}
+
+.psikolog-avatar.besar {
+    height: 200px;
+    font-size: 56px;
+}
+
+.psikolog-nama {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--ksl-purple);
+}
+
+.konsultasi-card .psikolog-cta {
+    margin-top: auto;
+}
+
+/* Pilihan tanggal & jam */
+.konsultasi-dates {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.ksl-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 92px;
+    padding: 14px 10px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: #f8f6f8;
+    color: var(--ksl-dark);
+    font: inherit;
+    cursor: pointer;
+}
+
+.ksl-date.active {
+    background: var(--ksl-purple);
+    color: #ffffff;
+}
+
+.ksl-date .hari { font-size: 12px; }
+.ksl-date .tgl { font-size: 22px; font-weight: 600; line-height: 1; }
+.ksl-date .bulan { font-size: 11px; }
+
+.konsultasi-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.konsultasi-slots[hidden] { display: none; }
+
+.ksl-slot {
+    position: relative;
+}
+
+.ksl-slot input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ksl-slot span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--ksl-border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ksl-slot input:checked + span {
+    background: var(--ksl-purple);
+    border-color: var(--ksl-purple);
+    color: #ffffff;
+}
+
+.ksl-slot input:focus-visible + span {
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.25);
+}
+
+.konsultasi-ringkasan {
+    min-height: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ksl-purple);
+}
+
+/* Tab status */
+.konsultasi-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.konsultasi-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ksl-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--ksl-border);
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ksl-dark);
+}
+
+.ksl-tab.active {
+    background: var(--ksl-purple-light);
+    border-color: var(--ksl-purple-light);
+    color: var(--ksl-purple);
+}
+
+/* Tabel */
+.konsultasi-table-wrap { overflow-x: auto; }
+
+.konsultasi-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.konsultasi-table th {
+    padding: 12px 14px;
+    background: var(--ksl-purple-light);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.konsultasi-table th:first-child { border-radius: 10px 0 0 10px; }
+.konsultasi-table th:last-child { border-radius: 0 10px 10px 0; }
+
+.konsultasi-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--ksl-border);
+    vertical-align: middle;
+}
+
+.konsultasi-pagination nav { margin-top: 4px; }
+
+/* Kosong */
+.konsultasi-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border: 1px dashed var(--ksl-border);
+    border-radius: 16px;
+}
+
+.konsultasi-empty strong { font-size: 15px; }
+
+/* Detail */
+.konsultasi-detail-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 0;
+}
+
+.konsultasi-detail-list div {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ksl-border);
+}
+
+.konsultasi-detail-list div.lebar {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+}
+
+.konsultasi-detail-list dt {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.konsultasi-detail-list dd {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ksl-muted);
+}
+
+.konsultasi-checklist {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+/* Dialog konfirmasi */
+.konsultasi-dialog {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(52, 44, 56, 0.25);
+}
+
+.konsultasi-dialog::backdrop {
+    background: rgba(52, 44, 56, 0.45);
+}
+
+.konsultasi-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+}
+
+.konsultasi-dialog h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ksl-purple);
+}
+
+/* Responsif */
+@media (max-width: 1100px) {
+    .konsultasi-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .konsultasi-split,
+    .konsultasi-split.reverse { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+    .konsultasi-grid-2,
+    .konsultasi-grid-3,
+    .konsultasi-filter,
+    .konsultasi-filter.empat,
+    .konsultasi-detail-list { grid-template-columns: minmax(0, 1fr); }
+    .konsultasi-title { font-size: 26px; }
+}

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Pengguna;
+namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Models\JadwalKonsultasi;
@@ -8,6 +8,7 @@ use App\Models\Pengguna;
 use App\Models\PermintaanKonsultasi;
 use App\Models\Psikolog;
 use Carbon\Carbon;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -81,7 +82,7 @@ class KonsultasiController extends Controller
             ->orderByDesc('id_permintaan')
             ->first();
 
-        return view('konsultasi.index', compact(
+        return view('user.konsultasi.index', compact(
             'pengguna',
             'psikologs',
             'jadwalTerdekat',
@@ -128,7 +129,7 @@ class KonsultasiController extends Controller
 
         $topikList = self::TOPIK;
 
-        return view('konsultasi.show', compact(
+        return view('user.konsultasi.show', compact(
             'pengguna',
             'psikolog',
             'jadwalPerTanggal',
@@ -216,7 +217,7 @@ class KonsultasiController extends Controller
         $permintaan = $hasil['permintaan']->load('jadwal');
 
         return redirect()
-            ->route('konsultasi.detail', $permintaan->id_permintaan)
+            ->route('pengguna.konsultasi.detail', $permintaan->id_permintaan)
             ->with('success', 'Permintaan konsultasi ' . $permintaan->kode . ' berhasil dikirim. Status akan berubah setelah dikonfirmasi pendamping.');
     }
 
@@ -262,7 +263,7 @@ class KonsultasiController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('konsultasi.saya', compact(
+        return view('user.konsultasi.saya', compact(
             'pengguna',
             'permintaans',
             'jumlah',
@@ -281,7 +282,7 @@ class KonsultasiController extends Controller
         $pengguna = $this->penggunaAktif();
         $permintaan = $this->permintaanMilik($pengguna, $id_permintaan);
 
-        return view('konsultasi.detail', compact('pengguna', 'permintaan'));
+        return view('user.konsultasi.detail', compact('pengguna', 'permintaan'));
     }
 
     /**
@@ -308,32 +309,34 @@ class KonsultasiController extends Controller
         });
 
         return redirect()
-            ->route('konsultasi.detail', $permintaan->id_permintaan)
+            ->route('pengguna.konsultasi.detail', $permintaan->id_permintaan)
             ->with('success', 'Konsultasi ' . $permintaan->kode . ' berhasil dibatalkan dan slot jadwal telah dilepas.');
     }
 
     /**
-     * Pengguna yang sedang login (guard "pengguna").
-     *
-     * Catatan: fitur login pengguna belum tersedia di repo ini. Selama
-     * pengembangan (APP_ENV bukan production), halaman memakai pengguna
-     * pertama di database, sama seperti dashboard psikolog. Setelah login
-     * pengguna selesai, tambahkan middleware('auth:pengguna') di
-     * routes/modules/konsultasi.php dan hapus fallback ini.
+     * Pengguna yang sedang login, dengan pola yang sama seperti
+     * DashboardPenggunaController dan KomunitasController:
+     * guard "web" lebih dulu, lalu sesi simulasi saat login luring.
+     * Jika belum login, pengguna diarahkan ke halaman masuk.
      */
     protected function penggunaAktif(): Pengguna
     {
-        $pengguna = Auth::guard('pengguna')->user();
-        if ($pengguna) {
+        $pengguna = Auth::guard('web')->user();
+        if ($pengguna instanceof Pengguna) {
             return $pengguna;
         }
 
-        abort_if(app()->isProduction(), 401, 'Silakan masuk terlebih dahulu.');
+        if (session()->has('pengguna_simulasi')) {
+            $email = session('pengguna_simulasi.email');
+            $cocok = $email ? Pengguna::where('email', $email)->first() : null;
+            if ($cocok) {
+                return $cocok;
+            }
+        }
 
-        $pengguna = Pengguna::orderBy('id_pengguna')->first();
-        abort_if(! $pengguna, 404, 'Belum ada data pengguna. Jalankan php artisan db:seed terlebih dahulu.');
-
-        return $pengguna;
+        throw new HttpResponseException(
+            redirect()->route('login')->with('error', 'Silakan masuk terlebih dahulu untuk mengakses konsultasi.')
+        );
     }
 
     // Hanya pemilik yang boleh melihat / membatalkan permintaannya

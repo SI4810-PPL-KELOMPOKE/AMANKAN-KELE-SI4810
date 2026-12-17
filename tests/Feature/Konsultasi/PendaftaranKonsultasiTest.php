@@ -85,8 +85,8 @@ class PendaftaranKonsultasiTest extends TestCase
 
     public function test_halaman_daftar_psikolog_tampil(): void
     {
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->get(route('konsultasi.index'))
+        $this->actingAs($this->pengguna, 'web')
+            ->get(route('pengguna.konsultasi.index'))
             ->assertOk()
             ->assertSee('Ada ruang untuk ceritamu.')
             ->assertSee('Psikolog Uji, M.Psi.');
@@ -94,8 +94,8 @@ class PendaftaranKonsultasiTest extends TestCase
 
     public function test_halaman_profil_psikolog_menampilkan_jadwal_tersedia(): void
     {
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->get(route('konsultasi.psikolog', $this->psikolog->id_psikolog))
+        $this->actingAs($this->pengguna, 'web')
+            ->get(route('pengguna.konsultasi.psikolog', $this->psikolog->id_psikolog))
             ->assertOk()
             ->assertSee('1. Pilih jadwal tersedia')
             ->assertSee('10.00–10.50')
@@ -106,8 +106,8 @@ class PendaftaranKonsultasiTest extends TestCase
     {
         $this->jadwal->update(['tanggal_konsultasi' => Carbon::yesterday()->toDateString()]);
 
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->get(route('konsultasi.psikolog', $this->psikolog->id_psikolog))
+        $this->actingAs($this->pengguna, 'web')
+            ->get(route('pengguna.konsultasi.psikolog', $this->psikolog->id_psikolog))
             ->assertOk()
             ->assertSee('Jadwal belum tersedia')
             ->assertDontSee('Ajukan konsultasi');
@@ -115,8 +115,8 @@ class PendaftaranKonsultasiTest extends TestCase
 
     public function test_pengguna_berhasil_mengajukan_konsultasi(): void
     {
-        $response = $this->actingAs($this->pengguna, 'pengguna')
-            ->post(route('konsultasi.store'), $this->dataValid());
+        $response = $this->actingAs($this->pengguna, 'web')
+            ->post(route('pengguna.konsultasi.store'), $this->dataValid());
 
         $permintaan = PermintaanKonsultasi::where('id_pengguna', $this->pengguna->id_pengguna)->first();
 
@@ -125,7 +125,7 @@ class PendaftaranKonsultasiTest extends TestCase
         $this->assertSame('online', $permintaan->jenis_konsultasi);
         $this->assertStringStartsWith('Relasi dan pengelolaan emosi', $permintaan->deskripsi_konsultasi);
 
-        $response->assertRedirect(route('konsultasi.detail', $permintaan->id_permintaan));
+        $response->assertRedirect(route('pengguna.konsultasi.detail', $permintaan->id_permintaan));
         $response->assertSessionHas('success');
 
         // Kapasitas 1 terisi -> jadwal menjadi penuh
@@ -134,8 +134,8 @@ class PendaftaranKonsultasiTest extends TestCase
 
     public function test_validasi_form_kosong(): void
     {
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->post(route('konsultasi.store'), [])
+        $this->actingAs($this->pengguna, 'web')
+            ->post(route('pengguna.konsultasi.store'), [])
             ->assertSessionHasErrors([
                 'id_jadwal',
                 'nama_panggilan',
@@ -149,8 +149,8 @@ class PendaftaranKonsultasiTest extends TestCase
 
     public function test_topik_di_luar_pilihan_ditolak(): void
     {
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->post(route('konsultasi.store'), $this->dataValid(['topik' => 'Topik asal']))
+        $this->actingAs($this->pengguna, 'web')
+            ->post(route('pengguna.konsultasi.store'), $this->dataValid(['topik' => 'Topik asal']))
             ->assertSessionHasErrors('topik');
     }
 
@@ -165,10 +165,10 @@ class PendaftaranKonsultasiTest extends TestCase
             'status_permintaan' => 'disetujui',
         ]);
 
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->from(route('konsultasi.psikolog', $this->psikolog->id_psikolog))
-            ->post(route('konsultasi.store'), $this->dataValid())
-            ->assertRedirect(route('konsultasi.psikolog', $this->psikolog->id_psikolog))
+        $this->actingAs($this->pengguna, 'web')
+            ->from(route('pengguna.konsultasi.psikolog', $this->psikolog->id_psikolog))
+            ->post(route('pengguna.konsultasi.store'), $this->dataValid())
+            ->assertRedirect(route('pengguna.konsultasi.psikolog', $this->psikolog->id_psikolog))
             ->assertSessionHas('error');
 
         $this->assertSame(0, PermintaanKonsultasi::where('id_pengguna', $this->pengguna->id_pengguna)->count());
@@ -178,10 +178,10 @@ class PendaftaranKonsultasiTest extends TestCase
     {
         $jadwalBesar = $this->buatJadwal($this->jadwal->id_admin, Carbon::tomorrow()->addDay(), 3);
 
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->post(route('konsultasi.store'), $this->dataValid(['id_jadwal' => $jadwalBesar->id_jadwal]));
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->post(route('konsultasi.store'), $this->dataValid(['id_jadwal' => $jadwalBesar->id_jadwal]))
+        $this->actingAs($this->pengguna, 'web')
+            ->post(route('pengguna.konsultasi.store'), $this->dataValid(['id_jadwal' => $jadwalBesar->id_jadwal]));
+        $this->actingAs($this->pengguna, 'web')
+            ->post(route('pengguna.konsultasi.store'), $this->dataValid(['id_jadwal' => $jadwalBesar->id_jadwal]))
             ->assertSessionHas('error');
 
         $this->assertSame(1, PermintaanKonsultasi::where('id_pengguna', $this->pengguna->id_pengguna)->count());
@@ -205,28 +205,28 @@ class PendaftaranKonsultasiTest extends TestCase
             'status_permintaan' => 'menunggu',
         ]);
 
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->get(route('konsultasi.saya'))
+        $this->actingAs($this->pengguna, 'web')
+            ->get(route('pengguna.konsultasi.saya'))
             ->assertOk()
             ->assertSee($milikSendiri->kode)
             ->assertDontSee($milikLain->kode);
 
         // Detail milik orang lain tidak bisa dibuka
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->get(route('konsultasi.detail', $milikLain->id_permintaan))
+        $this->actingAs($this->pengguna, 'web')
+            ->get(route('pengguna.konsultasi.detail', $milikLain->id_permintaan))
             ->assertNotFound();
     }
 
     public function test_pengguna_dapat_membatalkan_dan_slot_dilepas(): void
     {
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->post(route('konsultasi.store'), $this->dataValid());
+        $this->actingAs($this->pengguna, 'web')
+            ->post(route('pengguna.konsultasi.store'), $this->dataValid());
         $permintaan = PermintaanKonsultasi::where('id_pengguna', $this->pengguna->id_pengguna)->firstOrFail();
         $this->assertSame('penuh', $this->jadwal->fresh()->status_jadwal);
 
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->patch(route('konsultasi.batal', $permintaan->id_permintaan))
-            ->assertRedirect(route('konsultasi.detail', $permintaan->id_permintaan))
+        $this->actingAs($this->pengguna, 'web')
+            ->patch(route('pengguna.konsultasi.batal', $permintaan->id_permintaan))
+            ->assertRedirect(route('pengguna.konsultasi.detail', $permintaan->id_permintaan))
             ->assertSessionHas('success');
 
         $this->assertSame('dibatalkan', $permintaan->fresh()->status_permintaan);
@@ -243,10 +243,16 @@ class PendaftaranKonsultasiTest extends TestCase
             'status_permintaan' => 'selesai',
         ]);
 
-        $this->actingAs($this->pengguna, 'pengguna')
-            ->patch(route('konsultasi.batal', $permintaan->id_permintaan))
+        $this->actingAs($this->pengguna, 'web')
+            ->patch(route('pengguna.konsultasi.batal', $permintaan->id_permintaan))
             ->assertSessionHas('error');
 
         $this->assertSame('selesai', $permintaan->fresh()->status_permintaan);
+    }
+
+    public function test_pengguna_belum_login_diarahkan_ke_halaman_masuk(): void
+    {
+        $this->get(route('pengguna.konsultasi.index'))
+            ->assertRedirect(route('login'));
     }
 }
