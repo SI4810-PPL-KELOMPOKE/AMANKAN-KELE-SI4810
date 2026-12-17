@@ -9,7 +9,7 @@ use App\Http\Controllers\Admin\JadwalKonsultasiController;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'prevent.back'])->group(function () {
     Route::get('/jadwal-konsultasi', [JadwalKonsultasiController::class, 'index'])->name('jadwal.index');
     Route::get('/jadwal-konsultasi/create', [JadwalKonsultasiController::class, 'create'])->name('jadwal.create');
     Route::post('/jadwal-konsultasi', [JadwalKonsultasiController::class, 'store'])->name('jadwal.store');

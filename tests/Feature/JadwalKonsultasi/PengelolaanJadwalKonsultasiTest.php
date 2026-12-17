@@ -243,4 +243,12 @@ class PengelolaanJadwalKonsultasiTest extends TestCase
 
         $this->assertNotNull(JadwalKonsultasi::find($jadwal->id_jadwal));
     }
+
+    public function test_admin_belum_login_tidak_bisa_membuka_jadwal(): void
+    {
+        $this->get(route('admin.jadwal.index'))->assertRedirect();
+        $this->post(route('admin.jadwal.store'), $this->data())->assertRedirect();
+
+        $this->assertSame(0, JadwalKonsultasi::where('id_psikolog', $this->psikolog->id_psikolog)->count());
+    }
 }
