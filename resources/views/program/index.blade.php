@@ -109,7 +109,7 @@
             <table class="program-table">
                 <thead>
                     <tr>
-                        <th>Program & Gambar</th>
+                        <th>Informasi Program</th>
                         <th>Tanggal / Metode</th>
                         <th>Kuota</th>
                         <th>Diterima</th>
@@ -139,12 +139,6 @@
                             <!-- Program & Gambar -->
                             <td>
                                 <div class="program-info">
-                                    <img
-                                        src="{{ $prog->gambar_url }}"
-                                        alt="{{ $prog->nama_program }}"
-                                        class="program-thumb"
-                                        loading="lazy"
-                                    >
 
                                     <div class="program-info-content">
                                         <span class="program-id">
@@ -312,10 +306,6 @@
 
         <!-- Modal Body -->
         <div class="p-6 flex flex-col gap-5">
-            <!-- Banner Preview -->
-            <div class="w-full h-48 rounded-xl overflow-hidden bg-brand-purpleLight border border-brand-border">
-                <img id="modalGambar" src="" alt="Banner Program" class="w-full h-full object-cover">
-            </div>
 
             <!-- Stats Kuota Grid -->
             <div class="grid grid-cols-4 gap-3 bg-brand-bg p-4 rounded-xl border border-brand-border/60 text-center">
@@ -399,7 +389,6 @@
                 document.getElementById('modalKode').textContent = d.kode;
                 document.getElementById('modalNama').textContent = d.nama;
                 document.getElementById('modalJenisFasilitator').textContent = `${d.jenis} • Fasilitator: ${d.fasilitator}`;
-                document.getElementById('modalGambar').src = d.gambar;
                 document.getElementById('modalKapasitas').textContent = d.kapasitas;
                 document.getElementById('modalDiterima').textContent = d.diterima;
                 document.getElementById('modalMenunggu').textContent = d.menunggu;

@@ -394,73 +394,83 @@ function initDraftStorage() {
     const rowDraft = document.getElementById('rowDraftLaporan');
     const badgeDraft = document.getElementById('badgeDraftCount');
 
-    // 1. Cek & pulihkan isian di form laporan
-    if (form) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                const kronologi = document.getElementById('kronologi');
-                if (kronologi && !kronologi.value.trim() && data.kronologi) {
-                    restoreDraftValues(data);
-                }
-            } catch (err) {
-                console.warn('Draft parse error:', err);
-            }
-        }
+    restoreDraftIntoForm(form);
+    syncDraftRowUI(rowDraft, badgeDraft);
+    bindSaveDraftButton(btnSimpanDraf);
+    bindDeleteDraftButton(rowDraft, badgeDraft);
+}
+
+function readStoredDraft() {
+    const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
+    if (!raw) return null;
+
+    try {
+        return JSON.parse(raw);
+    } catch (err) {
+        console.warn('Draft parse error:', err);
+        return null;
+    }
+}
+
+function restoreDraftIntoForm(form) {
+    if (!form) return;
+    const data = readStoredDraft();
+    const kronologi = document.getElementById('kronologi');
+
+    if (data && kronologi && !kronologi.value.trim() && data.kronologi) {
+        restoreDraftValues(data);
+    }
+}
+
+function setDraftVisibility(rowDraft, badgeDraft, visible) {
+    const displayVal = visible ? '' : 'none';
+    if (rowDraft) rowDraft.style.display = displayVal;
+    if (badgeDraft) badgeDraft.style.display = displayVal;
+}
+
+function syncDraftRowUI(rowDraft, badgeDraft) {
+    if (!rowDraft) return;
+    const data = readStoredDraft();
+    if (!data) {
+        setDraftVisibility(rowDraft, badgeDraft, false);
+        return;
     }
 
-    // 2. Cek status draf di halaman Laporan Saya (index)
-    if (rowDraft) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                rowDraft.style.display = '';
-                if (badgeDraft) badgeDraft.style.display = '';
-                const savedEl = document.getElementById('draftSavedAt');
-                if (savedEl && data.saved_at) {
-                    const d = new Date(data.saved_at);
-                    savedEl.textContent = 'Diubah ' + d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' +
-                        d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-                }
-            } catch (err) {
-                rowDraft.style.display = 'none';
-                if (badgeDraft) badgeDraft.style.display = 'none';
-            }
-        } else {
-            rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
-        }
+    setDraftVisibility(rowDraft, badgeDraft, true);
+    const savedEl = document.getElementById('draftSavedAt');
+    if (savedEl && data.saved_at) {
+        const d = new Date(data.saved_at);
+        const datePart = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+        const timePart = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        savedEl.textContent = `Diubah ${datePart} · ${timePart} WIB`;
     }
+}
 
-    if (btnSimpanDraf) {
-        btnSimpanDraf.addEventListener('click', function (e) {
-            e.preventDefault();
-            saveDraft();
-        });
-    }
+function bindSaveDraftButton(btnSimpanDraf) {
+    if (!btnSimpanDraf) return;
+    btnSimpanDraf.addEventListener('click', function (e) {
+        e.preventDefault();
+        saveDraft();
+    });
+}
 
-    // 3. Tombol konfirmasi hapus draf di popup modal
+function bindDeleteDraftButton(rowDraft, badgeDraft) {
     const btnConfirmHapusDraf = document.getElementById('btnConfirmHapusDraf');
-    if (btnConfirmHapusDraf) {
-        btnConfirmHapusDraf.addEventListener('click', function () {
-            localStorage.removeItem(STORAGE_KEY_DRAFT);
-            localStorage.removeItem('amankan_laporan_draft_v1');
-            localStorage.removeItem('amk_draft_laporan');
-            sessionStorage.removeItem(STORAGE_KEY_DRAFT);
+    if (!btnConfirmHapusDraf) return;
 
-            // Sembunyikan baris draf dan badge draf secara instan di UI
-            if (rowDraft) rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
+    btnConfirmHapusDraf.addEventListener('click', function () {
+        localStorage.removeItem(STORAGE_KEY_DRAFT);
+        localStorage.removeItem('amankan_laporan_draft_v1');
+        localStorage.removeItem('amk_draft_laporan');
+        sessionStorage.removeItem(STORAGE_KEY_DRAFT);
 
-            // Tutup modal popup
-            const modal = document.getElementById('modalHapusDraf');
-            if (modal) modal.classList.remove('active');
+        setDraftVisibility(rowDraft, badgeDraft, false);
 
-            alert('Draf laporan berhasil dihapus.');
-        });
-    }
+        const modal = document.getElementById('modalHapusDraf');
+        if (modal) modal.classList.remove('active');
+
+        alert('Draf laporan berhasil dihapus.');
+    });
 }
 
 function saveDraft() {
@@ -683,160 +693,137 @@ function getStoredReports() {
     }
 }
 
+function setTextById(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+}
+
+function matchesReportFilter(report, filterStatus, filterCari) {
+    if (filterStatus) {
+        const matchStatus = filterStatus === 'diajukan'
+            ? (report.status === 'diajukan' || report.status === 'dalam_peninjauan')
+            : report.status === filterStatus;
+        if (!matchStatus) return false;
+    }
+
+    return !filterCari || report.id.toLowerCase().includes(filterCari);
+}
+
+function buildEmptyReportRow(filterStatus, filterCari) {
+    let message = 'Kamu belum memiliki riwayat pengajuan laporan kekerasan.';
+    if (filterStatus) {
+        message = `Belum ada laporan dengan status "<strong>${escapeHtml(filterStatus)}</strong>" (misal: belum ada yang diproses atau disetujui petugas).`;
+    } else if (filterCari) {
+        message = `Tidak ada laporan yang cocok dengan kata kunci pencarian "<strong>${escapeHtml(filterCari)}</strong>".`;
+    }
+
+    const actionHtml = (filterStatus || filterCari)
+        ? '<a href="index.html" class="btn-secondary-amk" style="margin-top: 6px; font-size: 12.5px; padding: 6px 16px;">Atur ulang filter</a>'
+        : '<a href="create.html" class="btn-primary-amk" style="margin-top: 6px; font-size: 12.5px; padding: 6px 16px;">+ Buat laporan baru</a>';
+
+    const trEmpty = document.createElement('tr');
+    trEmpty.innerHTML = `
+        <td colspan="5" style="text-align: center; padding: 48px 20px; background: #faf8fb;">
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;">
+                <div style="width: 54px; height: 54px; border-radius: 50%; background: #f3ebf6; display: flex; align-items: center; justify-content: center; color: var(--amk-purple);">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                </div>
+                <div style="font-size: 15px; font-weight: 700; color: var(--text-main);">Tidak ada laporan ditemukan</div>
+                <div style="font-size: 13px; color: var(--text-muted); max-width: 420px; line-height: 1.5;">${message}</div>
+                ${actionHtml}
+            </div>
+        </td>
+    `;
+    return trEmpty;
+}
+
+function buildReportRow(item) {
+    const tr = document.createElement('tr');
+    const identitas = item.isAnonim ? `Anonim · P-${String(item.rawId).padStart(4, '0')}` : 'Nama terdaftar';
+    tr.innerHTML = `
+        <td><span class="table-id-badge">${escapeHtml(item.id)}</span></td>
+        <td>${escapeHtml(item.tanggal)}</td>
+        <td>${identitas}</td>
+        <td><span class="status-badge ${item.status}">${escapeHtml(item.statusLabel || 'Dalam peninjauan')}</span></td>
+        <td style="text-align: right;">
+            <a href="show.html?id=${encodeURIComponent(item.id)}" class="btn-table-action">Buka laporan</a>
+        </td>
+    `;
+    return tr;
+}
+
 function renderReportsTable() {
     const tbody = document.getElementById('reportsTableBody');
     if (!tbody) return;
 
-    const reports = getStoredReports();
     const urlParams = new URLSearchParams(window.location.search);
     const filterStatus = urlParams.get('status') || '';
     const filterCari = (urlParams.get('cari') || '').toLowerCase().trim();
-
-    let filtered = reports.filter(r => {
-        let matchStatus = true;
-        let matchCari = true;
-
-        if (filterStatus) {
-            if (filterStatus === 'diajukan') {
-                matchStatus = (r.status === 'diajukan' || r.status === 'dalam_peninjauan');
-            } else {
-                matchStatus = (r.status === filterStatus);
-            }
-        }
-
-        if (filterCari) {
-            matchCari = r.id.toLowerCase().includes(filterCari);
-        }
-
-        return matchStatus && matchCari;
-    });
+    const filtered = getStoredReports().filter(r => matchesReportFilter(r, filterStatus, filterCari));
 
     tbody.innerHTML = '';
-
     if (filtered.length === 0) {
-        const trEmpty = document.createElement('tr');
-        trEmpty.innerHTML = `
-            <td colspan="5" style="text-align: center; padding: 48px 20px; background: #faf8fb;">
-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;">
-                    <div style="width: 54px; height: 54px; border-radius: 50%; background: #f3ebf6; display: flex; align-items: center; justify-content: center; color: var(--amk-purple);">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            <line x1="8" y1="11" x2="14" y2="11"></line>
-                        </svg>
-                    </div>
-                    <div style="font-size: 15px; font-weight: 700; color: var(--text-main);">
-                        Tidak ada laporan ditemukan
-                    </div>
-                    <div style="font-size: 13px; color: var(--text-muted); max-width: 420px; line-height: 1.5;">
-                        ${filterStatus ? `Belum ada laporan dengan status "<strong>${escapeHtml(filterStatus)}</strong>" (misal: belum ada yang diproses atau disetujui petugas).` :
-                          (filterCari ? `Tidak ada laporan yang cocok dengan kata kunci pencarian "<strong>${escapeHtml(filterCari)}</strong>".` :
-                          'Kamu belum memiliki riwayat pengajuan laporan kekerasan.')}
-                    </div>
-                    ${(filterStatus || filterCari) ? `
-                        <a href="index.html" class="btn-secondary-amk" style="margin-top: 6px; font-size: 12.5px; padding: 6px 16px;">
-                            Atur ulang filter
-                        </a>
-                    ` : `
-                        <a href="create.html" class="btn-primary-amk" style="margin-top: 6px; font-size: 12.5px; padding: 6px 16px;">
-                            + Buat laporan baru
-                        </a>
-                    `}
-                </div>
-            </td>
-        `;
-        tbody.appendChild(trEmpty);
-    }
-
-    filtered.forEach(item => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td>
-                <span class="table-id-badge">${escapeHtml(item.id)}</span>
-            </td>
-            <td>
-                ${escapeHtml(item.tanggal)}
-            </td>
-            <td>
-                ${item.isAnonim ? `Anonim · P-${String(item.rawId).padStart(4, '0')}` : 'Nama terdaftar'}
-            </td>
-            <td>
-                <span class="status-badge ${item.status}">${escapeHtml(item.statusLabel || 'Dalam peninjauan')}</span>
-            </td>
-            <td style="text-align: right;">
-                <a href="show.html?id=${encodeURIComponent(item.id)}" class="btn-table-action">
-                    Buka laporan
-                </a>
-            </td>
-        `;
-        tbody.appendChild(tr);
-    });
-
-    // Check draft
-    const draft = localStorage.getItem(STORAGE_KEY_DRAFT);
-    const rowDraft = document.getElementById('rowDraftLaporan');
-    const badgeDraft = document.getElementById('badgeDraftCount');
-
-    if (draft && rowDraft) {
-        try {
-            const dData = JSON.parse(draft);
-            rowDraft.style.display = '';
-            const savedEl = document.getElementById('draftSavedAt');
-            if (savedEl && dData.saved_at) {
-                const d = new Date(dData.saved_at);
-                savedEl.textContent = 'Diubah ' + d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' +
-                    d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-            }
-            if (badgeDraft) badgeDraft.style.display = '';
-        } catch {}
+        tbody.appendChild(buildEmptyReportRow(filterStatus, filterCari));
     } else {
-        if (rowDraft) rowDraft.style.display = 'none';
-        if (badgeDraft) badgeDraft.style.display = 'none';
+        filtered.forEach(item => tbody.appendChild(buildReportRow(item)));
     }
 
-    const note = document.getElementById('tableCountNote');
-    if (note) {
-        note.textContent = `${filtered.length + (draft ? 1 : 0)} item ditampilkan · Draf belum dikirim dan belum ditinjau petugas.`;
+    syncDraftRowUI(document.getElementById('rowDraftLaporan'), document.getElementById('badgeDraftCount'));
+    const hasDraft = Boolean(readStoredDraft());
+    setTextById('tableCountNote', `${filtered.length + (hasDraft ? 1 : 0)} item ditampilkan · Draf belum dikirim dan belum ditinjau petugas.`);
+}
+
+function renderReportBukti(buktiList) {
+    const container = document.getElementById('detailBuktiContainer');
+    if (!container) return;
+
+    if (!buktiList || buktiList.length === 0) {
+        container.innerHTML = `
+            <div style="border: 1.5px dashed var(--border-input); border-radius: var(--radius-md); padding: 24px; text-align: center; background: #fdfcfd;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 8px; color: var(--text-light); display: block;">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <div style="font-size: 13.5px; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">Tidak ada bukti dilampirkan</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Laporan ini dikirim tanpa berkas. Bukti bukan syarat untuk mulai bercerita.</div>
+            </div>
+        `;
+        return;
     }
+
+    container.innerHTML = buktiList.map(b => `
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #fbf6f9; border-radius: var(--radius-sm); border: 1px solid var(--border-card); margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>${escapeHtml(b.name)}</span>
+            </div>
+            <span style="font-size: 12px; color: var(--text-light);">${b.size || ''}</span>
+        </div>
+    `).join('');
 }
 
 function renderReportDetail() {
     const urlParams = new URLSearchParams(window.location.search);
     const reportId = urlParams.get('id') || 'AMK-2026-0142';
-
     const reports = getStoredReports();
     const item = reports.find(r => r.id === reportId) || reports[0] || DEFAULT_REPORTS[0];
 
-    const elId = document.getElementById('detailReportId');
-    if (elId) elId.textContent = item.id;
+    const identitas = item.isAnonim
+        ? `Anonim · P-${String(item.rawId).padStart(4, '0')} · Nama dan kontak tidak ditampilkan`
+        : 'Nama terdaftar';
 
-    const elBadgeId = document.getElementById('badgeReportId');
-    if (elBadgeId) elBadgeId.textContent = item.id;
-
-    const elJenis = document.getElementById('detailJenis');
-    if (elJenis) elJenis.textContent = item.jenis;
-
-    const elTanggalKejadian = document.getElementById('detailTanggalKejadian');
-    if (elTanggalKejadian) elTanggalKejadian.textContent = item.tanggalKejadian;
-
-    const elPerkiraanWaktu = document.getElementById('detailPerkiraanWaktu');
-    if (elPerkiraanWaktu) elPerkiraanWaktu.textContent = item.perkiraanWaktu || 'Tidak dicatat';
-
-    const elLokasi = document.getElementById('detailLokasi');
-    if (elLokasi) elLokasi.textContent = item.lokasi;
-
-    const elIdentitas = document.getElementById('detailIdentitas');
-    if (elIdentitas) {
-        elIdentitas.textContent = item.isAnonim
-            ? `Anonim · P-${String(item.rawId).padStart(4, '0')} · Nama dan kontak tidak ditampilkan`
-            : 'Nama terdaftar';
-    }
-
-    const elKronologi = document.getElementById('detailKronologi');
-    if (elKronologi) elKronologi.textContent = item.kronologi;
-
-    const elTanggalKirim = document.getElementById('detailTanggalKirim');
-    if (elTanggalKirim) elTanggalKirim.textContent = item.tanggal;
+    setTextById('detailReportId', item.id);
+    setTextById('badgeReportId', item.id);
+    setTextById('detailJenis', item.jenis);
+    setTextById('detailTanggalKejadian', item.tanggalKejadian);
+    setTextById('detailPerkiraanWaktu', item.perkiraanWaktu || 'Tidak dicatat');
+    setTextById('detailLokasi', item.lokasi);
+    setTextById('detailIdentitas', identitas);
+    setTextById('detailKronologi', item.kronologi);
+    setTextById('detailTanggalKirim', item.tanggal);
 
     const elStatus = document.getElementById('detailStatusBadge');
     if (elStatus) {
@@ -844,60 +831,30 @@ function renderReportDetail() {
         elStatus.textContent = item.statusLabel || 'Dalam peninjauan';
     }
 
-    const elBuktiContainer = document.getElementById('detailBuktiContainer');
-    if (elBuktiContainer) {
-        if (item.bukti && item.bukti.length > 0) {
-            elBuktiContainer.innerHTML = item.bukti.map(b => `
-                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: #fbf6f9; border-radius: var(--radius-sm); border: 1px solid var(--border-card); margin-bottom: 8px;">
-                    <div style="display: flex; align-items: center; gap: 10px; font-size: 13px;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        <span>${escapeHtml(b.name)}</span>
-                    </div>
-                    <span style="font-size: 12px; color: var(--text-light);">${b.size || ''}</span>
-                </div>
-            `).join('');
-        } else {
-            elBuktiContainer.innerHTML = `
-                <div style="border: 1.5px dashed var(--border-input); border-radius: var(--radius-md); padding: 24px; text-align: center; background: #fdfcfd;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin: 0 auto 8px; color: var(--text-light); display: block;">
-                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                    </svg>
-                    <div style="font-size: 13.5px; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">
-                        Tidak ada bukti dilampirkan
-                    </div>
-                    <div style="font-size: 12px; color: var(--text-muted);">
-                        Laporan ini dikirim tanpa berkas. Bukti bukan syarat untuk mulai bercerita.
-                    </div>
-                </div>
-            `;
-        }
-    }
+    renderReportBukti(item.bukti);
 }
 
 function renderConfirmPage() {
     const raw = sessionStorage.getItem('amankan_last_submitted');
+    if (!raw) return;
+
     let report = null;
-    if (raw) {
-        try { report = JSON.parse(raw); } catch {}
+    try {
+        report = JSON.parse(raw);
+    } catch {
+        return;
     }
+    if (!report) return;
 
-    const titleEl = document.getElementById('confirmPageTitle');
-    const idEl = document.getElementById('confirmReportId');
-    const jenisEl = document.getElementById('confirmJenis');
-    const tanggalEl = document.getElementById('confirmTanggal');
-    const lokasiEl = document.getElementById('confirmLokasi');
-    const anonimEl = document.getElementById('confirmAnonim');
+    setTextById('confirmPageTitle', 'Laporan berhasil dikirim ✓');
+    setTextById('confirmReportId', report.id);
+    setTextById('confirmJenis', report.jenis);
+    setTextById('confirmTanggal', report.tanggalKejadian);
+    setTextById('confirmLokasi', report.lokasi);
+    setTextById('confirmAnonim', report.isAnonim ? 'Anonim aktif' : 'Nama terdaftar');
+
     const detailLink = document.getElementById('confirmDetailLink');
-
-    if (report) {
-        if (titleEl) titleEl.innerHTML = 'Laporan berhasil dikirim ✓';
-        if (idEl) idEl.textContent = report.id;
-        if (jenisEl) jenisEl.textContent = report.jenis;
-        if (tanggalEl) tanggalEl.textContent = report.tanggalKejadian;
-        if (lokasiEl) lokasiEl.textContent = report.lokasi;
-        if (anonimEl) anonimEl.textContent = report.isAnonim ? 'Anonim aktif' : 'Nama terdaftar';
-        if (detailLink) detailLink.href = `show.html?id=${encodeURIComponent(report.id)}`;
-    }
+    if (detailLink) detailLink.href = `show.html?id=${encodeURIComponent(report.id)}`;
 }
 
 function escapeHtml(text) {
