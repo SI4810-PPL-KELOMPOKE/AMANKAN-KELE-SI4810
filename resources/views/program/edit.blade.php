@@ -11,7 +11,9 @@
 
 @section('content')
 <!-- Formulir Edit Program A06 -->
-<form action="{{ route('admin.program.update', $program->id_program) }}" method="POST" enctype="multipart/form-data" class="p-9 flex flex-col gap-6">
+<form action="{{ route('admin.program.update', $program->id_program) }}"
+    method="POST"
+    class="p-9 flex flex-col gap-6">    
     @csrf
     @method('PUT')
 
@@ -103,19 +105,6 @@
                         <input type="text" name="fasilitator" required
                             value="{{ old('fasilitator', $program->fasilitator) }}"
                             class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
-                    </div>
-                </div>
-
-                <!-- Ganti Gambar Program -->
-                <div class="flex flex-col gap-2">
-                    <label class="text-[13px] font-semibold text-brand-dark">Gambar / Banner Program (POV Pengguna)</label>
-                    <div class="flex items-center gap-4">
-                        <img id="editGambarPreview" src="{{ $program->gambar_url }}" alt="{{ $program->nama_program }}" class="w-20 h-20 rounded-xl object-cover border border-brand-border shadow-sm">
-                        <div class="flex-1 flex flex-col gap-1">
-                            <input type="file" name="gambar" id="editGambarInput" accept="image/*"
-                                class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-2 text-[12px] text-brand-muted file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-[11px] file:font-semibold file:bg-brand-purpleLight file:text-brand-purple hover:file:opacity-90 cursor-pointer">
-                            <span class="text-[11px] text-brand-muted">Pilih berkas baru untuk memperbarui poster (JPG, PNG, WEBP, maks 2MB).</span>
-                        </div>
                     </div>
                 </div>
 
