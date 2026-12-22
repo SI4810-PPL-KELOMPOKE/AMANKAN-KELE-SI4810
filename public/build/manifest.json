@@ -39,13 +39,40 @@
     "src": "resources/css/login-admin.css",
     "isEntry": true
   },
+  "resources/css/overview-program.css": {
+    "file": "assets/overview-program-yrzXCnvf.css",
+    "name": "overview-program",
+    "names": [
+      "overview-program.css"
+    ],
+    "src": "resources/css/overview-program.css",
+    "isEntry": true
+  },
+  "resources/css/pendaftaran-program.css": {
+    "file": "assets/pendaftaran-program-rHaIjq-t.css",
+    "name": "pendaftaran-program",
+    "names": [
+      "pendaftaran-program.css"
+    ],
+    "src": "resources/css/pendaftaran-program.css",
+    "isEntry": true
+  },
   "resources/css/program.css": {
-    "file": "assets/program-BIsTHAVt.css",
+    "file": "assets/program-BZxgE3bX.css",
     "name": "program",
     "names": [
       "program.css"
     ],
     "src": "resources/css/program.css",
+    "isEntry": true
+  },
+  "resources/css/riwayat-pendaftaran.css": {
+    "file": "assets/riwayat-pendaftaran-BQTbPEb_.css",
+    "name": "riwayat-pendaftaran",
+    "names": [
+      "riwayat-pendaftaran.css"
+    ],
+    "src": "resources/css/riwayat-pendaftaran.css",
     "isEntry": true
   },
   "resources/css/welcome.css": {
@@ -93,10 +120,37 @@
       "_rolldown-runtime-DN1TCW_I.js"
     ]
   },
+  "resources/js/overview-program.js": {
+    "file": "assets/overview-program-DpQANjAb.js",
+    "name": "overview-program",
+    "src": "resources/js/overview-program.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/pendaftaran-program.js": {
+    "file": "assets/pendaftaran-program-CWb0LSvl.js",
+    "name": "pendaftaran-program",
+    "src": "resources/js/pendaftaran-program.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
   "resources/js/program.js": {
-    "file": "assets/program-DgbAM1ca.js",
+    "file": "assets/program-BI3VL802.js",
     "name": "program",
     "src": "resources/js/program.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/riwayat-pendaftaran.js": {
+    "file": "assets/riwayat-pendaftaran-C03InGYH.js",
+    "name": "riwayat-pendaftaran",
+    "src": "resources/js/riwayat-pendaftaran.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-DN1TCW_I.js"
