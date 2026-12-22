@@ -436,17 +436,32 @@
                 <span>Bantuan darurat</span>
             </a>
 
-            <a href="{{ route('pengguna.program.index') }}"
-            class="sidebar-link {{ request()->routeIs('pengguna.program.*') ? 'active' : '' }}">
 
-                <img src="{{ asset('assets/icons/sprout.svg') }}"
-                    alt=""
-                    width="18"
-                    height="18">
+<div class="sidebar-group">
+    <a href="{{ route('pengguna.program.index') }}"
+       class="sidebar-link {{ request()->routeIs('pengguna.program.*') ? 'active' : '' }}">
 
-                <span>Program Pemberdayaan</span>
+        <img src="{{ asset('assets/icons/sprout.svg') }}"
+             alt=""
+             width="18"
+             height="18">
 
-            </a>
+        <span>Program Pemberdayaan</span>
+    </a>
+
+                <div class="sidebar-submenu">
+                    <a href="{{ route('pengguna.program.index') }}"
+                    class="sidebar-sublink {{ request()->routeIs('pengguna.program.index', 'pengguna.program.create') ? 'active' : '' }}">
+                        Overview Program
+                    </a>
+
+                    <a href="{{ route('pengguna.program.riwayat') }}"
+                    class="sidebar-sublink {{ request()->routeIs('pengguna.program.riwayat') ? 'active' : '' }}">
+                        Riwayat Pendaftaran
+                    </a>
+                </div>
+            </div>
+
 
             <div class="sidebar-group">
                 <a href="{{ route('pengguna.komunitas.index') }}"
