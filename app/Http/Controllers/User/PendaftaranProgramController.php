@@ -489,7 +489,7 @@ class PendaftaranProgramController extends Controller
                 ->with('error', 'Pendaftaran program sudah ditutup.');
         }
 
-        return view('user.PendaftaranProgram.index', compact(
+        return view('user.PendaftaranProgram.pendaftaran', compact(
             'pengguna',
             'program'
         ));
