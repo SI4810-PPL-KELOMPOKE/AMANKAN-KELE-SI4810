@@ -507,5 +507,4 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/user/overview-program.js') }}" defer></script>
 @endpush
