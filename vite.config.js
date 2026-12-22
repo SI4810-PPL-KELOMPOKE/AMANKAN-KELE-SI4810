@@ -25,6 +25,12 @@ export default defineConfig({
 
                 'resources/css/overview-program.css',
                 'resources/js/overview-program.js',
+
+                'resources/css/pendaftaran-pendaftaran.css',
+                'resources/js/pendaftaran-pendaftaran.js',
+
+                'resources/css/riwayat-pendaftaran.css',
+                'resources/js/riwayat-pendaftaran.js',
             ],
             refresh: true,
         }),
