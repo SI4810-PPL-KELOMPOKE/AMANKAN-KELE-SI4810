@@ -28,3 +28,10 @@ Route::get('/program-pemberdayaan/{id_program}/daftar',[PendaftaranProgramContro
 
 // Simpan pendaftaran
 Route::post('/program-pemberdayaan/daftar',[PendaftaranProgramController::class, 'store'])->name('pengguna.program.store');
+
+// Riwayat pendaftaran
+Route::get('/program-pemberdayaan/riwayat', [PendaftaranProgramController::class, 'riwayat'])->name('pengguna.program.riwayat');
+
+// Batalkan pendaftaran
+Route::patch('/program-pemberdayaan/riwayat/{id_pendaftaran}/batalkan', [PendaftaranProgramController::class, 'batalkan'])->whereNumber('id_pendaftaran')
+  ->name('pengguna.program.batalkan');
