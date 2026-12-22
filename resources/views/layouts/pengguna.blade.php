@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     @stack('styles')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
         :root {
@@ -437,9 +438,16 @@
                 <span>Bantuan darurat</span>
             </a>
 
-            <a href="#" class="sidebar-link">
-                <img src="{{ asset('assets/icons/sprout.svg') }}" alt="">
-                <span>Pemberdayaan</span>
+            <a href="{{ route('pengguna.program.index') }}"
+            class="sidebar-link {{ request()->routeIs('pengguna.program.*') ? 'active' : '' }}">
+
+                <img src="{{ asset('assets/icons/sprout.svg') }}"
+                    alt=""
+                    width="18"
+                    height="18">
+
+                <span>Program Pemberdayaan</span>
+
             </a>
 
             <div class="sidebar-group">
