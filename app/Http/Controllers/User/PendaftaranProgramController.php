@@ -715,7 +715,7 @@ class PendaftaranProgramController extends Controller
 
                     'id_pengguna' => $pengguna->id_pengguna,
 
-                    'tanggal_daftar' => now()->toDateString(),
+                    'tanggal_daftar' => now(),
 
                     'status_pendaftaran' => 'menunggu',
 
