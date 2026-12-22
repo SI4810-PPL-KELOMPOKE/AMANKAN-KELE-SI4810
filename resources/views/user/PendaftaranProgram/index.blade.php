@@ -14,6 +14,14 @@
 @php
     $programs = $programs ?? collect();
     $pendaftaranSaya = $pendaftaranSaya ?? collect();
+
+    // Program yang masih memiliki pendaftaran aktif milik pengguna.
+    $programTerdaftar = $pendaftaranSaya
+        ->where('status_pendaftaran', '!=', 'dibatalkan')
+        ->pluck('id_program')
+        ->map(fn($id) => (string) $id)
+        ->all();
+        
     $categories = $categories ?? collect();
 
     $formatTanggal = function ($tanggal) {
@@ -42,6 +50,18 @@
         <p>Belajar, berdaya, dan bertumbuh bersama.</p>
     </section>
 
+    {{-- NOTIFIKASI ERROR DAN SUCCESS --}}
+    @if(session('error'))
+        <div class="program-alert program-alert-error">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if(session('success'))
+        <div class="program-alert program-alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
 
     {{-- NAVIGASI PROGRAM --}}
     <nav class="overview-navigation">
@@ -50,11 +70,13 @@
             Jelajahi katalog
         </a>
 
-        <a href="#program-saya" class="overview-nav-link">
+        <a href="{{ route('pengguna.program.riwayat') }}"
+        class="overview-nav-link">
             Program saya
         </a>
 
-        <a href="#ulasan" class="overview-nav-link">
+        <a href="{{ url('/ulasan-program') }}"
+        class="overview-nav-link">
             Tulis ulasan
         </a>
 
@@ -65,8 +87,8 @@
     </nav>
 
 
-    {{-- STATISTIK --}}
-    <section class="overview-statistics">
+    {{-- STATISTIK PROGRAM --}}
+    <section class="overview-statistics overview-statistics-single">
 
         <article class="overview-stat-card">
             <span class="stat-label">Program diikuti</span>
@@ -80,36 +102,11 @@
             </p>
         </article>
 
-
-        <article class="overview-stat-card">
-            <span class="stat-label">Kuota workshop</span>
-
-            <h2>
-                {{ $statPesertaWorkshop ?? 0 }}
-                /
-                {{ $statKapasitasWorkshop ?? 0 }}
-            </h2>
-
-            <p>
-                {{ max(0, ($statKapasitasWorkshop ?? 0) - ($statPesertaWorkshop ?? 0)) }}
-                tempat tersedia
-            </p>
-        </article>
-
-
-        <article class="overview-stat-card">
-            <span class="stat-label">Webinar tersedia</span>
-
-            <h2>{{ $statWebinar ?? 0 }}</h2>
-
-            <p>Pengembangan diri dan karier</p>
-        </article>
-
     </section>
 
 
-    {{-- PROGRAM YANG DIIKUTI DAN REKOMENDASI --}}
-    <section class="overview-two-column">
+    {{-- PROGRAM YANG DIIKUTI --}}
+    <section class="overview-two-column overview-one-column">
 
         <article class="overview-panel" id="program-saya">
 
@@ -134,7 +131,7 @@
                             <span>
                                 {{ $formatTanggal($program->tanggal_mulai) }}
                                 ·
-                                {{ ucfirst($program->metode_program) }}
+                                {{ ucfirst($program->metode_program ?? '-') }}
                                 ·
                                 Pendaftaran
                                 {{ ucfirst($pendaftaran->status_pendaftaran) }}
@@ -155,46 +152,9 @@
 
             @endforelse
 
-            <a href="#katalog" class="panel-action">
-                Lihat selengkapnya →
-            </a>
-
-        </article>
-
-
-        <article class="overview-panel">
-
-            <div class="panel-heading">
-                <h2>Rekomendasi untukmu</h2>
-            </div>
-
-            @forelse($rekomendasiProgram ?? collect() as $rekomendasi)
-
-                <div class="recommendation-item">
-
-                    <strong>{{ $rekomendasi->nama_program }}</strong>
-
-                    <span>
-                        {{ ucfirst($rekomendasi->jenis_program) }}
-                        · Kuota {{ $rekomendasi->kapasitas }} peserta
-                    </span>
-
-                    <p>
-                        {{ $rekomendasi->deskripsi }}
-                    </p>
-
-                </div>
-
-            @empty
-
-                <div class="overview-empty-small">
-                    Belum ada rekomendasi program.
-                </div>
-
-            @endforelse
-
-            <a href="#katalog" class="panel-action">
-                Lihat selengkapnya →
+            <a href="{{ route('pengguna.program.riwayat') }}"
+            class="panel-action">
+                Lihat riwayat pendaftaran →
             </a>
 
         </article>
@@ -263,7 +223,13 @@
                     $sisaKuota = max(
                         0,
                         (int) $program->kapasitas -
-                        (int) ($program->peserta_diterima_count ?? 0)
+                        (int) ($program->peserta_terdaftar_count ?? 0)
+                    );
+
+                    $programSudahDidaftar = in_array(
+                        (string) $program->id_program,
+                        $programTerdaftar,
+                        true
                     );
 
                     $tenggatLewat = $program->tenggat_pendaftaran
@@ -339,17 +305,26 @@
                             </button>
 
 
-                            @if(!$ditutup)
+                            @if($programSudahDidaftar)
+                                <button class="btn-register disabled" disabled>
+                                    Sudah terdaftar
+                                </button>
+
+                            @elseif(!$ditutup)
+
                                 <a
                                     href="{{ route('pengguna.program.create', $program->id_program) }}"
                                     class="btn-register"
                                 >
                                     Daftar
                                 </a>
+
                             @else
+
                                 <button class="btn-register disabled" disabled>
                                     Ditutup
                                 </button>
+
                             @endif
 
                         </div>
