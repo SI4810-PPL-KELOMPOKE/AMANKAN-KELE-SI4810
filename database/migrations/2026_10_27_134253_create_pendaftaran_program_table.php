@@ -9,6 +9,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('pendaftaran_program', function (Blueprint $table) {
+
+            // Primary Key
             $table->increments('id_pendaftaran');
 
             // Relasi
@@ -16,16 +18,16 @@ return new class extends Migration
             $table->unsignedInteger('id_pengguna');
             $table->unsignedInteger('id_admin')->nullable();
 
-            // Informasi pendaftaran
+            // Informasi Pendaftaran
             $table->string('alias_peserta', 100)->nullable();
             $table->string('wilayah_domisili', 150);
             $table->text('motivasi')->nullable();
             $table->boolean('persetujuan_aturan')->default(false);
 
-            // Waktu pendaftaran
+            // Waktu Pendaftaran
             $table->dateTime('tanggal_daftar');
 
-            // Status pendaftaran
+            // Status Pendaftaran
             $table->enum('status_pendaftaran', [
                 'menunggu',
                 'diterima',
@@ -33,35 +35,34 @@ return new class extends Migration
                 'dibatalkan'
             ])->default('menunggu');
 
-            // Status kehadiran
+            // Status Kehadiran
             $table->enum('status_kehadiran', [
                 'belum',
                 'hadir',
                 'tidak_hadir'
             ])->default('belum');
 
-            // Satu pengguna hanya boleh mendaftar sekali
-            // pada program yang sama
+            // Mencegah pengguna mendaftar dua kali pada program yang sama
             $table->unique(
                 ['id_program', 'id_pengguna'],
                 'uq_pendaftaran'
             );
 
-            // Relasi ke program
+            // Foreign Key Program
             $table->foreign('id_program')
                 ->references('id_program')
                 ->on('program_pemberdayaan')
                 ->onUpdate('cascade')
                 ->onDelete('cascade');
 
-            // Relasi ke pengguna
+            // Foreign Key Pengguna
             $table->foreign('id_pengguna')
                 ->references('id_pengguna')
                 ->on('pengguna')
                 ->onUpdate('cascade')
                 ->onDelete('cascade');
 
-            // Admin yang memproses pendaftaran
+            // Foreign Key Admin
             $table->foreign('id_admin')
                 ->references('id_admin')
                 ->on('admin')
