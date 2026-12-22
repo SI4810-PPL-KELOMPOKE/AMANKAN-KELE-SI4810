@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProgramController;
+use App\Http\Controllers\User\PendaftaranProgramController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,3 +19,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/program/{id}', [ProgramController::class, 'update'])->name('program.update');
     Route::delete('/program/{id}', [ProgramController::class, 'destroy'])->name('program.destroy');
 });
+
+// Overview program
+Route::get('/program-pemberdayaan',[PendaftaranProgramController::class, 'index'])->name('pengguna.program.index');
+
+// Form pendaftaran
+Route::get('/program-pemberdayaan/{id_program}/daftar',[PendaftaranProgramController::class, 'create'])->name('pengguna.program.create');
+
+// Simpan pendaftaran
+Route::post('/program-pemberdayaan/daftar',[PendaftaranProgramController::class, 'store'])->name('pengguna.program.store');
