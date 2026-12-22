@@ -22,6 +22,9 @@ export default defineConfig({
                 
                 'resources/css/komunitas.css',
                 'resources/js/komunitas.js',
+
+                'resources/css/overview-program.css',
+                'resources/js/overview-program.js',
             ],
             refresh: true,
         }),
