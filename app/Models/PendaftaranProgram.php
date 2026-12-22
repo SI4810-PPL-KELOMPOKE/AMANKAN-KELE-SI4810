@@ -2,37 +2,47 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PendaftaranProgram extends Model
 {
-    use HasFactory;
-
     protected $table = 'pendaftaran_program';
 
     protected $primaryKey = 'id_pendaftaran';
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'id_program',
-        'id_pengguna',
-        'id_admin',
-        'alias_peserta',
-        'wilayah_domisili',
-        'motivasi',
-        'persetujuan_aturan',
-        'tanggal_daftar',
-        'status_pendaftaran',
-        'status_kehadiran',
+    protected $guarded = [];
+
+    protected $casts = [
+        'tanggal_daftar' => 'date',
+        'persetujuan_aturan' => 'boolean',
     ];
 
-    /**
-     * Relasi ke Program Pemberdayaan
-     */
     public function program()
     {
-        return $this->belongsTo(ProgramPemberdayaan::class, 'id_program', 'id_program');
+        return $this->belongsTo(
+            ProgramPemberdayaan::class,
+            'id_program',
+            'id_program'
+        );
+    }
+
+    public function pengguna()
+    {
+        return $this->belongsTo(
+            Pengguna::class,
+            'id_pengguna',
+            'id_pengguna'
+        );
+    }
+
+    public function pendaftar()
+    {
+        return $this->hasMany(
+            PendaftaranProgram::class,
+            'id_program',
+            'id_program'
+        );
     }
 }
