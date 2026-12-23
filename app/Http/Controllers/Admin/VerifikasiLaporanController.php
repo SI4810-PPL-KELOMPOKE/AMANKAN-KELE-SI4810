@@ -36,13 +36,21 @@ class VerifikasiLaporanController extends Controller
         if ($request->filled('status')) {
             $query->where('status_laporan', $request->status);
         }
+        // filter berdasarkan petugas penanggung jawab
+        if ($request->filled('petugas')) {
+            if ($request->petugas === 'belum') {
+                $query->whereDoesntHave('riwayatPenanganan');
+            } else {
+                $query->whereHas('riwayatPenanganan', fn ($q) => $q->where('id_admin', $request->petugas));
+            }
+        }
 $urutan = $request->get('urutkan', 'terbaru');
         if ($urutan === 'terlama') {
             $query->orderBy('tanggal_laporan', 'asc');
         } else {
             $query->orderBy('tanggal_laporan', 'desc');
         }
-        $daftarLaporan = $query->get();
+        $daftarLaporan = $query->paginate(10)->withQueryString();
      
         $semuaLaporan = LaporanKekerasan::all();
         $statistik = [
@@ -52,10 +60,12 @@ $urutan = $request->get('urutkan', 'terbaru');
             'selesai'             => $semuaLaporan->where('status_laporan', 'selesai')->count(),
         ];
         $laporanTerpilih = $daftarLaporan->first();
+        $daftarAdmin = Admin::all();
         return view('admin.laporan.index', compact(
             'daftarLaporan',
             'statistik',
-            'laporanTerpilih'
+            'laporanTerpilih',
+            'daftarAdmin'
         ));
     }
       public function show($id)

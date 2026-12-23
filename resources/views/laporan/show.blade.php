@@ -214,8 +214,43 @@
             </div>
 
             <p class="text-xs text-amk-muted leading-normal">
-                Petugas memeriksa informasi awal dan kebutuhan pendampingan. Pembaruan status akan ditampilkan pada halaman ini.
+                Petugas memeriksa informasi awal dan kebutuhan pendampingan. Pembaruan status dan catatan petugas akan muncul di bawah ini.
             </p>
+        </div>
+
+        <!-- CARD RIWAYAT PENANGANAN (DARI ADMIN) -->
+        <div class="{{ $sideCard }}">
+            <h3 class="text-sm font-bold text-amk-ink mb-3">Riwayat penanganan</h3>
+
+            @if($laporan->riwayatPenanganan && $laporan->riwayatPenanganan->count() > 0)
+                <div class="flex flex-col gap-3">
+                    @foreach($laporan->riwayatPenanganan as $rw)
+                        @php
+                            $catatanPublik = trim(explode('[Catatan Internal]:', $rw->catatan ?? '')[0]);
+                        @endphp
+                        <div class="border-b border-amk-line pb-3 last:border-b-0 last:pb-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11.5px] font-bold text-amk-primary">
+                                    {{ ucfirst(str_replace('_', ' ', $rw->status_laporan)) }}
+                                </span>
+                                <span class="text-[11px] text-amk-light">
+                                    {{ $rw->waktu_penanganan ? \Carbon\Carbon::parse($rw->waktu_penanganan)->translatedFormat('j M Y · H.i') : '-' }}
+                                </span>
+                            </div>
+                            <p class="text-xs text-amk-ink leading-relaxed">
+                                {{ $catatanPublik ?: 'Status laporan diperbarui oleh petugas.' }}
+                            </p>
+                            <div class="text-[11px] text-amk-muted mt-1">
+                                Petugas: {{ $rw->admin->nama_admin ?? 'Admin layanan' }}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="text-xs text-amk-muted leading-relaxed">
+                    Laporan telah diterima sistem dan sedang menunggu peninjauan awal dari petugas.
+                </p>
+            @endif
         </div>
 
         <!-- BANNERS EDUKASI -->

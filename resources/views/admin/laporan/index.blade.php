@@ -92,14 +92,24 @@
                 </select>
             </div>
 
-            <!-- Baris 2: Urutan & Reset -->
+            <!-- Baris 2: Petugas, Urutan & Reset -->
             <div class="flex flex-wrap items-center gap-3">
+                <select name="petugas" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
+                    <option value="">Semua petugas</option>
+                    <option value="belum" {{ request('petugas') === 'belum' ? 'selected' : '' }}>Belum ditugaskan</option>
+                    @foreach($daftarAdmin as $adm)
+                        <option value="{{ $adm->id_admin }}" {{ (string) request('petugas') === (string) $adm->id_admin ? 'selected' : '' }}>
+                            {{ $adm->nama_admin }}
+                        </option>
+                    @endforeach
+                </select>
+
                 <select name="urutkan" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
                     <option value="terbaru" {{ request('urutkan', 'terbaru') === 'terbaru' ? 'selected' : '' }}>Urutkan: terbaru</option>
                     <option value="terlama" {{ request('urutkan') === 'terlama' ? 'selected' : '' }}>Urutkan: terlama</option>
                 </select>
 
-                @if(request()->hasAny(['q', 'jenis', 'wilayah', 'status', 'urutkan']))
+                @if(request()->hasAny(['q', 'jenis', 'wilayah', 'status', 'petugas', 'urutkan']))
                     <a href="{{ route('admin.laporan.index') }}" class="h-10 px-3.5 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg inline-flex items-center">
                         Reset filter
                     </a>
@@ -177,9 +187,34 @@
             </table>
         </div>
 
-        <!-- ringkasan jumlah -->
-        <div class="flex items-center justify-between pt-2 text-[12px] text-brand-muted">
-            <span>Menampilkan {{ $daftarLaporan->count() }} dari {{ $statistik['total'] }} laporan</span>
+        <!-- paginasi -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 text-[12px] text-brand-muted">
+            <span>
+                Menampilkan {{ $daftarLaporan->firstItem() ?? 0 }}–{{ $daftarLaporan->lastItem() ?? 0 }} dari {{ $daftarLaporan->total() }} laporan
+            </span>
+            @if($daftarLaporan->hasPages())
+                <div class="flex items-center gap-1.5">
+                    @if($daftarLaporan->onFirstPage())
+                        <span class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-muted opacity-50">‹ Sebelumnya</span>
+                    @else
+                        <a href="{{ $daftarLaporan->previousPageUrl() }}" class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-dark hover:bg-brand-bg">‹ Sebelumnya</a>
+                    @endif
+
+                    @for($hal = 1; $hal <= $daftarLaporan->lastPage(); $hal++)
+                        @if($hal === $daftarLaporan->currentPage())
+                            <span class="w-8 h-8 rounded-lg bg-brand-purple text-white font-semibold flex items-center justify-center">{{ $hal }}</span>
+                        @else
+                            <a href="{{ $daftarLaporan->url($hal) }}" class="w-8 h-8 rounded-lg border border-brand-border text-brand-dark flex items-center justify-center hover:bg-brand-bg">{{ $hal }}</a>
+                        @endif
+                    @endfor
+
+                    @if($daftarLaporan->hasMorePages())
+                        <a href="{{ $daftarLaporan->nextPageUrl() }}" class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-dark hover:bg-brand-bg">Berikutnya ›</a>
+                    @else
+                        <span class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-muted opacity-50">Berikutnya ›</span>
+                    @endif
+                </div>
+            @endif
         </div>
     </div>
 

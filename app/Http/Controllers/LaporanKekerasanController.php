@@ -562,7 +562,8 @@ class LaporanKekerasanController extends Controller
         try {
             $laporan = LaporanKekerasan::with([
                 'buktiLaporan',
-                'jawabanLaporan.pertanyaanLaporan'
+                'jawabanLaporan.pertanyaanLaporan',
+                'riwayatPenanganan' => fn ($q) => $q->with('admin')->orderByDesc('waktu_penanganan'),
             ])->findOrFail($id);
         } catch (\Throwable $e) {
             Log::warning('Database connection failed on laporan.show: ' . $e->getMessage());
@@ -598,6 +599,7 @@ class LaporanKekerasanController extends Controller
 
                 $laporan->setRelation('buktiLaporan', $buktiModels);
                 $laporan->setRelation('jawabanLaporan', collect());
+                $laporan->setRelation('riwayatPenanganan', collect());
             } else {
                 // data cadangan default
                 $laporan = new LaporanKekerasan([
@@ -611,6 +613,7 @@ class LaporanKekerasanController extends Controller
                 $laporan->id_laporan = $id;
                 $laporan->setRelation('buktiLaporan', collect());
                 $laporan->setRelation('jawabanLaporan', collect());
+                $laporan->setRelation('riwayatPenanganan', collect());
             }
         }
 
