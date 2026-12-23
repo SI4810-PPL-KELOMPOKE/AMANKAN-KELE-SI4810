@@ -9,7 +9,7 @@
     <div class="flex flex-col gap-1">
         <p class="text-[12px] text-brand-muted">Admin / Daftar laporan / A01</p>
         <h1 class="text-[28px] font-bold text-brand-dark tracking-tight">Daftar laporan</h1>
-        <p class="text-[13px] text-brand-muted">Senin, 2 November 2026 · Kelola antrean sesuai kewenangan penanganan.</p>
+        <p class="text-[13px] text-brand-muted">{{ now()->translatedFormat('l, j F Y') }} · Kelola antrean sesuai kewenangan penanganan.</p>
     </div>
 
     <!-- banner privasi anonim -->
@@ -26,7 +26,7 @@
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col gap-1.5">
             <span class="text-[12px] text-brand-muted">Laporan periode ini</span>
             <span class="text-[30px] font-bold text-brand-dark leading-none">{{ $statistik['total'] }}</span>
-            <span class="text-[11px] text-brand-muted">November 2026 · Data tercatat</span>
+            <span class="text-[11px] text-brand-muted">Total laporan tercatat</span>
         </div>
 
         <div class="bg-white border border-brand-border rounded-2xl p-5 flex flex-col gap-1.5">
@@ -92,21 +92,18 @@
                 </select>
             </div>
 
-            <!-- Baris 2: 3 Kolom -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div class="h-10 px-3.5 rounded-xl border border-brand-border text-[12px] text-brand-muted flex items-center bg-white">
-                    Tanggal kirim: Periode berjalan
-                </div>
-
-                <select name="petugas" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
-                    <option value="">Semua petugas</option>
-                    <option value="admin">Admin layanan</option>
-                </select>
-
+            <!-- Baris 2: Urutan & Reset -->
+            <div class="flex flex-wrap items-center gap-3">
                 <select name="urutkan" onchange="this.form.submit()" class="h-10 px-3 rounded-xl border border-brand-border text-[12px] bg-white">
                     <option value="terbaru" {{ request('urutkan', 'terbaru') === 'terbaru' ? 'selected' : '' }}>Urutkan: terbaru</option>
                     <option value="terlama" {{ request('urutkan') === 'terlama' ? 'selected' : '' }}>Urutkan: terlama</option>
                 </select>
+
+                @if(request()->hasAny(['q', 'jenis', 'wilayah', 'status', 'urutkan']))
+                    <a href="{{ route('admin.laporan.index') }}" class="h-10 px-3.5 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg inline-flex items-center">
+                        Reset filter
+                    </a>
+                @endif
             </div>
         </form>
 
@@ -180,15 +177,9 @@
             </table>
         </div>
 
-        <!-- paginasi -->
+        <!-- ringkasan jumlah -->
         <div class="flex items-center justify-between pt-2 text-[12px] text-brand-muted">
-            <span>Menampilkan 1–{{ $daftarLaporan->count() }} dari {{ $statistik['total'] }} laporan</span>
-            <div class="flex items-center gap-1.5">
-                <span class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-dark cursor-pointer hover:bg-brand-bg">‹ Sebelumnya</span>
-                <span class="w-8 h-8 rounded-lg bg-brand-purple text-white font-semibold flex items-center justify-center">1</span>
-                <span class="w-8 h-8 rounded-lg border border-brand-border text-brand-dark flex items-center justify-center cursor-pointer hover:bg-brand-bg">2</span>
-                <span class="px-3 py-1.5 rounded-lg border border-brand-border text-brand-dark cursor-pointer hover:bg-brand-bg">Berikutnya ›</span>
-            </div>
+            <span>Menampilkan {{ $daftarLaporan->count() }} dari {{ $statistik['total'] }} laporan</span>
         </div>
     </div>
 
@@ -199,11 +190,19 @@
                 @php
                     $kodePilih = 'AMK-' . ($laporanTerpilih->tanggal_laporan ? $laporanTerpilih->tanggal_laporan->format('Y') : '2026') . '-' . str_pad($laporanTerpilih->id_laporan, 4, '0', STR_PAD_LEFT);
                     $aliasPilih = 'P-' . str_pad($laporanTerpilih->id_laporan, 4, '0', STR_PAD_LEFT);
+                    $statusPilih = match($laporanTerpilih->status_laporan) {
+                        'diajukan'     => ['teks' => 'Menunggu verifikasi', 'class' => 'bg-brand-draftLight text-brand-draft'],
+                        'diverifikasi' => ['teks' => 'Dalam peninjauan', 'class' => 'bg-brand-purpleLight text-brand-purple'],
+                        'diproses'     => ['teks' => 'Tindak lanjut', 'class' => 'bg-brand-purpleSoft text-brand-purple'],
+                        'selesai'      => ['teks' => 'Selesai', 'class' => 'bg-brand-greenLight text-brand-green'],
+                        'ditolak'      => ['teks' => 'Perlu info tambahan', 'class' => 'bg-red-50 text-red-700'],
+                        default        => ['teks' => ucfirst($laporanTerpilih->status_laporan), 'class' => 'bg-gray-100 text-gray-700'],
+                    };
                 @endphp
-                <h3 class="text-[16px] font-bold text-brand-dark">Laporan terpilih · {{ $kodePilih }}</h3>
+                <h3 class="text-[16px] font-bold text-brand-dark">Laporan terbaru · {{ $kodePilih }}</h3>
                 <div>
-                    <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">
-                        Dalam peninjauan
+                    <span class="px-3 py-1 rounded-full {{ $statusPilih['class'] }} text-[11px] font-semibold">
+                        {{ $statusPilih['teks'] }}
                     </span>
                 </div>
                 <p class="text-[12px] font-bold text-brand-dark">
@@ -229,7 +228,7 @@
                 Detail hanya dibuka untuk penanganan yang menjadi kewenanganmu. Tidak ada aksi untuk membuka identitas anonim.
             </p>
             <p class="text-[12px] text-brand-muted leading-relaxed">
-                Bukti yang tidak dilampirkan tidak menjadi alasan otomatis untuk menolak laporan. Semua data di halaman ini bersifat ilustratif.
+                Bukti yang tidak dilampirkan tidak menjadi alasan otomatis untuk menolak laporan.
             </p>
             <p class="text-[12px] text-brand-muted leading-relaxed">
                 Notifikasi pengguna hanya berisi pembaruan umum, tanpa kronologi atau lokasi rinci.
