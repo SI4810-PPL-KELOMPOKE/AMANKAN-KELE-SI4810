@@ -152,6 +152,24 @@
                 </div>
             </div>
 
+            <!-- tombol simpan profil -->
+            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
+                <div>
+                    <h2 class="text-[16px] font-bold text-brand-dark">Simpan perubahan profil</h2>
+                    <p class="text-[12px] text-brand-muted mt-1">
+                        Perubahan informasi profil tidak mengubah role atau scope akses. Kata sandi diperbarui secara terpisah.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button type="submit" class="px-5 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
+                        Simpan profil
+                    </button>
+                    <button type="reset" class="px-5 h-10 rounded-xl border border-brand-border bg-white text-[12px] font-semibold text-brand-dark hover:bg-brand-bg transition">
+                        Batal
+                    </button>
+                </div>
+            </div>
         </form>
 
         <!-- kolom kanan: keamanan akun dan batas kewenangan -->
@@ -244,25 +262,6 @@
                 </p>
             </div>
 
-        </div>
-    </div>
-
-    <!-- tombol simpan preferensi -->
-    <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
-        <div>
-            <h2 class="text-[16px] font-bold text-brand-dark">Simpan preferensi</h2>
-            <p class="text-[12px] text-brand-muted mt-1">
-                Perubahan informasi profil tidak mengubah role atau scope akses. Kata sandi diperbarui secara terpisah.
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-            <button type="submit" form="formProfilAdmin" class="px-5 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
-                Simpan profil
-            </button>
-            <button type="reset" form="formProfilAdmin" class="px-5 h-10 rounded-xl border border-brand-border bg-white text-[12px] font-semibold text-brand-dark hover:bg-brand-bg transition">
-                Batal
-            </button>
         </div>
     </div>
 
