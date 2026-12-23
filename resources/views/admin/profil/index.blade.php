@@ -54,7 +54,7 @@
     <!-- layout 2 kolom -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
-        <!-- kolom kiri: informasi akun dan notifikasi -->
+        <!-- kolom kiri: informasi akun -->
         <form method="POST" action="{{ route('admin.profil.update') }}" id="formProfilAdmin" class="lg:col-span-2 flex flex-col gap-6">
             @csrf
             @method('PUT')
@@ -152,39 +152,6 @@
                 </div>
             </div>
 
-            <!-- Kartu 2: Notifikasi -->
-            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
-                <h2 class="text-[16px] font-bold text-brand-dark">Notifikasi</h2>
-
-                <div class="flex flex-col gap-3 text-[13px] text-brand-dark">
-                    <label class="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" checked class="w-4 h-4 rounded accent-brand-purple">
-                        <span>Pembaruan antrean operasional melalui platform</span>
-                    </label>
-                    <label class="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" checked class="w-4 h-4 rounded accent-brand-purple">
-                        <span>Pengingat tugas dan agenda</span>
-                    </label>
-                    <label class="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" checked class="w-4 h-4 rounded accent-brand-purple">
-                        <span>Ringkasan email tanpa isi laporan atau pengaduan</span>
-                    </label>
-                </div>
-
-                <div class="bg-brand-purpleLight/70 rounded-xl p-4 flex items-start gap-3">
-                    <svg class="w-4 h-4 text-brand-purple mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="16" x2="12" y2="12"/>
-                        <line x1="12" y1="8" x2="12.01" y2="8"/>
-                    </svg>
-                    <div class="flex flex-col gap-0.5">
-                        <p class="text-[12px] font-semibold text-brand-dark">Pratinjau notifikasi</p>
-                        <p class="text-[12px] text-brand-muted">
-                            Ada pembaruan tugas di AMANKAN. Masuk ke platform untuk melihat status.
-                        </p>
-                    </div>
-                </div>
-            </div>
         </form>
 
         <!-- kolom kanan: keamanan akun dan batas kewenangan -->
@@ -285,7 +252,7 @@
         <div>
             <h2 class="text-[16px] font-bold text-brand-dark">Simpan preferensi</h2>
             <p class="text-[12px] text-brand-muted mt-1">
-                Perubahan alias dan notifikasi tidak mengubah role atau scope akses. Kata sandi diperbarui secara terpisah.
+                Perubahan informasi profil tidak mengubah role atau scope akses. Kata sandi diperbarui secara terpisah.
             </p>
         </div>
 
