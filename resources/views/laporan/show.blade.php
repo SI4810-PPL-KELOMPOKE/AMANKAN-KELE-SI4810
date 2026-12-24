@@ -32,7 +32,7 @@
     <div>
         <h1 class="text-2xl font-extrabold text-amk-ink tracking-tight mb-1">Detail isi laporan</h1>
         <p class="text-[13.5px] text-amk-muted leading-normal">
-            Informasi yang telah kamu sampaikan. Seluruh isi di halaman ini adalah contoh fiktif.
+            Informasi laporan kekerasan yang telah kamu sampaikan.
         </p>
 
         <!-- BADGES -->
@@ -78,9 +78,9 @@
                 </div>
 
                 <div>
-                    <div class="{{ $fieldName }}">Perkiraan waktu</div>
+                    <div class="{{ $fieldName }}">Waktu pengiriman</div>
                     <div class="text-sm font-semibold text-amk-ink">
-                        Sekitar 19.00 WIB
+                        {{ $laporan->tanggal_laporan ? \Carbon\Carbon::parse($laporan->tanggal_laporan)->format('H.i') . ' WIB' : '-' }}
                     </div>
                 </div>
 
@@ -116,7 +116,7 @@
             <div class="text-[13.5px] text-amk-ink leading-[1.7] whitespace-pre-line mb-3.5">{{ $laporan->kronologi }}</div>
 
             <div class="text-[11.5px] text-amk-light">
-                Kronologi fiktif minimal · Tidak memuat nama, kontak, atau alamat tempat aman.
+                Tidak memuat nama, kontak, atau alamat tempat aman jika dikirim sebagai anonim.
             </div>
         </div>
 
@@ -181,12 +181,9 @@
                     <div class="text-[13.5px] font-semibold text-amk-ink mb-1">
                         Tidak ada bukti dilampirkan
                     </div>
-                    <div class="text-xs text-amk-muted mb-3.5">
+                    <div class="text-xs text-amk-muted">
                         Laporan ini dikirim tanpa berkas. Bukti bukan syarat untuk mulai bercerita.
                     </div>
-                    <a href="#" class="amk-btn-secondary !px-3.5 !py-1.5 !text-xs">
-                        Lihat panduan bukti
-                    </a>
                 </div>
             @endif
         </div>
@@ -209,25 +206,51 @@
                 </div>
 
                 <div class="border-b border-amk-line pb-2.5">
-                    <div class="text-[11.5px] text-amk-light mb-0.5">Mulai ditinjau</div>
+                    <div class="text-[11.5px] text-amk-light mb-0.5">Status saat ini</div>
                     <div class="text-[13px] font-semibold text-amk-ink">
-                        2 November 2026 · 09.15 WIB
+                        {{ ucfirst(str_replace('_', ' ', $laporan->status_laporan ?? 'diajukan')) }}
                     </div>
                 </div>
             </div>
 
-            <p class="text-xs text-amk-muted leading-normal mb-4">
-                Petugas memeriksa informasi awal dan kebutuhan pendampingan.
+            <p class="text-xs text-amk-muted leading-normal">
+                Petugas memeriksa informasi awal dan kebutuhan pendampingan. Pembaruan status dan catatan petugas akan muncul di bawah ini.
             </p>
+        </div>
 
-            <a href="#" class="amk-btn-primary w-full mb-3">
-                <span>Lihat riwayat penanganan</span>
-                <span>→</span>
-            </a>
+        <!-- CARD RIWAYAT PENANGANAN (DARI ADMIN) -->
+        <div class="{{ $sideCard }}">
+            <h3 class="text-sm font-bold text-amk-ink mb-3">Riwayat penanganan</h3>
 
-            <div class="text-[11px] text-amk-light leading-snug">
-                Riwayat dan catatan tersedia di halaman pelacakan laporan yang sudah ada.
-            </div>
+            @if($laporan->riwayatPenanganan && $laporan->riwayatPenanganan->count() > 0)
+                <div class="flex flex-col gap-3">
+                    @foreach($laporan->riwayatPenanganan as $rw)
+                        @php
+                            $catatanPublik = trim(explode('[Catatan Internal]:', $rw->catatan ?? '')[0]);
+                        @endphp
+                        <div class="border-b border-amk-line pb-3 last:border-b-0 last:pb-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11.5px] font-bold text-amk-primary">
+                                    {{ ucfirst(str_replace('_', ' ', $rw->status_laporan)) }}
+                                </span>
+                                <span class="text-[11px] text-amk-light">
+                                    {{ $rw->waktu_penanganan ? \Carbon\Carbon::parse($rw->waktu_penanganan)->translatedFormat('j M Y · H.i') : '-' }}
+                                </span>
+                            </div>
+                            <p class="text-xs text-amk-ink leading-relaxed">
+                                {{ $catatanPublik ?: 'Status laporan diperbarui oleh petugas.' }}
+                            </p>
+                            <div class="text-[11px] text-amk-muted mt-1">
+                                Petugas: {{ $rw->admin->nama_admin ?? 'Admin layanan' }}
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="text-xs text-amk-muted leading-relaxed">
+                    Laporan telah diterima sistem dan sedang menunggu peninjauan awal dari petugas.
+                </p>
+            @endif
         </div>
 
         <!-- BANNERS EDUKASI -->
@@ -256,10 +279,6 @@
                 Isi laporan bukan publikasi. Tidak ada aksi membagikan identitas pelapor.
             </p>
         </div>
-
-        <a href="#" class="amk-btn-secondary w-full">
-            Lihat layanan bantuan
-        </a>
 
     </div>
 

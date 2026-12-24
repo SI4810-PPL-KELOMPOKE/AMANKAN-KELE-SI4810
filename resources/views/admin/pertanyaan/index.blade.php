@@ -23,21 +23,15 @@
 
     <!-- daftar struktur formulir -->
     <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-5">
-        <h2 class="text-[16px] font-bold text-brand-dark">Struktur formulir · Versi 3</h2>
+        <h2 class="text-[16px] font-bold text-brand-dark">Struktur formulir</h2>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            <span class="px-3.5 py-2 rounded-full bg-brand-draftLight text-brand-draft text-[11px] font-semibold">
-                Draf perubahan
-            </span>
             <a href="{{ route('admin.pertanyaan.create') }}" class="px-4 py-2 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95">
                 + Tambah pertanyaan
             </a>
             <a href="{{ route('laporan.create') }}" target="_blank" class="px-4 py-2 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg">
                 Pratinjau formulir
             </a>
-            <button type="button" onclick="document.getElementById('modalPublikasi').classList.remove('hidden')" class="px-4 py-2 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg">
-                Publikasikan
-            </button>
         </div>
 
         <div class="overflow-x-auto">
@@ -127,85 +121,8 @@
         </div>
 
         <p class="text-[11px] text-brand-muted">
-            Gunakan kontrol ↕ untuk mengatur urutan. Pengubahan label atau penambahan pertanyaan berlaku untuk laporan baru.
+            Perubahan label, status aktif, atau penambahan pertanyaan langsung berlaku untuk formulir laporan baru.
         </p>
-    </div>
-
-    <!-- Panel Bawah: Pratinjau Formulir Pelapor & Status Publikasi -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
-            <h3 class="text-[16px] font-bold text-brand-dark">Pratinjau formulir pelapor</h3>
-
-            <div class="flex flex-col gap-3">
-                <div>
-                    <label class="text-[12px] font-semibold text-brand-dark block mb-1">Jenis kekerasan · wajib</label>
-                    <div class="h-10 px-3.5 rounded-xl border border-brand-border bg-brand-bg flex items-center text-[12px] text-brand-muted">
-                        Pilih jenis kekerasan ⌄
-                    </div>
-                </div>
-
-                <div>
-                    <label class="text-[12px] font-semibold text-brand-dark block mb-1">Bukti pendukung · opsional</label>
-                    <div class="h-10 px-3.5 rounded-xl border border-brand-border bg-brand-bg flex items-center text-[12px] text-brand-muted">
-                        + Pilih berkas
-                    </div>
-                    <span class="text-[11px] text-brand-muted mt-1 block">Kamu tetap dapat melapor tanpa bukti.</span>
-                </div>
-
-                <div>
-                    <label class="text-[12px] font-semibold text-brand-dark block mb-1">Kirim sebagai anonim</label>
-                    <div class="h-10 px-3.5 rounded-xl border border-brand-border bg-brand-bg flex items-center justify-between text-[12px] text-brand-dark">
-                        <span>✓ Ya, lindungi identitas saya</span>
-                        <span class="text-[11px] text-brand-muted">Terkunci</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-3">
-            <h3 class="text-[16px] font-bold text-brand-dark">Status publikasi formulir</h3>
-            <p class="text-[12px] text-brand-muted leading-relaxed">
-                Perubahan struktur formulir hanya diterapkan pada laporan baru yang dikirim setelah dipublikasikan.
-            </p>
-            <div class="bg-brand-greenLight border border-[#d6e4da] rounded-xl p-4 mt-auto flex items-start gap-3">
-                <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="w-4 h-4 mt-0.5 shrink-0">
-                <div>
-                    <p class="text-[12px] font-semibold text-brand-dark">Belum dipublikasikan</p>
-                    <p class="text-[11px] text-brand-muted mt-0.5">Draf tersimpan hanya di pengelolaan admin. Klik tombol Publikasikan untuk mengaktifkan versi 3.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- modal publikasi formulir -->
-    <div id="modalPublikasi" class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white border border-brand-border rounded-2xl shadow-xl max-w-lg w-full p-6 flex flex-col gap-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-[17px] font-bold text-brand-dark">Publikasikan pertanyaan laporan?</h3>
-                <button type="button" onclick="document.getElementById('modalPublikasi').classList.add('hidden')" class="text-brand-muted hover:text-brand-dark text-sm">✕</button>
-            </div>
-
-            <p class="text-[12px] text-brand-muted leading-relaxed">
-                Versi 3 akan digunakan pada laporan baru setelah diterbitkan. Jawaban dan laporan yang sudah dikirim tidak berubah.
-            </p>
-
-            <div class="bg-brand-purpleLight/70 rounded-xl p-4 text-[12px] text-brand-dark leading-relaxed">
-                6 field inti tetap tersedia. Bukti selalu opsional; pilihan anonim dan perlindungan identitas tidak dapat dinonaktifkan.
-            </div>
-
-            <p class="text-[11px] text-brand-muted leading-relaxed">
-                Hasil setelah konfirmasi: versi 3 aktif dan perubahan dicatat atas nama Admin. Tidak mengirim isi laporan dalam notifikasi.
-            </p>
-
-            <div class="flex items-center gap-2.5 pt-1">
-                <button type="button" onclick="document.getElementById('modalPublikasi').classList.add('hidden')" class="px-4 h-10 rounded-xl border border-brand-border text-[12px] font-semibold text-brand-dark hover:bg-brand-bg">
-                    Batal
-                </button>
-                <button type="button" onclick="document.getElementById('modalPublikasi').classList.add('hidden')" class="px-5 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95">
-                    Ya, publikasikan
-                </button>
-            </div>
-        </div>
     </div>
 
     <!-- modal info field terkunci -->

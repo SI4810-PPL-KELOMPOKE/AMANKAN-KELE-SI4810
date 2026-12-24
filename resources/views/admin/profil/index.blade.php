@@ -51,16 +51,16 @@
         </div>
     @endif
 
-    <!-- layout 2 kolom -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+    <!-- layout 2 kolom sejajar -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
 
-        <!-- kolom kiri: informasi akun dan notifikasi -->
-        <form method="POST" action="{{ route('admin.profil.update') }}" id="formProfilAdmin" class="lg:col-span-2 flex flex-col gap-6">
+        <!-- kolom kiri: informasi akun -->
+        <form method="POST" action="{{ route('admin.profil.update') }}" id="formProfilAdmin" class="lg:col-span-2 flex flex-col">
             @csrf
             @method('PUT')
 
             <!-- Kartu 1: Informasi Akun -->
-            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
+            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4 h-full">
                 <h2 class="text-[16px] font-bold text-brand-dark">Informasi akun</h2>
 
                 <!-- Alias admin -->
@@ -150,78 +150,47 @@
                         Perubahan scope: ajukan kepada pengelola akses, bukan melalui profil.
                     </p>
                 </div>
-            </div>
 
-            <!-- Kartu 2: Notifikasi -->
-            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
-                <h2 class="text-[16px] font-bold text-brand-dark">Notifikasi</h2>
-
-                <div class="flex flex-col gap-3 text-[13px] text-brand-dark">
-                    <label class="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" checked class="w-4 h-4 rounded accent-brand-purple">
-                        <span>Pembaruan antrean operasional melalui platform</span>
-                    </label>
-                    <label class="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" checked class="w-4 h-4 rounded accent-brand-purple">
-                        <span>Pengingat tugas dan agenda</span>
-                    </label>
-                    <label class="flex items-center gap-3 cursor-pointer">
-                        <input type="checkbox" checked class="w-4 h-4 rounded accent-brand-purple">
-                        <span>Ringkasan email tanpa isi laporan atau pengaduan</span>
-                    </label>
-                </div>
-
-                <div class="bg-brand-purpleLight/70 rounded-xl p-4 flex items-start gap-3">
-                    <svg class="w-4 h-4 text-brand-purple mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="16" x2="12" y2="12"/>
-                        <line x1="12" y1="8" x2="12.01" y2="8"/>
-                    </svg>
-                    <div class="flex flex-col gap-0.5">
-                        <p class="text-[12px] font-semibold text-brand-dark">Pratinjau notifikasi</p>
-                        <p class="text-[12px] text-brand-muted">
-                            Ada pembaruan tugas di AMANKAN. Masuk ke platform untuk melihat status.
-                        </p>
+                <!-- tombol simpan profil -->
+                <div class="mt-auto pt-4 border-t border-brand-border flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-[12px] text-brand-muted">
+                        Perubahan profil tidak mengubah role atau scope akses.
+                    </p>
+                    <div class="flex items-center gap-2.5">
+                        <button type="reset" class="px-5 h-10 rounded-xl border border-brand-border bg-white text-[12px] font-semibold text-brand-dark hover:bg-brand-bg transition">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-5 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
+                            Simpan profil
+                        </button>
                     </div>
                 </div>
             </div>
         </form>
 
-        <!-- kolom kanan: keamanan akun dan batas kewenangan -->
-        <div class="flex flex-col gap-6">
+        <!-- kolom kanan: keamanan akun -->
+        <div class="flex flex-col">
 
             <!-- Kartu Keamanan Akun -->
-            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
-                <h2 class="text-[16px] font-bold text-brand-dark">Keamanan akun</h2>
-
-                <div class="flex flex-col gap-3">
-                    <div>
-                        <p class="text-[11px] text-brand-muted">Verifikasi dua langkah</p>
-                        <p class="text-[13px] font-semibold text-brand-dark mt-0.5">Aktif · aplikasi autentikator</p>
-                    </div>
-                    <div>
-                        <p class="text-[11px] text-brand-muted">Terakhir masuk</p>
-                        <p class="text-[13px] font-semibold text-brand-dark mt-0.5">{{ now()->translatedFormat('j M Y · H.i') }} WIB</p>
-                    </div>
-                </div>
-
-                <!-- tombol keamanan akun -->
-                <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button type="button" onclick="document.getElementById('kata_sandi_lama').focus()"
-                            class="px-4 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
-                        Kelola keamanan
-                    </button>
+            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4 h-full">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-[16px] font-bold text-brand-dark">Keamanan akun</h2>
                     <form method="POST" action="{{ route('admin.logout') }}" class="inline">
                         @csrf
                         <button type="submit"
-                                class="px-4 h-10 rounded-xl border border-brand-border bg-white text-[12px] font-semibold text-brand-dark hover:bg-brand-bg transition">
-                            Keluar dari sesi lain
+                                class="px-3.5 h-8 rounded-lg border border-brand-border bg-white text-[11px] font-semibold text-brand-dark hover:bg-brand-bg transition">
+                            Keluar
                         </button>
                     </form>
                 </div>
 
+                <div>
+                    <p class="text-[11px] text-brand-muted">Sesi aktif</p>
+                    <p class="text-[13px] font-semibold text-brand-dark mt-0.5">{{ now()->translatedFormat('j M Y · H.i') }} WIB</p>
+                </div>
+
                 <!-- Form Ubah Kata Sandi -->
-                <form method="POST" action="{{ route('admin.profil.updatePassword') }}" class="flex flex-col gap-3.5 pt-1">
+                <form method="POST" action="{{ route('admin.profil.updatePassword') }}" class="flex-1 flex flex-col gap-3.5 pt-1">
                     @csrf
                     @method('PUT')
 
@@ -242,7 +211,7 @@
                                name="kata_sandi_baru"
                                required
                                minlength="8"
-                               placeholder="Belum diisi"
+                               placeholder="Minimal 8 karakter"
                                class="h-11 px-4 rounded-xl border border-brand-border bg-white text-[13px] text-brand-dark focus:outline-none focus:border-brand-purple">
                         <span class="text-[11px] text-brand-muted">Minimal 8 karakter; jangan gunakan data pribadi.</span>
                     </div>
@@ -254,49 +223,27 @@
                                name="kata_sandi_baru_confirmation"
                                required
                                minlength="8"
-                               placeholder="Belum diisi"
+                               placeholder="Ulangi kata sandi baru"
                                class="h-11 px-4 rounded-xl border border-brand-border bg-white text-[13px] text-brand-dark focus:outline-none focus:border-brand-purple">
                     </div>
 
-                    <div class="pt-1">
-                        <button type="submit" class="px-5 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
+                    <div class="mt-auto pt-4 border-t border-brand-border">
+                        <button type="submit" class="w-full h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
                             Perbarui kata sandi
                         </button>
                     </div>
                 </form>
             </div>
 
-            <!-- Kartu Batas Kewenangan -->
-            <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-3">
-                <h2 class="text-[16px] font-bold text-brand-dark">Batas kewenangan</h2>
-                <p class="text-[12px] text-brand-muted leading-relaxed">
-                    Admin tidak dapat membaca catatan klinis psikolog atau jurnal pribadi pengguna.
-                </p>
-                <p class="text-[12px] text-brand-muted leading-relaxed">
-                    Identitas pelapor anonim tetap tersembunyi, termasuk saat membuka histori laporan.
-                </p>
-            </div>
-
         </div>
     </div>
 
-    <!-- tombol simpan preferensi -->
-    <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-4">
-        <div>
-            <h2 class="text-[16px] font-bold text-brand-dark">Simpan preferensi</h2>
-            <p class="text-[12px] text-brand-muted mt-1">
-                Perubahan alias dan notifikasi tidak mengubah role atau scope akses. Kata sandi diperbarui secara terpisah.
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-            <button type="submit" form="formProfilAdmin" class="px-5 h-10 rounded-xl bg-brand-purple text-white text-[12px] font-semibold hover:opacity-95 transition">
-                Simpan profil
-            </button>
-            <button type="reset" form="formProfilAdmin" class="px-5 h-10 rounded-xl border border-brand-border bg-white text-[12px] font-semibold text-brand-dark hover:bg-brand-bg transition">
-                Batal
-            </button>
-        </div>
+    <!-- Kartu Batas Kewenangan (Full Width) -->
+    <div class="bg-white border border-brand-border rounded-2xl p-6 flex flex-col gap-2">
+        <h2 class="text-[15px] font-bold text-brand-dark">Batas kewenangan</h2>
+        <p class="text-[12px] text-brand-muted leading-relaxed">
+            Admin tidak dapat membaca catatan klinis psikolog atau jurnal pribadi pengguna. Identitas pelapor anonim tetap tersembunyi, termasuk saat membuka histori laporan.
+        </p>
     </div>
 
 </div>

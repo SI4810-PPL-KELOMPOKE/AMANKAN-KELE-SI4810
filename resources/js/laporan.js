@@ -388,79 +388,89 @@ function initAnonymityToggle() {
 }
 
 // 6. simpan draf di localstorage
-function initDraftStorage() {
-    const btnSimpanDraf = document.getElementById('btnSimpanDraf');
-    const form = document.getElementById('formLaporan');
+function readDraft() {
+    const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
+    if (!raw) return null;
+
+    try {
+        return JSON.parse(raw);
+    } catch (err) {
+        console.warn('Draft parse error:', err);
+        return null;
+    }
+}
+
+function clearDraft() {
+    localStorage.removeItem(STORAGE_KEY_DRAFT);
+    localStorage.removeItem('amk_draft_laporan');
+    sessionStorage.removeItem(STORAGE_KEY_DRAFT);
+}
+
+function setDraftRowVisible(visible) {
+    const display = visible ? '' : 'none';
     const rowDraft = document.getElementById('rowDraftLaporan');
     const badgeDraft = document.getElementById('badgeDraftCount');
 
-    // 1. Cek & pulihkan isian di form laporan
-    if (form) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                const kronologi = document.getElementById('kronologi');
-                if (kronologi && !kronologi.value.trim() && data.kronologi) {
-                    restoreDraftValues(data);
-                }
-            } catch (err) {
-                console.warn('Draft parse error:', err);
-            }
-        }
-    }
+    if (rowDraft) rowDraft.style.display = display;
+    if (badgeDraft) badgeDraft.style.display = display;
+}
 
-    // 2. Cek status draf di halaman Laporan Saya (index)
-    if (rowDraft) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                rowDraft.style.display = '';
-                if (badgeDraft) badgeDraft.style.display = '';
-                const savedEl = document.getElementById('draftSavedAt');
-                if (savedEl && data.saved_at) {
-                    const d = new Date(data.saved_at);
-                    savedEl.textContent = 'Diubah ' + d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' +
-                        d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-                }
-            } catch (err) {
-                rowDraft.style.display = 'none';
-                if (badgeDraft) badgeDraft.style.display = 'none';
-            }
-        } else {
-            rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
-        }
-    }
+function formatDraftSavedAt(isoString) {
+    const d = new Date(isoString);
+    const tanggal = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    const jam = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    return `Diubah ${tanggal} · ${jam} WIB`;
+}
 
-    if (btnSimpanDraf) {
-        btnSimpanDraf.addEventListener('click', function (e) {
-            e.preventDefault();
-            saveDraft();
-        });
-    }
+// Halaman form laporan: pulihkan draf jika kolom kronologi masih kosong
+function restoreDraftIfFormEmpty() {
+    if (!document.getElementById('formLaporan')) return;
 
-    // 3. Tombol konfirmasi hapus draf di popup modal
+    const draft = readDraft();
+    const kronologi = document.getElementById('kronologi');
+    if (!draft || !kronologi) return;
+
+    const isEmpty = !kronologi.value.trim();
+    if (isEmpty && draft.kronologi) {
+        restoreDraftValues(draft);
+    }
+}
+
+// Halaman "Laporan Saya": tampilkan atau sembunyikan baris draf
+function refreshDraftRow() {
+    if (!document.getElementById('rowDraftLaporan')) return;
+
+    const draft = readDraft();
+    setDraftRowVisible(Boolean(draft));
+    if (!draft) return;
+
+    const savedEl = document.getElementById('draftSavedAt');
+    if (savedEl && draft.saved_at) {
+        savedEl.textContent = formatDraftSavedAt(draft.saved_at);
+    }
+}
+
+function handleSimpanDraf(e) {
+    e.preventDefault();
+    saveDraft();
+}
+
+function handleHapusDraf() {
+    clearDraft();
+    setDraftRowVisible(false);
+    document.getElementById('modalHapusDraf')?.classList.remove('active');
+    alert('Draf laporan berhasil dihapus.');
+}
+
+function initDraftStorage() {
+    restoreDraftIfFormEmpty();
+    refreshDraftRow();
+
+    const btnSimpanDraf = document.getElementById('btnSimpanDraf');
+    if (btnSimpanDraf) btnSimpanDraf.addEventListener('click', handleSimpanDraf);
+
     const btnConfirmHapusDraf = document.getElementById('btnConfirmHapusDraf');
-    if (btnConfirmHapusDraf) {
-        btnConfirmHapusDraf.addEventListener('click', function () {
-            localStorage.removeItem(STORAGE_KEY_DRAFT);
-            localStorage.removeItem('amankan_laporan_draft_v1');
-            localStorage.removeItem('amk_draft_laporan');
-            sessionStorage.removeItem(STORAGE_KEY_DRAFT);
-
-            // Sembunyikan baris draf dan badge draf secara instan di UI
-            if (rowDraft) rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
-
-            // Tutup modal popup
-            const modal = document.getElementById('modalHapusDraf');
-            if (modal) modal.classList.remove('active');
-
-            alert('Draf laporan berhasil dihapus.');
-        });
-    }
+    if (btnConfirmHapusDraf) btnConfirmHapusDraf.addEventListener('click', handleHapusDraf);
 }
 
 function saveDraft() {
@@ -776,23 +786,6 @@ function renderReportsTable() {
     const draft = localStorage.getItem(STORAGE_KEY_DRAFT);
     const rowDraft = document.getElementById('rowDraftLaporan');
     const badgeDraft = document.getElementById('badgeDraftCount');
-
-    if (draft && rowDraft) {
-        try {
-            const dData = JSON.parse(draft);
-            rowDraft.style.display = '';
-            const savedEl = document.getElementById('draftSavedAt');
-            if (savedEl && dData.saved_at) {
-                const d = new Date(dData.saved_at);
-                savedEl.textContent = 'Diubah ' + d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' +
-                    d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-            }
-            if (badgeDraft) badgeDraft.style.display = '';
-        } catch {}
-    } else {
-        if (rowDraft) rowDraft.style.display = 'none';
-        if (badgeDraft) badgeDraft.style.display = 'none';
-    }
 
     const note = document.getElementById('tableCountNote');
     if (note) {

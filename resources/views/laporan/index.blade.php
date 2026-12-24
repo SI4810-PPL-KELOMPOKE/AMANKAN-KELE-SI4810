@@ -111,7 +111,7 @@
                 <label class="block text-xs font-semibold text-amk-ink mb-1.5" for="filter_tanggal">Tanggal kirim</label>
                 <select id="filter_tanggal" name="tanggal" class="amk-input">
                     <option value="">Semua tanggal</option>
-                    <option value="current_month" {{ request('tanggal', 'current_month') == 'current_month' ? 'selected' : '' }}>01–30 November 2026</option>
+                    <option value="current_month" {{ request('tanggal') == 'current_month' ? 'selected' : '' }}>Bulan ini</option>
                     <option value="last_month" {{ request('tanggal') == 'last_month' ? 'selected' : '' }}>Bulan lalu</option>
                 </select>
             </div>

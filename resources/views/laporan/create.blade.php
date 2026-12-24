@@ -402,10 +402,6 @@
             <p class="text-[12.5px] text-amk-muted leading-normal">
                 Kamu menerima nomor laporan. Petugas meninjau informasi, lalu memperbarui status dan catatan di akunmu.
             </p>
-            <a href="#" class="flex items-center justify-between text-[12.5px] font-semibold text-amk-primary mt-3 pt-2.5 border-t border-amk-line">
-                <span>Butuh pendampingan?</span>
-                <span>→</span>
-            </a>
         </div>
 
     </div>

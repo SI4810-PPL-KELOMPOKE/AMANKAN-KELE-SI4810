@@ -308,12 +308,8 @@
         <div class="{{ $sideCard }}">
             <h3 class="text-sm font-bold text-amk-ink mb-3">Merasa jalan belum dipilih?</h3>
             <p class="text-[12.5px] text-amk-muted leading-normal">
-                Jika ragu mengirim saat ini, gunakan draf atau konsultasi untuk memikirkan pengiriman.
+                Jika ragu mengirim saat ini, kamu bisa kembali ke formulir dan menyimpannya sebagai draf terlebih dahulu.
             </p>
-            <a href="#" class="flex items-center justify-between text-[12.5px] font-semibold text-amk-primary mt-3 pt-2.5 border-t border-amk-line">
-                <span>Pilih konsultasi</span>
-                <span>→</span>
-            </a>
         </div>
         @endif
 
