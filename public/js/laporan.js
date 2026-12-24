@@ -387,80 +387,83 @@ function initAnonymityToggle() {
     });
 }
 
-// 6. simpan draf di localstorage
 function initDraftStorage() {
-    const btnSimpanDraf = document.getElementById('btnSimpanDraf');
-    const form = document.getElementById('formLaporan');
-    const rowDraft = document.getElementById('rowDraftLaporan');
-    const badgeDraft = document.getElementById('badgeDraftCount');
+    restoreDraftToForm();
+    showDraftRow();
+    initSaveDraftButton();
+    initDeleteDraftButton();
+}
 
-    // 1. Cek & pulihkan isian di form laporan
-    if (form) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                const kronologi = document.getElementById('kronologi');
-                if (kronologi && !kronologi.value.trim() && data.kronologi) {
-                    restoreDraftValues(data);
-                }
-            } catch (err) {
-                console.warn('Draft parse error:', err);
-            }
-        }
+function readDraft() {
+    const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
+    if (!savedDraft) return null;
+
+    try {
+        return JSON.parse(savedDraft);
+    } catch (err) {
+        console.warn('Draft parse error:', err);
+        return null;
     }
+}
 
-    // 2. Cek status draf di halaman Laporan Saya (index)
-    if (rowDraft) {
-        const savedDraft = localStorage.getItem(STORAGE_KEY_DRAFT);
-        if (savedDraft) {
-            try {
-                const data = JSON.parse(savedDraft);
-                rowDraft.style.display = '';
-                if (badgeDraft) badgeDraft.style.display = '';
-                const savedEl = document.getElementById('draftSavedAt');
-                if (savedEl && data.saved_at) {
-                    const d = new Date(data.saved_at);
-                    savedEl.textContent = 'Diubah ' + d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' · ' +
-                        d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
-                }
-            } catch (err) {
-                rowDraft.style.display = 'none';
-                if (badgeDraft) badgeDraft.style.display = 'none';
-            }
-        } else {
-            rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
-        }
-    }
+// pulihkan isian di form laporan
+function restoreDraftToForm() {
+    if (!document.getElementById('formLaporan')) return;
 
-    if (btnSimpanDraf) {
-        btnSimpanDraf.addEventListener('click', function (e) {
-            e.preventDefault();
-            saveDraft();
-        });
-    }
+    const data = readDraft();
+    const kronologi = document.getElementById('kronologi');
+    if (!data?.kronologi || !kronologi || kronologi.value.trim()) return;
 
-    // 3. Tombol konfirmasi hapus draf di popup modal
-    const btnConfirmHapusDraf = document.getElementById('btnConfirmHapusDraf');
-    if (btnConfirmHapusDraf) {
-        btnConfirmHapusDraf.addEventListener('click', function () {
-            localStorage.removeItem(STORAGE_KEY_DRAFT);
-            localStorage.removeItem('amankan_laporan_draft_v1');
-            localStorage.removeItem('amk_draft_laporan');
-            sessionStorage.removeItem(STORAGE_KEY_DRAFT);
+    restoreDraftValues(data);
+}
 
-            // Sembunyikan baris draf dan badge draf secara instan di UI
-            if (rowDraft) rowDraft.style.display = 'none';
-            if (badgeDraft) badgeDraft.style.display = 'none';
+// tampilkan atau sembunyikan baris draf di halaman Laporan Saya
+function showDraftRow() {
+    if (!document.getElementById('rowDraftLaporan')) return;
 
-            // Tutup modal popup
-            const modal = document.getElementById('modalHapusDraf');
-            if (modal) modal.classList.remove('active');
+    const data = readDraft();
+    setDraftVisible(Boolean(data));
+    if (data?.saved_at) showDraftTime(data.saved_at);
+}
 
-            alert('Draf laporan berhasil dihapus.');
-        });
-    }
+function setDraftVisible(isVisible) {
+    const display = isVisible ? '' : 'none';
+    const row = document.getElementById('rowDraftLaporan');
+    const badge = document.getElementById('badgeDraftCount');
+
+    if (row) row.style.display = display;
+    if (badge) badge.style.display = display;
+}
+
+function showDraftTime(savedAt) {
+    const savedEl = document.getElementById('draftSavedAt');
+    if (!savedEl) return;
+
+    const d = new Date(savedAt);
+    const tanggal = d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    const jam = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    savedEl.textContent = `Diubah ${tanggal} · ${jam} WIB`;
+}
+
+function initSaveDraftButton() {
+    document.getElementById('btnSimpanDraf')?.addEventListener('click', function (e) {
+        e.preventDefault();
+        saveDraft();
+    });
+}
+
+function initDeleteDraftButton() {
+    document.getElementById('btnConfirmHapusDraf')?.addEventListener('click', deleteDraft);
+}
+
+function deleteDraft() {
+    localStorage.removeItem(STORAGE_KEY_DRAFT);
+    localStorage.removeItem('amk_draft_laporan');
+    sessionStorage.removeItem(STORAGE_KEY_DRAFT);
+
+    setDraftVisible(false);
+    document.getElementById('modalHapusDraf')?.classList.remove('active');
+    alert('Draf laporan berhasil dihapus.');
 }
 
 function saveDraft() {
