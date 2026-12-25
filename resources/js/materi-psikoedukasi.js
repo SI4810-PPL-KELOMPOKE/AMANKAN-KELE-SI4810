@@ -151,6 +151,24 @@ window.closeArchiveMateriModal = function () {
 /* ==========================================================================
    2. P10 & P11 — FORM TAMBAH, EDIT, VALIDASI BERKAS 10 MB, & LIVE PREVIEW
    ========================================================================== */
+function setElementText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+}
+
+function getFieldText(el, fallback, trim = true) {
+    const raw = el ? el.value : '';
+    const val = trim ? raw.trim() : raw;
+    return val || fallback;
+}
+
+function buildRingkasan(inputRingkasan, isi) {
+    const customSummary = getFieldText(inputRingkasan, '');
+    if (customSummary) return customSummary;
+    if (isi) return isi.split('\n')[0].substring(0, 160);
+    return 'Mengenali kebutuhan dan berlatih menyampaikannya dengan kalimat yang menghargai diri serta orang lain.';
+}
+
 function initFormMateriP10P11() {
     const inputJudul = document.getElementById('inputJudulMateri');
     const inputKategori = document.getElementById('inputKategoriMateri');
@@ -163,41 +181,33 @@ function initFormMateriP10P11() {
     if (!inputJudul && !fileInput) return;
 
     const syncLivePreview = () => {
-        const judul = (inputJudul && inputJudul.value.trim()) ? inputJudul.value.trim() : 'Menyampaikan kebutuhan dengan batas sehat';
-        const kategori = (inputKategori && inputKategori.value) ? inputKategori.value : 'Relasi & komunikasi';
-        const audience = (inputAudience && inputAudience.value) ? inputAudience.value : 'Pengguna AMANKAN';
-        const isi = (inputIsi && inputIsi.value.trim()) ? inputIsi.value.trim() : '';
-        const ringkasan = (inputRingkasan && inputRingkasan.value.trim())
-            ? inputRingkasan.value.trim()
-            : (isi ? isi.split('\n')[0].substring(0, 160) : 'Mengenali kebutuhan dan berlatih menyampaikannya dengan kalimat yang menghargai diri serta orang lain.');
+        const judul = getFieldText(inputJudul, 'Menyampaikan kebutuhan dengan batas sehat');
+        const kategori = getFieldText(inputKategori, 'Relasi & komunikasi', false);
+        const audience = getFieldText(inputAudience, 'Pengguna AMANKAN', false);
+        const isi = getFieldText(inputIsi, '');
+        const ringkasan = buildRingkasan(inputRingkasan, isi);
 
-        const prevJudul = document.getElementById('prevJudulMateri');
-        const prevKategori = document.getElementById('prevKategoriMateri');
-        const prevRingkasan = document.getElementById('prevRingkasanMateri');
-        const prevAudience = document.getElementById('prevAudienceMateri');
-
-        if (prevJudul) prevJudul.textContent = judul;
-        if (prevKategori) prevKategori.textContent = kategori;
-        if (prevRingkasan) prevRingkasan.textContent = ringkasan;
-        if (prevAudience) prevAudience.textContent = audience;
+        setElementText('prevJudulMateri', judul);
+        setElementText('prevKategoriMateri', kategori);
+        setElementText('prevRingkasanMateri', ringkasan);
+        setElementText('prevAudienceMateri', audience);
 
         // Sinkronisasi teks modal publikasi P11
-        const pubModalDesc = document.getElementById('publishMateriModalDesc');
         const currentFileLabel = document.getElementById('currentLampiranName')?.getAttribute('data-filename') || 'lampiran materi';
-        if (pubModalDesc) {
-            pubModalDesc.textContent = `"${judul}" beserta ${currentFileLabel} akan terlihat oleh audience ${audience}. Status baru menjadi Terbit setelah konfirmasi, bukan saat melengkapi formulir.`;
-        }
+        setElementText(
+            'publishMateriModalDesc',
+            `"${judul}" beserta ${currentFileLabel} akan terlihat oleh audience ${audience}. Status baru menjadi Terbit setelah konfirmasi, bukan saat melengkapi formulir.`
+        );
 
         // Sinkronisasi modal pratinjau penuh
-        const modalPrevJudul = document.getElementById('modalPrevJudulMateri');
-        const modalPrevKategori = document.getElementById('modalPrevKategoriMateri');
-        const modalPrevRingkasan = document.getElementById('modalPrevRingkasanMateri');
-        const modalPrevIsi = document.getElementById('modalPrevIsiMateri');
+        setElementText('modalPrevJudulMateri', judul);
+        setElementText('modalPrevKategoriMateri', kategori);
+        setElementText('modalPrevRingkasanMateri', ringkasan);
 
-        if (modalPrevJudul) modalPrevJudul.textContent = judul;
-        if (modalPrevKategori) modalPrevKategori.textContent = kategori;
-        if (modalPrevRingkasan) modalPrevRingkasan.textContent = ringkasan;
-        if (modalPrevIsi) modalPrevIsi.innerText = isi || 'Belum ada isi materi.';
+        const modalPrevIsi = document.getElementById('modalPrevIsiMateri');
+        if (modalPrevIsi) {
+            modalPrevIsi.innerText = isi || 'Belum ada isi materi.';
+        }
     };
 
     [inputJudul, inputKategori, inputRingkasan, inputIsi, inputAudience].forEach((el) => {
