@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\User\PendaftaranProgramController;
+use App\Http\Controllers\User\UlasanProgramController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,3 +36,12 @@ Route::get('/program-pemberdayaan/riwayat', [PendaftaranProgramController::class
 // Batalkan pendaftaran
 Route::patch('/program-pemberdayaan/riwayat/{id_pendaftaran}/batalkan', [PendaftaranProgramController::class, 'batalkan'])->whereNumber('id_pendaftaran')
   ->name('pengguna.program.batalkan');
+
+// Pemberian Ulasan Program (PBI 7.3 / AKES-30)
+Route::middleware('prevent.back')->group(function () {
+    Route::get('/program-pemberdayaan/ulasan', [UlasanProgramController::class, 'index'])
+        ->name('pengguna.ulasan.index');
+
+    Route::post('/program-pemberdayaan/ulasan', [UlasanProgramController::class, 'store'])
+        ->name('pengguna.ulasan.store');
+});
