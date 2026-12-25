@@ -10,5 +10,35 @@ Route::get('/', function () {
 // Modul Fitur Pengelolaan Program
 require __DIR__ . '/modules/program.php';
 
+// Fitur Komunitas
+require __DIR__ . '/modules/komunitas.php';
+
+// Modul Fitur Dashboard Admin
+require __DIR__ . '/modules/dashboard.php';
+
 // Modul Fitur Login Admin
 require __DIR__ . '/modules/admin-auth.php';
+
+// Modul Fitur Login Pengguna & Dashboard Pengguna (PBI 7.4.1 / AKES-15)
+require __DIR__ . '/modules/pengguna-auth.php';
+
+// Modul Dashboard Psikolog
+require __DIR__ . '/modules/dashboard-psikolog.php';
+
+// Modul Fitur Lowongan Kerja
+require __DIR__ . '/modules/lowongan-kerja.php';
+
+// Modul Fitur Pelaporan Kekerasan (USR-01 / AKES-7)
+require __DIR__ . '/modules/laporan.php';
+
+// Modul Fitur Verifikasi Laporan & Pengelolaan Formulir (ADM-01 / AKES-99)
+require __DIR__ . '/modules/admin-laporan.php';
+
+// Modul Fitur Pengelolaan Profil Admin (ADM-08 / AKES-18)
+require __DIR__ . '/modules/admin-profil.php';
+
+// Modul Fitur Pengelolaan Materi Psikoedukasi (PBI 7.2 / AKES-29)
+require __DIR__ . '/modules/materi-psikoedukasi.php';
+
+// Modul Fitur Pengelolaan Artikel Edukasi (PBI 7.1 / AKES-10)
+require __DIR__ . '/modules/artikel.php';

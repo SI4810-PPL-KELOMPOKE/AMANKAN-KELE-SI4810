@@ -12,10 +12,10 @@ class LoginAdminController extends Controller
     public function showLoginForm()
     {
         if (Auth::guard('admin')->check()) {
-            return redirect()->route('admin.program.index');
+            return redirect()->route('admin.dashboard');
         }
 
-        return view('admin.auth.login');
+        return view('auth.login');
     }
 
     // Memproses login admin
@@ -34,7 +34,7 @@ class LoginAdminController extends Controller
             $request->session()->regenerate();
 
             return redirect()->intended(
-                route('admin.program.index')
+                route('admin.dashboard')
             );
         }
 
@@ -46,16 +46,22 @@ class LoginAdminController extends Controller
     // Logout admin
     public function logout(Request $request)
     {
-        Auth::guard('admin')->logout();
-
+        if (Auth::guard('admin')->check()) {
+            Auth::guard('admin')->logout();
+        }
         if (Auth::guard('web')->check()) {
             Auth::guard('web')->logout();
         }
+        if (Auth::guard('pengguna')->check()) {
+            Auth::guard('pengguna')->logout();
+        }
 
+        $request->session()->forget('pengguna_simulasi');
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')
+        return redirect()
+            ->route('login')
             ->with('status', 'Kamu telah keluar dari akun dengan aman.');
     }
 }
