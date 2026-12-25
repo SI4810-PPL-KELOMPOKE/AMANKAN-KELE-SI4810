@@ -55,8 +55,11 @@ class LoginAdminController extends Controller
         if (Auth::guard('pengguna')->check()) {
             Auth::guard('pengguna')->logout();
         }
+        if (Auth::guard('psikolog')->check()) {
+            Auth::guard('psikolog')->logout();
+        }
 
-        $request->session()->forget('pengguna_simulasi');
+        $request->session()->forget(['pengguna_simulasi', 'psikolog_simulasi']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

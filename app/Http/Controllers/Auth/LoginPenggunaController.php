@@ -50,6 +50,10 @@ class LoginPenggunaController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
+        if (Auth::guard('psikolog')->check() || session()->has('psikolog_simulasi')) {
+            return redirect()->route('psikolog.dashboard');
+        }
+
         return view('auth.login');
     }
 
@@ -103,6 +107,17 @@ class LoginPenggunaController extends Controller
 
                     return redirect()->intended(route('admin.dashboard'));
                 }
+
+                // 3. Autentikasi Psikolog (PBI 7.4.3) pada portal /login terpadu
+                if (Auth::guard('psikolog')->attempt([
+                    'email' => $credentials['email'],
+                    'password' => $credentials['password'],
+                ])) {
+                    RateLimiter::clear($throttleKey);
+                    $request->session()->regenerate();
+
+                    return redirect()->intended(route('psikolog.dashboard'));
+                }
             } catch (\Throwable $e) {
                 Log::warning('Database error during Auth::attempt: ' . $e->getMessage());
                 $dbConnected = false;
@@ -126,6 +141,19 @@ class LoginPenggunaController extends Controller
                 ]);
 
                 return redirect()->intended(route('pengguna.dashboard'));
+            }
+
+            if ($emailLower === 'dina.prameswari@amankankele.com' && $credentials['password'] === 'Psikolog12345') {
+                RateLimiter::clear($throttleKey);
+                $request->session()->regenerate();
+                $request->session()->put('psikolog_simulasi', [
+                    'id_psikolog' => 1,
+                    'nama_psikolog' => 'Dina Prameswari, M.Psi.',
+                    'email' => $emailLower,
+                    'spesialisasi' => 'Klinis Dewasa & Relasi',
+                ]);
+
+                return redirect()->intended(route('psikolog.dashboard'));
             }
         }
 
@@ -168,8 +196,11 @@ class LoginPenggunaController extends Controller
         if (Auth::guard('admin')->check()) {
             Auth::guard('admin')->logout();
         }
+        if (Auth::guard('psikolog')->check()) {
+            Auth::guard('psikolog')->logout();
+        }
 
-        $request->session()->forget('pengguna_simulasi');
+        $request->session()->forget(['pengguna_simulasi', 'psikolog_simulasi']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
