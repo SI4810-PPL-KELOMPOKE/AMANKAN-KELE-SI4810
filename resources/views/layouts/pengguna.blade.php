@@ -490,10 +490,23 @@
                 <span>Artikel edukasi</span>
             </a>
 
-            <a href="#" class="sidebar-link">
-                <img src="{{ asset('assets/icons/notebook-pen.svg') }}" alt="">
-                <span>Jurnal &amp; target</span>
-            </a>
+            <div class="sidebar-group">
+                <a href="{{ route('pengguna.jurnal.index') }}"
+                   class="sidebar-link {{ request()->routeIs('pengguna.jurnal.*') ? 'active' : '' }}">
+                    <img src="{{ asset('assets/icons/notebook-pen.svg') }}" alt="">
+                    <span>Jurnal pribadi</span>
+                </a>
+                <div class="sidebar-submenu">
+                    <a href="{{ route('pengguna.jurnal.index') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.jurnal.index', 'pengguna.jurnal.show', 'pengguna.jurnal.edit') ? 'active' : '' }}">
+                        Daftar Jurnal
+                    </a>
+                    <a href="{{ route('pengguna.jurnal.create') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.jurnal.create') ? 'active' : '' }}">
+                        Tambah Jurnal
+                    </a>
+                </div>
+            </div>
 
             <a href="{{ url('/lowongan-kerja') }}"
                class="sidebar-link {{ request()->is('lowongan-kerja*') ? 'active' : '' }}">

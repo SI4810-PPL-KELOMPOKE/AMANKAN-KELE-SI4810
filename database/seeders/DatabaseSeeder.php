@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             PsikologSeeder::class,
             MateriPsikoedukasiSeeder::class,
             ArtikelEdukasiSeeder::class,
+            DiarySeeder::class,
         ]);
     }
 }

@@ -1,0 +1,854 @@
+/* ==========================================================================
+   AMANKAN — Jurnal Pribadi Pengguna (Daftar, Lihat, Tambah, Edit)
+   Figma Nodes: 295-403, 295-584, 295-743, 295-915
+   ========================================================================== */
+
+:root {
+    --uj-purple: #493653;
+    --uj-purple-hover: #3b2b43;
+    --uj-purple-light: #f0eaf3;
+    --uj-pink-light: #f8ebed;
+    --uj-rose: #9c4654;
+    --uj-dark: #342c38;
+    --uj-muted: #756c78;
+    --uj-border: #e7e0e7;
+    --uj-bg: #faf8f6;
+    --uj-green: #456754;
+    --uj-green-light: #edf3ef;
+    --uj-amber: #88612d;
+    --uj-amber-light: #f8f0e2;
+    --uj-shadow: 0 6px 24px 0 rgba(73, 54, 83, 0.04);
+}
+
+.jurnal-page {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    padding-bottom: 18px;
+}
+
+/* Header */
+.jurnal-header {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.jurnal-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+.jurnal-breadcrumb a {
+    color: var(--uj-muted);
+    transition: color 0.15s ease;
+}
+
+.jurnal-breadcrumb a:hover {
+    color: var(--uj-purple);
+}
+
+.jurnal-title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uj-purple);
+}
+
+.jurnal-subtitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+/* Flash Alert */
+.jurnal-alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.jurnal-alert.success {
+    background: var(--uj-green-light);
+    color: var(--uj-green);
+    border: 1px solid #cfe0d5;
+}
+
+.jurnal-alert.error {
+    background: var(--uj-pink-light);
+    color: var(--uj-rose);
+    border: 1px solid #ebd1d5;
+}
+
+.jurnal-alert-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    opacity: 0.7;
+}
+
+.jurnal-alert-close:hover {
+    opacity: 1;
+}
+
+/* Banner Privasi ("Hanya untukmu" / "Pengingat privasi" / "Notifikasi pribadi") */
+.jurnal-notice {
+    background: var(--uj-green-light);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.jurnal-notice-icon {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.jurnal-notice-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.jurnal-notice-body strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uj-dark);
+}
+
+.jurnal-notice-body p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+/* Panel Kartu */
+.jurnal-panel {
+    background: #ffffff;
+    border: 1px solid var(--uj-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--uj-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.jurnal-panel-heading {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uj-purple);
+}
+
+/* Pills & Badges */
+.jurnal-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: normal;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.jurnal-pill.purple {
+    background: var(--uj-purple-light);
+    color: var(--uj-purple);
+}
+
+.jurnal-pill.green {
+    background: var(--uj-green-light);
+    color: var(--uj-green);
+}
+
+.jurnal-pill.amber {
+    background: var(--uj-amber-light);
+    color: var(--uj-amber);
+}
+
+.jurnal-pill.rose {
+    background: var(--uj-pink-light);
+    color: var(--uj-rose);
+}
+
+/* Filter Form (Halaman Daftar) */
+.jurnal-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.jurnal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.jurnal-field label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uj-dark);
+}
+
+.jurnal-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    background: #ffffff;
+    border: 1px solid var(--uj-border);
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jurnal-input-wrap:focus-within {
+    border-color: var(--uj-purple);
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.08);
+}
+
+.jurnal-input-icon {
+    position: absolute;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.jurnal-input,
+.jurnal-select,
+.jurnal-textarea {
+    width: 100%;
+    border: 1px solid var(--uj-border);
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--uj-dark);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jurnal-input-wrap .jurnal-input,
+.jurnal-input-wrap .jurnal-select {
+    border: none;
+    background: transparent;
+    min-height: 46px;
+}
+
+.jurnal-input-wrap .jurnal-input.has-icon {
+    padding-left: 40px;
+}
+
+.jurnal-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+}
+
+.jurnal-select-chevron {
+    position: absolute;
+    right: 14px;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.jurnal-input:focus,
+.jurnal-textarea:focus {
+    border-color: var(--uj-purple);
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.08);
+}
+
+.jurnal-input.is-invalid,
+.jurnal-textarea.is-invalid {
+    border-color: var(--uj-rose);
+}
+
+.jurnal-textarea {
+    min-height: 155px;
+    resize: vertical;
+}
+
+.jurnal-field-error {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--uj-rose);
+}
+
+.jurnal-field-helper {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+.jurnal-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Tombol Standar */
+.btn-jurnal-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--uj-purple);
+    background: var(--uj-purple);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.btn-jurnal-primary:hover {
+    background: var(--uj-purple-hover);
+}
+
+.btn-jurnal-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--uj-border);
+    background: #ffffff;
+    color: var(--uj-purple);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-jurnal-outline:hover {
+    background: var(--uj-purple-light);
+    border-color: #d7cadc;
+}
+
+.btn-jurnal-danger-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid #ebd1d5;
+    background: var(--uj-pink-light);
+    color: var(--uj-rose);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.btn-jurnal-danger-soft:hover {
+    background: #f3dce0;
+}
+
+/* Tabel Catatanmu */
+.jurnal-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.jurnal-table {
+    width: 100%;
+    min-width: 720px;
+    display: flex;
+    flex-direction: column;
+}
+
+.jurnal-table-head {
+    background: var(--uj-purple-light);
+    border-radius: 8px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.85fr 1.25fr;
+    gap: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--uj-purple);
+}
+
+.jurnal-table-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.85fr 1.25fr;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 14px;
+    border-bottom: 1px solid var(--uj-border);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--uj-dark);
+    transition: background-color 0.15s ease;
+}
+
+.jurnal-table-row:hover {
+    background: #fcfafc;
+}
+
+.jurnal-row-title {
+    font-weight: 600;
+    color: var(--uj-dark);
+}
+
+.jurnal-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.jurnal-action-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uj-purple);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.jurnal-action-link:hover {
+    text-decoration: underline;
+}
+
+.jurnal-action-link.danger {
+    color: var(--uj-rose);
+}
+
+.jurnal-action-sep {
+    color: var(--uj-border);
+}
+
+.jurnal-table-meta {
+    margin: 0;
+    font-size: 12px;
+    color: var(--uj-muted);
+    line-height: 1.55;
+}
+
+/* Split Layout (2 Kolom) */
+.jurnal-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+}
+
+.jurnal-main-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.jurnal-side-col {
+    width: 360px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Hasil Pencarian / Empty State */
+.jurnal-empty-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--uj-bg);
+    border: 1px dashed var(--uj-border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.jurnal-empty-box img {
+    width: 20px;
+    height: 20px;
+}
+
+.jurnal-empty-box strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--uj-dark);
+}
+
+.jurnal-empty-box p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+.jurnal-active-filter-bar {
+    background: #ffffff;
+    border: 1px solid var(--uj-border);
+    border-radius: 8px;
+    padding: 13px 14px;
+    font-size: 14px;
+    color: var(--uj-muted);
+    line-height: 1.55;
+}
+
+/* Pilihan Perasaan Pills */
+.perasaan-pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.perasaan-pill-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.perasaan-pill-radio {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.perasaan-pill-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.perasaan-pill-label .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    display: inline-block;
+    transition: background-color 0.15s ease;
+}
+
+.perasaan-pill-option[data-tone="purple"] .perasaan-pill-label {
+    background: var(--uj-purple-light);
+    color: var(--uj-purple);
+}
+
+.perasaan-pill-option[data-tone="rose"] .perasaan-pill-label {
+    background: var(--uj-pink-light);
+    color: var(--uj-rose);
+}
+
+.perasaan-pill-option[data-tone="green"] .perasaan-pill-label {
+    background: var(--uj-green-light);
+    color: var(--uj-green);
+}
+
+.perasaan-pill-radio:checked + .perasaan-pill-label {
+    border-color: currentColor;
+    font-weight: 600;
+}
+
+.perasaan-pill-radio:checked + .perasaan-pill-label .dot {
+    background-color: currentColor;
+}
+
+/* Kotak Peringatan Validasi & Perubahan */
+.jurnal-warning-box {
+    display: none;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: var(--uj-pink-light);
+}
+
+.jurnal-warning-box.visible {
+    display: flex;
+}
+
+.jurnal-warning-box.purple-soft {
+    display: flex;
+    background: var(--uj-purple-light);
+}
+
+.jurnal-warning-box img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.jurnal-warning-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.jurnal-warning-body strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--uj-dark);
+}
+
+.jurnal-warning-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+/* Detail / Lihat Jurnal */
+.jurnal-detail-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.jurnal-detail-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uj-purple);
+}
+
+.jurnal-detail-date {
+    margin: 0;
+    font-size: 12px;
+    color: var(--uj-muted);
+}
+
+.jurnal-detail-content {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--uj-dark);
+    white-space: pre-line;
+}
+
+.jurnal-meta-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.jurnal-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--uj-border);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.jurnal-meta-row strong {
+    font-weight: 600;
+    color: var(--uj-dark);
+}
+
+.jurnal-meta-row span {
+    color: var(--uj-muted);
+}
+
+.jurnal-prompt-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.jurnal-prompt-block strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uj-dark);
+}
+
+.jurnal-prompt-block p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+/* Modal Konfirmasi */
+.jurnal-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(52, 44, 56, 0.45);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.jurnal-modal-backdrop.open {
+    display: flex;
+}
+
+.jurnal-modal-frame {
+    width: 100%;
+    max-width: 410px;
+    background: var(--uj-purple-light);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 20px 44px rgba(52, 44, 56, 0.22);
+    animation: jurnalModalIn 0.18s ease-out;
+}
+
+.jurnal-modal-card {
+    background: #ffffff;
+    border: 1px solid var(--uj-border);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.jurnal-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.jurnal-modal-title {
+    margin: 0;
+    flex: 1;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uj-purple);
+}
+
+.jurnal-modal-close {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.jurnal-modal-close:hover {
+    background: var(--uj-purple-light);
+}
+
+.jurnal-modal-close img {
+    width: 18px;
+    height: 18px;
+}
+
+.jurnal-modal-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--uj-muted);
+}
+
+.jurnal-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@keyframes jurnalModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 1060px) {
+    .jurnal-split {
+        flex-direction: column;
+    }
+
+    .jurnal-side-col {
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .jurnal-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .jurnal-title {
+        font-size: 24px;
+    }
+}
