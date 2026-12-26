@@ -10,159 +10,152 @@ class PendaftaranProgramSeeder extends Seeder
 {
     public function run(): void
     {
-        // Mengambil seluruh data program yang sudah tersedia.
-        // ID program tidak ditentukan secara manual.
         $programs = DB::table('program_pemberdayaan')
             ->get()
             ->keyBy('nama_program');
 
-        // Mengambil ID pengguna berdasarkan email.
-        $penggunaIds = DB::table('pengguna')
-            ->pluck('id_pengguna', 'email')
-            ->all();
+        $users = DB::table('pengguna')
+            ->get()
+            ->keyBy('email');
 
-        // Memastikan data program tersedia.
-        if ($programs->isEmpty()) {
-            throw new RuntimeException(
-                'Data program pemberdayaan belum tersedia. Jalankan ProgramPemberdayaanSeeder terlebih dahulu.'
-            );
+        $requiredPrograms = [
+            'Dasar Kemandirian Finansial',
+            'Usaha kecil, langkah besar',
+            'Pelatihan Digital Marketing UMKM',
+        ];
+
+        $requiredUsers = [
+            'nara@email.com',
+            'nara@amankankele.com',
+            'siti@amankankele.com',
+            'maya@amankankele.com',
+        ];
+
+        foreach ($requiredPrograms as $name) {
+            if (!$programs->has($name)) {
+                throw new RuntimeException(
+                    "Program {$name} belum tersedia. Jalankan ProgramPemberdayaanSeeder terlebih dahulu."
+                );
+            }
         }
 
-        // Memastikan data pengguna tersedia.
-        if (empty($penggunaIds)) {
-            throw new RuntimeException(
-                'Data pengguna belum tersedia. Jalankan PenggunaSeeder terlebih dahulu.'
-            );
+        foreach ($requiredUsers as $email) {
+            if (!$users->has($email)) {
+                throw new RuntimeException(
+                    "Pengguna {$email} belum tersedia. Jalankan PenggunaSeeder terlebih dahulu."
+                );
+            }
         }
 
-        // Data pendaftaran peserta.
-        $dataPendaftaran = [
-
-            // PROGRAM 1: Dasar Kemandirian Finansial
+        $registrations = [
             [
-                'nama_program' => 'Dasar Kemandirian Finansial',
-                'email_pengguna' => 'nara@email.com',
-                'alias_peserta' => 'Nara',
-                'wilayah_domisili' => 'Kota Bandung',
-                'motivasi' => 'Ingin memahami cara mengelola keuangan pribadi dan menyiapkan dana darurat.',
-                'tanggal_daftar' => '2026-10-10 09:30:00',
-                'status_pendaftaran' => 'diterima',
-                'status_kehadiran' => 'hadir',
+                'program' => 'Dasar Kemandirian Finansial',
+                'email' => 'nara@email.com',
+                'alias' => 'Nara',
+                'wilayah' => 'Kota Bandung',
+                'motivasi' => 'Ingin meningkatkan pemahaman mengenai pengelolaan keuangan pribadi.',
+                'tanggal' => '2026-10-10 09:30:00',
+                'status' => 'diterima',
+                'kehadiran' => 'hadir',
             ],
             [
-                'nama_program' => 'Dasar Kemandirian Finansial',
-                'email_pengguna' => 'siti@amankankele.com',
-                'alias_peserta' => 'Siti Sarah',
-                'wilayah_domisili' => 'Kota Cimahi',
-                'motivasi' => 'Ingin mempelajari pengelolaan keuangan keluarga secara lebih terencana.',
-                'tanggal_daftar' => '2026-10-11 11:15:00',
-                'status_pendaftaran' => 'diterima',
-                'status_kehadiran' => 'hadir',
-            ],
-
-            // PROGRAM 2: Usaha kecil, langkah besar
-            [
-                'nama_program' => 'Usaha kecil, langkah besar',
-                'email_pengguna' => 'nara@email.com',
-                'alias_peserta' => 'Nara',
-                'wilayah_domisili' => 'Kota Bandung',
-                'motivasi' => 'Mempelajari tahapan memulai usaha mikro rumahan dengan modal terjangkau.',
-                'tanggal_daftar' => '2026-11-10 14:00:00',
-                'status_pendaftaran' => 'diterima',
-                'status_kehadiran' => 'belum',
+                'program' => 'Dasar Kemandirian Finansial',
+                'email' => 'siti@amankankele.com',
+                'alias' => 'Siti Sarah',
+                'wilayah' => 'Kota Cimahi',
+                'motivasi' => 'Ingin mempelajari cara mengelola keuangan secara mandiri.',
+                'tanggal' => '2026-10-11 11:15:00',
+                'status' => 'diterima',
+                'kehadiran' => 'hadir',
             ],
             [
-                'nama_program' => 'Usaha kecil, langkah besar',
-                'email_pengguna' => 'siti@amankankele.com',
-                'alias_peserta' => 'Siti Sarah',
-                'wilayah_domisili' => 'Kota Cimahi',
-                'motivasi' => 'Mencari wawasan dan keterampilan dasar untuk mengembangkan usaha.',
-                'tanggal_daftar' => '2026-11-12 10:20:00',
-                'status_pendaftaran' => 'menunggu',
-                'status_kehadiran' => 'belum',
-            ],
-
-            // PROGRAM 3: Pelatihan Digital Marketing UMKM
-            [
-                'nama_program' => 'Pelatihan Digital Marketing UMKM',
-                'email_pengguna' => 'nara@amankankele.com',
-                'alias_peserta' => 'Nara',
-                'wilayah_domisili' => 'Kota Bandung',
-                'motivasi' => 'Ingin meningkatkan kemampuan pemasaran produk melalui media sosial dan marketplace.',
-                'tanggal_daftar' => '2026-11-01 08:45:00',
-                'status_pendaftaran' => 'diterima',
-                'status_kehadiran' => 'hadir',
+                'program' => 'Usaha kecil, langkah besar',
+                'email' => 'nara@email.com',
+                'alias' => 'Nara',
+                'wilayah' => 'Kota Bandung',
+                'motivasi' => 'Ingin memperoleh pengetahuan untuk mengembangkan usaha kecil.',
+                'tanggal' => '2026-11-10 14:00:00',
+                'status' => 'diterima',
+                'kehadiran' => 'belum',
             ],
             [
-                'nama_program' => 'Pelatihan Digital Marketing UMKM',
-                'email_pengguna' => 'siti@amankankele.com',
-                'alias_peserta' => 'Siti Sarah',
-                'wilayah_domisili' => 'Kota Cimahi',
-                'motivasi' => 'Mempelajari cara memasarkan produk secara online dan menjangkau lebih banyak pelanggan.',
-                'tanggal_daftar' => '2026-11-02 16:30:00',
-                'status_pendaftaran' => 'menunggu',
-                'status_kehadiran' => 'belum',
+                'program' => 'Usaha kecil, langkah besar',
+                'email' => 'siti@amankankele.com',
+                'alias' => 'Siti Sarah',
+                'wilayah' => 'Kota Cimahi',
+                'motivasi' => 'Ingin mempelajari dasar kewirausahaan.',
+                'tanggal' => '2026-11-12 10:20:00',
+                'status' => 'menunggu',
+                'kehadiran' => 'belum',
+            ],
+            [
+                'program' => 'Pelatihan Digital Marketing UMKM',
+                'email' => 'nara@amankankele.com',
+                'alias' => 'Nara Rahmadani',
+                'wilayah' => 'Kota Bandung',
+                'motivasi' => 'Ingin meningkatkan kemampuan pemasaran produk melalui media digital.',
+                'tanggal' => '2026-11-01 08:45:00',
+                'status' => 'diterima',
+                'kehadiran' => 'hadir',
+            ],
+            [
+                'program' => 'Pelatihan Digital Marketing UMKM',
+                'email' => 'siti@amankankele.com',
+                'alias' => 'Siti Sarah',
+                'wilayah' => 'Kota Cimahi',
+                'motivasi' => 'Ingin mempelajari strategi pemasaran melalui media sosial.',
+                'tanggal' => '2026-11-02 16:30:00',
+                'status' => 'menunggu',
+                'kehadiran' => 'belum',
+            ],
+            [
+                'program' => 'Usaha kecil, langkah besar',
+                'email' => 'maya@amankankele.com',
+                'alias' => 'Maya Putri',
+                'wilayah' => 'Kota Bandung',
+                'motivasi' => 'Ingin memperoleh keterampilan untuk mengembangkan usaha mandiri.',
+                'tanggal' => '2026-11-13 09:00:00',
+                'status' => 'ditolak',
+                'kehadiran' => 'belum',
             ],
         ];
 
-        // Memproses seluruh pendaftaran dalam satu transaksi.
-        DB::transaction(function () use ($dataPendaftaran, $programs, $penggunaIds) {
+        DB::transaction(function () use (
+            $registrations,
+            $programs,
+            $users
+        ) {
+            foreach ($registrations as $registration) {
+                $program = $programs->get(
+                    $registration['program']
+                );
 
-            foreach ($dataPendaftaran as $data) {
+                $user = $users->get(
+                    $registration['email']
+                );
 
-                // Mencocokkan nama program dengan data program_pemberdayaan.
-                $program = $programs->get($data['nama_program']);
-
-                if (!$program) {
-                    throw new RuntimeException(
-                        "Program '{$data['nama_program']}' tidak ditemukan pada tabel program_pemberdayaan."
-                    );
-                }
-
-                // Mencocokkan email dengan data pengguna.
-                $idPengguna = $penggunaIds[$data['email_pengguna']] ?? null;
-
-                if (!$idPengguna) {
-                    throw new RuntimeException(
-                        "Pengguna dengan email '{$data['email_pengguna']}' tidak ditemukan."
-                    );
-                }
-
-                // Admin yang menangani pendaftaran mengikuti admin
-                // yang bertanggung jawab atas program terkait.
-                // Pendaftaran yang masih menunggu belum memiliki admin pemroses.
                 $idAdmin = in_array(
-                    $data['status_pendaftaran'],
-                    ['diterima', 'ditolak'],
-                    true
+                    $registration['status'],
+                    ['diterima', 'ditolak']
                 ) ? $program->id_admin : null;
 
-                // Menyiapkan data untuk disimpan.
-                $row = [
-                    'id_program' => $program->id_program,
-                    'id_pengguna' => $idPengguna,
-                    'id_admin' => $idAdmin,
-                    'alias_peserta' => $data['alias_peserta'],
-                    'wilayah_domisili' => $data['wilayah_domisili'],
-                    'motivasi' => $data['motivasi'],
-                    'persetujuan_aturan' => true,
-                    'tanggal_daftar' => $data['tanggal_daftar'],
-                    'status_pendaftaran' => $data['status_pendaftaran'],
-                    'status_kehadiran' => $data['status_kehadiran'],
-                ];
-
-                // Menyimpan atau memperbarui data pendaftaran.
-                // Mencegah duplikasi berdasarkan kombinasi ID program
-                // dan ID pengguna.
                 DB::table('pendaftaran_program')->updateOrInsert(
                     [
                         'id_program' => $program->id_program,
-                        'id_pengguna' => $idPengguna,
+                        'id_pengguna' => $user->id_pengguna,
+                        'tanggal_daftar' => $registration['tanggal'],
                     ],
-                    $row
+                    [
+                        'id_admin' => $idAdmin,
+                        'alias_peserta' => $registration['alias'],
+                        'wilayah_domisili' => $registration['wilayah'],
+                        'motivasi' => $registration['motivasi'],
+                        'persetujuan_aturan' => true,
+                        'status_pendaftaran' => $registration['status'],
+                        'status_kehadiran' => $registration['kehadiran'],
+                    ]
                 );
             }
-
         });
     }
 }
