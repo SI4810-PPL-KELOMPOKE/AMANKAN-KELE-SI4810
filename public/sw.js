@@ -1,12 +1,14 @@
 // service worker PWA AMANKAN
 // menyimpan cache aset statis dan halaman offline
 
-const CACHE_VERSION = 'amankan-pwa-v1';
+const CACHE_VERSION = 'amankan-pwa-v2';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_ASSETS = [
     OFFLINE_URL,
     '/manifest.webmanifest',
+    '/assets/icons/pwa-192.png',
+    '/assets/icons/pwa-512.png',
     '/assets/icons/lambang.svg',
     '/js/laporan.js',
 ];

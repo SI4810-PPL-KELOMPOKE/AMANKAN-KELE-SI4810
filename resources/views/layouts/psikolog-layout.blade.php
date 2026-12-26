@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.pwa-head')
 
     <title>@yield('title', 'Dashboard Psikolog') - AMANKAN</title>
 
@@ -251,6 +252,7 @@
     </div>
 
     @stack('scripts')
+    @include('partials.pwa-register')
 
 </body>
 </html>
