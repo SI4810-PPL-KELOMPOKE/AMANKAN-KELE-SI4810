@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\User\PendaftaranProgramController;
+use App\Http\Controllers\Admin\VerifikasiPesertaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -35,3 +36,44 @@ Route::get('/program-pemberdayaan/riwayat', [PendaftaranProgramController::class
 // Batalkan pendaftaran
 Route::patch('/program-pemberdayaan/riwayat/{id_pendaftaran}/batalkan', [PendaftaranProgramController::class, 'batalkan'])->whereNumber('id_pendaftaran')
   ->name('pengguna.program.batalkan');
+
+// Verifikasi Peserta
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    // Route program yang sudah ada tetap dipertahankan.
+
+    Route::middleware('auth:admin')->group(function () {
+
+        Route::get('/verifikasi-peserta', [
+            VerifikasiPesertaController::class,
+            'index'
+        ])->name('verifikasi-peserta.index');
+
+        Route::get('/verifikasi-peserta/kehadiran', [
+            VerifikasiPesertaController::class,
+            'kehadiran'
+        ])->name('verifikasi-peserta.kehadiran');
+
+        Route::get('/verifikasi-peserta/{id}', [
+            VerifikasiPesertaController::class,
+            'show'
+        ])->whereNumber('id')
+          ->name('verifikasi-peserta.show');
+
+        Route::patch('/verifikasi-peserta/{id}/status', [
+            VerifikasiPesertaController::class,
+            'updateStatus'
+        ])->whereNumber('id')
+          ->name('verifikasi-peserta.updateStatus');
+
+        Route::patch('/verifikasi-peserta/{id}/kehadiran', [
+            VerifikasiPesertaController::class,
+            'updateKehadiran'
+        ])->whereNumber('id')
+          ->name('verifikasi-peserta.updateKehadiran');
+        Route::patch('/verifikasi-peserta/status-massal', [
+            VerifikasiPesertaController::class,
+            'updateStatusMassal'
+        ])->name('verifikasi-peserta.updateStatusMassal');
+    });
+});
