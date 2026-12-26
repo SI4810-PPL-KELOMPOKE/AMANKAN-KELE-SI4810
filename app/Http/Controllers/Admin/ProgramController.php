@@ -3,112 +3,36 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\ProgramPemberdayaan;
 use App\Models\PendaftaranProgram;
-use Illuminate\Http\Request;
+use App\Models\ProgramPemberdayaan;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 
 class ProgramController extends Controller
 {
+    private const ROUTE_INDEX = 'admin.program.index';
+    private const ROUTE_EDIT = 'admin.program.edit';
+
+    private const STATUS_DITERIMA = 'diterima';
+    private const STATUS_MENUNGGU = 'menunggu';
+
+    private const KOLOM_PENCARIAN = ['nama_program', 'id_program', 'fasilitator', 'jenis_program'];
+
     /**
      * Tampilan A04 – Manajemen Program (Daftar Program)
      */
     public function index(Request $request)
     {
-        $query = ProgramPemberdayaan::query();
+        $programs = $this->queryDaftar($request)
+            ->paginate(10)
+            ->withQueryString();
 
-        // Filter pencarian judul, ID, fasilitator, atau jenis program
-        if ($request->filled('q')) {
-            $search = trim($request->q);
-
-            $query->where(function ($q) use ($search) {
-                $q->where('nama_program', 'like', "%{$search}%")
-                    ->orWhere('id_program', 'like', "%{$search}%")
-                    ->orWhere('fasilitator', 'like', "%{$search}%")
-                    ->orWhere('jenis_program', 'like', "%{$search}%");
-            });
-        }
-
-        // Filter status program
-        if ($request->filled('status') && $request->status !== 'all') {
-            $query->where('status_program', $request->status);
-        }
-
-        // Filter periode bulan
-        if ($request->filled('bulan') && $request->bulan !== 'all') {
-            $query->whereRaw("DATE_FORMAT(tanggal_mulai, '%Y-%m') = ?", [$request->bulan]);
-        }
-
-        // Hitung peserta diterima dan menunggu per program
-        $query->withCount([
-            'pendaftar as diterima' => function ($q) {
-                $q->where('status_pendaftaran', 'diterima');
-            },
-            'pendaftar as menunggu' => function ($q) {
-                $q->where('status_pendaftaran', 'menunggu');
-            }
-        ]);
-
-        $query->orderBy('id_program', 'desc');
-
-        // Hitung total ringkasan kartu metrik
-        $totalAktif = ProgramPemberdayaan::whereIn(
-            'status_program',
-            ['akan_datang', 'berlangsung']
-        )->count();
-
-        $totalSelesai = ProgramPemberdayaan::where('status_program', 'selesai')->count();
-        $totalPeserta = PendaftaranProgram::where('status_pendaftaran', 'diterima')->count();
-        $totalMenunggu = PendaftaranProgram::where('status_pendaftaran', 'menunggu')->count();
-
-        // Ambil daftar bulan unik
-        $rawBulan = ProgramPemberdayaan::selectRaw(
-            "DATE_FORMAT(tanggal_mulai, '%Y-%m') as periode, MIN(tanggal_mulai) as min_tgl"
-        )
-            ->groupBy('periode')
-            ->orderBy('periode', 'asc')
-            ->get();
-
-        $bulanList = [];
-
-        $namaBulanIndo = [
-            '01' => 'Januari',
-            '02' => 'Februari',
-            '03' => 'Maret',
-            '04' => 'April',
-            '05' => 'Mei',
-            '06' => 'Juni',
-            '07' => 'Juli',
-            '08' => 'Agustus',
-            '09' => 'September',
-            '10' => 'Oktober',
-            '11' => 'November',
-            '12' => 'Desember'
-        ];
-
-        foreach ($rawBulan as $b) {
-            $parts = explode('-', $b->periode);
-            $tahun = $parts[0] ?? '2026';
-            $bln = $parts[1] ?? '11';
-
-            $label = ($namaBulanIndo[$bln] ?? $bln) . ' ' . $tahun;
-
-            $bulanList[] = [
-                'value' => $b->periode,
-                'label' => $label
-            ];
-        }
-
-        $programs = $query->paginate(10)->withQueryString();
-
-        return view('program.index', compact(
-            'programs',
-            'totalAktif',
-            'totalSelesai',
-            'totalPeserta',
-            'totalMenunggu',
-            'bulanList'
-        ));
+        return view('program.index', [
+            'programs'  => $programs,
+            'bulanList' => $this->daftarBulan(),
+        ] + $this->ringkasan());
     }
 
     /**
@@ -116,8 +40,7 @@ class ProgramController extends Controller
      */
     public function create()
     {
-        $lastProgram = ProgramPemberdayaan::orderBy('id_program', 'desc')->first();
-        $nextId = $lastProgram ? ($lastProgram->id_program + 1) : 1;
+        $nextId = (int) ProgramPemberdayaan::max('id_program') + 1;
         $nextCode = 'PG-' . str_pad($nextId, 3, '0', STR_PAD_LEFT);
 
         return view('program.create', compact('nextCode'));
@@ -128,116 +51,37 @@ class ProgramController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'nama_program'        => 'required|string|max:150',
-            'jenis_program'       => 'required|string|max:100',
-            'fasilitator'         => 'required|string|max:150',
-            'deskripsi'           => 'required|string',
-            'syarat_peserta'      => 'nullable|string',
-            'tanggal_mulai'       => 'required|date',
-            'tanggal_selesai'     => 'nullable|date|after_or_equal:tanggal_mulai',
-            'waktu_program'       => 'required|string',
-            'metode_program'      => 'required|in:daring,luring',
-            'lokasi_program'      => 'nullable|string|max:255',
-            'link_webinar'        => 'nullable|string|max:255',
-            'kapasitas'           => 'required|integer|min:1',
-            'tenggat_pendaftaran' => 'required|date',
-            'status_program'      => 'nullable|in:draft,akan_datang,berlangsung,selesai,dibatalkan'
-        ], [
-            'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
-            'kapasitas.min' => 'Kapasitas kuota minimal adalah 1 peserta.',
-        ]);
+        $data = $this->validasiProgram(
+            $request,
+            'required|integer|min:1',
+            'Kapasitas kuota minimal adalah 1 peserta.',
+            '11:00:00'
+        );
 
-        $validated['id_admin'] = auth('admin')->id() ?? auth()->id() ?? 1;
+        $data['id_admin'] = auth('admin')->id() ?? auth()->id() ?? 1;
+        $data['status_program'] = $this->tentukanStatus($request, $data);
 
-        // Parsing waktu mulai dan waktu selesai
-        $waktu = $validated['waktu_program'];
+        ProgramPemberdayaan::create($data);
 
-        if (preg_match_all('/(\d{1,2})[:.](\d{2})/', $waktu, $matches) && count($matches[0]) >= 1) {
-            $waktu_mulai = sprintf('%02d:%02d:00', $matches[1][0], $matches[2][0]);
-            $waktu_selesai = isset($matches[1][1])
-                ? sprintf('%02d:%02d:00', $matches[1][1], $matches[2][1])
-                : $waktu_mulai;
-        } else {
-            $waktu_mulai = '09:00:00';
-            $waktu_selesai = '11:00:00';
-        }
-
-        $validated['waktu_mulai'] = $waktu_mulai;
-        $validated['waktu_selesai'] = $waktu_selesai;
-
-        unset($validated['waktu_program']);
-
-        if (empty($validated['tanggal_selesai'])) {
-            $validated['tanggal_selesai'] = $validated['tanggal_mulai'];
-        }
-
-        $validated['syarat_peserta'] = $validated['syarat_peserta'] ?? '-';
-
-        if ($request->input('action') === 'draft') {
-            $validated['status_program'] = 'draft';
-        } else {
-            $validated['status_program'] = $validated['status_program'] ?? 'akan_datang';
-        }
-
-        ProgramPemberdayaan::create($validated);
-
-        return redirect()->route('admin.program.index')
+        return redirect()->route(self::ROUTE_INDEX)
             ->with('success', 'Program pemberdayaan berhasil diterbitkan.');
     }
 
     /**
      * Tampilan Detail Program (Mendukung AJAX / Modal)
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
-        $program = ProgramPemberdayaan::withCount([
-            'pendaftar as diterima' => function ($q) {
-                $q->where('status_pendaftaran', 'diterima');
-            },
-            'pendaftar as menunggu' => function ($q) {
-                $q->where('status_pendaftaran', 'menunggu');
-            }
-        ])->findOrFail($id);
+        $program = $this->denganJumlahPendaftar(ProgramPemberdayaan::query())->findOrFail($id);
 
-        if (request()->wantsJson() || request()->ajax()) {
+        if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
                 'success' => true,
-                'data' => [
-                    'id'              => $program->id_program,
-                    'kode'            => $program->kode_program,
-                    'nama'            => $program->nama_program,
-                    'jenis'           => $program->jenis_program,
-                    'fasilitator'     => $program->fasilitator,
-                    'deskripsi'       => $program->deskripsi,
-                    'syarat'          => $program->syarat_peserta ?? 'Tidak ada syarat khusus.',
-                    'tanggal'         => $program->tanggal_mulai
-                        ? Carbon::parse($program->tanggal_mulai)->translatedFormat('d F Y')
-                        : '-',
-                    'tanggal_selesai' => $program->tanggal_selesai
-                        ? Carbon::parse($program->tanggal_selesai)->translatedFormat('d F Y')
-                        : '-',
-                    'waktu'           => substr($program->waktu_mulai ?? '09:00', 0, 5)
-                        . '–'
-                        . substr($program->waktu_selesai ?? '12:00', 0, 5)
-                        . ' WIB',
-                    'metode'          => ucfirst($program->metode_program),
-                    'lokasi'          => $program->lokasi_program ?? ($program->link_webinar ?? '-'),
-                    'link_webinar'    => $program->link_webinar,
-                    'kapasitas'       => $program->kapasitas,
-                    'diterima'        => $program->diterima,
-                    'menunggu'        => $program->menunggu,
-                    'sisa'            => max(0, $program->kapasitas - $program->diterima),
-                    'tenggat'         => $program->tenggat_pendaftaran
-                        ? Carbon::parse($program->tenggat_pendaftaran)->translatedFormat('d F Y, H:i') . ' WIB'
-                        : '-',
-                    'status'          => $program->status_program,
-                    'edit_url'        => route('admin.program.edit', $program->id_program),
-                ]
+                'data'    => $this->detailProgram($program),
             ]);
         }
 
-        return redirect()->route('admin.program.edit', $id);
+        return redirect()->route(self::ROUTE_EDIT, $id);
     }
 
     /**
@@ -245,20 +89,14 @@ class ProgramController extends Controller
      */
     public function edit($id)
     {
-        $program = ProgramPemberdayaan::withCount([
-            'pendaftar as diterima' => function ($q) {
-                $q->where('status_pendaftaran', 'diterima');
-            },
-            'pendaftar as menunggu' => function ($q) {
-                $q->where('status_pendaftaran', 'menunggu');
-            }
-        ])->findOrFail($id);
+        $program = $this->denganJumlahPendaftar(ProgramPemberdayaan::query())->findOrFail($id);
 
-        $diterima = $program->diterima;
-        $menunggu = $program->menunggu;
-        $sisaTempat = max(0, $program->kapasitas - $diterima);
-
-        return view('program.edit', compact('program', 'diterima', 'menunggu', 'sisaTempat'));
+        return view('program.edit', [
+            'program'    => $program,
+            'diterima'   => $program->diterima,
+            'menunggu'   => $program->menunggu,
+            'sisaTempat' => $this->sisaTempat($program),
+        ]);
     }
 
     /**
@@ -269,56 +107,19 @@ class ProgramController extends Controller
         $program = ProgramPemberdayaan::findOrFail($id);
 
         $diterima = $program->pendaftar()
-            ->where('status_pendaftaran', 'diterima')
+            ->where('status_pendaftaran', self::STATUS_DITERIMA)
             ->count();
 
-        $validated = $request->validate([
-            'nama_program'        => 'required|string|max:150',
-            'jenis_program'       => 'required|string|max:100',
-            'fasilitator'         => 'required|string|max:150',
-            'deskripsi'           => 'required|string',
-            'syarat_peserta'      => 'nullable|string',
-            'tanggal_mulai'       => 'required|date',
-            'tanggal_selesai'     => 'nullable|date|after_or_equal:tanggal_mulai',
-            'waktu_program'       => 'required|string',
-            'metode_program'      => 'required|in:daring,luring',
-            'lokasi_program'      => 'nullable|string|max:255',
-            'link_webinar'        => 'nullable|string|max:255',
-            'kapasitas'           => "required|integer|min:{$diterima}",
-            'tenggat_pendaftaran' => 'required|date',
-            'status_program'      => 'nullable|in:draft,akan_datang,berlangsung,selesai,dibatalkan'
-        ], [
-            'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
-            'kapasitas.min' => "Kuota kapasitas tidak boleh kurang dari {$diterima} (jumlah peserta yang telah diterima).",
-        ]);
+        $data = $this->validasiProgram(
+            $request,
+            "required|integer|min:{$diterima}",
+            "Kuota kapasitas tidak boleh kurang dari {$diterima} (jumlah peserta yang telah diterima).",
+            '12:00:00'
+        );
 
-        // Parsing waktu mulai dan waktu selesai
-        $waktu = $validated['waktu_program'];
+        $program->update($data);
 
-        if (preg_match_all('/(\d{1,2})[:.](\d{2})/', $waktu, $matches) && count($matches[0]) >= 1) {
-            $waktu_mulai = sprintf('%02d:%02d:00', $matches[1][0], $matches[2][0]);
-            $waktu_selesai = isset($matches[1][1])
-                ? sprintf('%02d:%02d:00', $matches[1][1], $matches[2][1])
-                : $waktu_mulai;
-        } else {
-            $waktu_mulai = '09:00:00';
-            $waktu_selesai = '12:00:00';
-        }
-
-        $validated['waktu_mulai'] = $waktu_mulai;
-        $validated['waktu_selesai'] = $waktu_selesai;
-
-        unset($validated['waktu_program']);
-
-        if (empty($validated['tanggal_selesai'])) {
-            $validated['tanggal_selesai'] = $validated['tanggal_mulai'];
-        }
-
-        $validated['syarat_peserta'] = $validated['syarat_peserta'] ?? '-';
-
-        $program->update($validated);
-
-        return redirect()->route('admin.program.index')
+        return redirect()->route(self::ROUTE_INDEX)
             ->with('success', 'Perubahan program dan kuota berhasil disimpan.');
     }
 
@@ -333,14 +134,235 @@ class ProgramController extends Controller
         $pendaftarCount = $program->pendaftar()->count();
 
         if ($pendaftarCount > 0) {
-            return redirect()->route('admin.program.index')
+            return redirect()->route(self::ROUTE_INDEX)
                 ->with('error', "Program '{$program->nama_program}' tidak dapat dihapus karena sudah memiliki {$pendaftarCount} peserta pendaftar terdaftar.");
         }
 
         $nama = $program->nama_program;
         $program->delete();
 
-        return redirect()->route('admin.program.index')
+        return redirect()->route(self::ROUTE_INDEX)
             ->with('success', "Program '{$nama}' berhasil dihapus.");
+    }
+
+    // ------------------------------------------------------------------
+    // Daftar program: query, filter, dan ringkasan
+    // ------------------------------------------------------------------
+
+    private function queryDaftar(Request $request): Builder
+    {
+        $query = $this->denganJumlahPendaftar(ProgramPemberdayaan::query())
+            ->orderByDesc('id_program');
+
+        $this->terapkanPencarian($query, trim((string) $request->input('q')));
+        $this->terapkanFilterStatus($query, $request->input('status'));
+        $this->terapkanFilterBulan($query, $request->input('bulan'));
+
+        return $query;
+    }
+
+    private function denganJumlahPendaftar(Builder $query): Builder
+    {
+        return $query->withCount([
+            'pendaftar as diterima' => fn ($q) => $q->where('status_pendaftaran', self::STATUS_DITERIMA),
+            'pendaftar as menunggu' => fn ($q) => $q->where('status_pendaftaran', self::STATUS_MENUNGGU),
+        ]);
+    }
+
+    private function terapkanPencarian(Builder $query, string $kata): void
+    {
+        if ($kata === '') {
+            return;
+        }
+
+        $query->where(function (Builder $q) use ($kata) {
+            foreach (self::KOLOM_PENCARIAN as $kolom) {
+                $q->orWhere($kolom, 'like', "%{$kata}%");
+            }
+        });
+    }
+
+    private function terapkanFilterStatus(Builder $query, ?string $status): void
+    {
+        if (filled($status) && $status !== 'all') {
+            $query->where('status_program', $status);
+        }
+    }
+
+    private function terapkanFilterBulan(Builder $query, ?string $bulan): void
+    {
+        if (filled($bulan) && $bulan !== 'all') {
+            $query->whereRaw("DATE_FORMAT(tanggal_mulai, '%Y-%m') = ?", [$bulan]);
+        }
+    }
+
+    /** Angka untuk empat kartu metrik di halaman daftar program. */
+    private function ringkasan(): array
+    {
+        return [
+            'totalAktif'    => ProgramPemberdayaan::whereIn('status_program', ['akan_datang', 'berlangsung'])->count(),
+            'totalSelesai'  => ProgramPemberdayaan::where('status_program', 'selesai')->count(),
+            'totalPeserta'  => PendaftaranProgram::where('status_pendaftaran', self::STATUS_DITERIMA)->count(),
+            'totalMenunggu' => PendaftaranProgram::where('status_pendaftaran', self::STATUS_MENUNGGU)->count(),
+        ];
+    }
+
+    /** Pilihan bulan untuk filter, misalnya ['value' => '2026-11', 'label' => 'November 2026']. */
+    private function daftarBulan(): array
+    {
+        return ProgramPemberdayaan::query()
+            ->selectRaw("DATE_FORMAT(tanggal_mulai, '%Y-%m') as periode")
+            ->groupBy('periode')
+            ->orderBy('periode')
+            ->pluck('periode')
+            ->map(fn ($periode) => [
+                'value' => $periode,
+                'label' => Carbon::parse("{$periode}-01")->locale('id')->translatedFormat('F Y'),
+            ])
+            ->all();
+    }
+
+    // ------------------------------------------------------------------
+    // Validasi dan penyiapan data (dipakai bersama oleh store dan update)
+    // ------------------------------------------------------------------
+
+    private function validasiProgram(
+        Request $request,
+        string $aturanKapasitas,
+        string $pesanKapasitas,
+        string $waktuSelesaiBawaan
+    ): array {
+        $validated = $request->validate(
+            $this->aturanProgram($aturanKapasitas),
+            [
+                'tanggal_selesai.after_or_equal' => 'Tanggal selesai harus sama atau setelah tanggal mulai.',
+                'kapasitas.min'                  => $pesanKapasitas,
+            ]
+        );
+
+        $teksWaktu = Arr::pull($validated, 'waktu_program');
+        [$waktuMulai, $waktuSelesai] = $this->uraikanWaktu($teksWaktu, $waktuSelesaiBawaan);
+
+        return array_merge($validated, [
+            'waktu_mulai'     => $waktuMulai,
+            'waktu_selesai'   => $waktuSelesai,
+            'tanggal_selesai' => ($validated['tanggal_selesai'] ?? null) ?: $validated['tanggal_mulai'],
+            'syarat_peserta'  => $validated['syarat_peserta'] ?? '-',
+        ]);
+    }
+
+    private function aturanProgram(string $aturanKapasitas): array
+    {
+        return [
+            'nama_program'        => 'required|string|max:150',
+            'jenis_program'       => 'required|string|max:100',
+            'fasilitator'         => 'required|string|max:150',
+            'deskripsi'           => 'required|string',
+            'syarat_peserta'      => 'nullable|string',
+            'tanggal_mulai'       => 'required|date',
+            'tanggal_selesai'     => 'nullable|date|after_or_equal:tanggal_mulai',
+            'waktu_program'       => 'required|string',
+            'metode_program'      => 'required|in:daring,luring',
+            'lokasi_program'      => 'nullable|string|max:255',
+            'link_webinar'        => 'nullable|string|max:255',
+            'kapasitas'           => $aturanKapasitas,
+            'tenggat_pendaftaran' => 'required|date',
+            'status_program'      => 'nullable|in:draft,akan_datang,berlangsung,selesai,dibatalkan',
+        ];
+    }
+
+    /** Mengurai teks seperti "09.00–11.00 WIB" menjadi [waktu mulai, waktu selesai]. */
+    private function uraikanWaktu(string $teks, string $selesaiBawaan): array
+    {
+        if (!preg_match_all('/(\d{1,2})[:.](\d{2})/', $teks, $cocok, PREG_SET_ORDER)) {
+            return ['09:00:00', $selesaiBawaan];
+        }
+
+        $mulai = sprintf('%02d:%02d:00', $cocok[0][1], $cocok[0][2]);
+        $selesai = isset($cocok[1])
+            ? sprintf('%02d:%02d:00', $cocok[1][1], $cocok[1][2])
+            : $mulai;
+
+        return [$mulai, $selesai];
+    }
+
+    private function tentukanStatus(Request $request, array $data): string
+    {
+        if ($request->input('action') === 'draft') {
+            return 'draft';
+        }
+
+        return $data['status_program'] ?? 'akan_datang';
+    }
+
+    // ------------------------------------------------------------------
+    // Detail program untuk modal (respons JSON)
+    // ------------------------------------------------------------------
+
+    private function detailProgram(ProgramPemberdayaan $program): array
+    {
+        return $this->detailIdentitas($program)
+            + $this->detailJadwal($program)
+            + $this->detailKuota($program)
+            + [
+                'status'   => $program->status_program,
+                'edit_url' => route(self::ROUTE_EDIT, $program->id_program),
+            ];
+    }
+
+    private function detailIdentitas(ProgramPemberdayaan $program): array
+    {
+        return [
+            'id'          => $program->id_program,
+            'kode'        => $program->kode_program,
+            'nama'        => $program->nama_program,
+            'jenis'       => $program->jenis_program,
+            'fasilitator' => $program->fasilitator,
+            'deskripsi'   => $program->deskripsi,
+            'syarat'      => $program->syarat_peserta ?? 'Tidak ada syarat khusus.',
+        ];
+    }
+
+    private function detailJadwal(ProgramPemberdayaan $program): array
+    {
+        $jamMulai = $this->formatJam($program->waktu_mulai, '09:00');
+        $jamSelesai = $this->formatJam($program->waktu_selesai, '12:00');
+
+        return [
+            'tanggal'         => $this->formatTanggal($program->tanggal_mulai),
+            'tanggal_selesai' => $this->formatTanggal($program->tanggal_selesai),
+            'waktu'           => "{$jamMulai}–{$jamSelesai} WIB",
+            'metode'          => ucfirst($program->metode_program),
+            'lokasi'          => $program->lokasi_program ?? $program->link_webinar ?? '-',
+            'link_webinar'    => $program->link_webinar,
+            'tenggat'         => $program->tenggat_pendaftaran
+                ? $this->formatTanggal($program->tenggat_pendaftaran, 'd F Y, H:i') . ' WIB'
+                : '-',
+        ];
+    }
+
+    private function detailKuota(ProgramPemberdayaan $program): array
+    {
+        return [
+            'kapasitas' => $program->kapasitas,
+            'diterima'  => $program->diterima,
+            'menunggu'  => $program->menunggu,
+            'sisa'      => $this->sisaTempat($program),
+        ];
+    }
+
+    private function sisaTempat(ProgramPemberdayaan $program): int
+    {
+        return max(0, $program->kapasitas - $program->diterima);
+    }
+
+    private function formatTanggal($nilai, string $format = 'd F Y'): string
+    {
+        return $nilai ? Carbon::parse($nilai)->translatedFormat($format) : '-';
+    }
+
+    private function formatJam($waktu, string $bawaan): string
+    {
+        return substr($waktu ?? $bawaan, 0, 5);
     }
 }
