@@ -10,7 +10,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 
@@ -18,13 +17,12 @@ class PendaftaranProgramController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | MENDAPATKAN PENGGUNA YANG SEDANG LOGIN
+    | AUTENTIKASI PENGGUNA
     |--------------------------------------------------------------------------
     */
 
     private function getPengguna()
     {
-        // Mengambil pengguna melalui autentikasi Laravel.
         $authUser = Auth::guard('web')->user();
 
         if ($authUser) {
@@ -41,33 +39,39 @@ class PendaftaranProgramController extends Controller
             }
         }
 
-        // Mendukung pengguna simulasi yang digunakan proyek AMANKAN.
-        if (session()->has('pengguna_simulasi')) {
-
-            $simulasi = session('pengguna_simulasi');
-
-            $query = Pengguna::query();
-
-            if (!empty($simulasi['id_pengguna'])) {
-                $query->where(
-                    'id_pengguna',
-                    $simulasi['id_pengguna']
-                );
-            } elseif (!empty($simulasi['email'])) {
-                $query->where(
-                    'email',
-                    $simulasi['email']
-                );
-            } else {
-                return null;
-            }
-
-            return $query->first();
-        }
-
-        return null;
+        return $this->getPenggunaSimulasi();
     }
 
+    private function getPenggunaSimulasi()
+    {
+        $simulasi = session('pengguna_simulasi');
+
+        if (!$simulasi || !is_array($simulasi)) {
+            return null;
+        }
+
+        $query = Pengguna::query();
+
+        if (!empty($simulasi['id_pengguna'])) {
+            $query->where(
+                'id_pengguna',
+                $simulasi['id_pengguna']
+            );
+        } elseif (!empty($simulasi['email'])) {
+            $query->where('email', $simulasi['email']);
+        } else {
+            return null;
+        }
+
+        return $query->first();
+    }
+
+    private function redirectLogin()
+    {
+        return redirect()
+            ->route('login')
+            ->with('error', 'Silakan login terlebih dahulu.');
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -81,7 +85,6 @@ class PendaftaranProgramController extends Controller
             return null;
         }
 
-        // Memberikan nilai default untuk kolom tambahan.
         $optionalFields = [
             'jenis_program',
             'metode_program',
@@ -102,9 +105,7 @@ class PendaftaranProgramController extends Controller
             }
         }
 
-        // Menentukan URL gambar program.
-        $gambar = $program->gambar_program
-            ?: $program->gambar;
+        $gambar = $program->gambar_program ?: $program->gambar;
 
         if ($gambar) {
             $program->gambar_url = filter_var(
@@ -120,48 +121,194 @@ class PendaftaranProgramController extends Controller
         return $program;
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | PEMERIKSAAN KELAYAKAN PENDAFTARAN
+    |--------------------------------------------------------------------------
+    */
+
+    private function getRegistrationError(
+        $program,
+        $idProgram,
+        $idPengguna
+    ) {
+        if (!$program) {
+            return 'Program tidak ditemukan.';
+        }
+
+        if (
+            isset($program->status_program) &&
+            !in_array($program->status_program, [
+                'akan_datang',
+                'berlangsung',
+            ])
+        ) {
+            return 'Program tidak tersedia untuk pendaftaran.';
+        }
+
+        if (
+            Carbon::parse($program->tanggal_selesai)
+                ->lt(Carbon::today())
+        ) {
+            return 'Program sudah selesai.';
+        }
+
+        if (
+            !empty($program->tenggat_pendaftaran) &&
+            Carbon::parse($program->tenggat_pendaftaran)
+                ->lt(Carbon::today())
+        ) {
+            return 'Pendaftaran program sudah ditutup.';
+        }
+
+        $sudahMendaftar = DB::table('pendaftaran_program')
+            ->where('id_program', $idProgram)
+            ->where('id_pengguna', $idPengguna)
+            ->where('status_pendaftaran', '!=', 'dibatalkan')
+            ->exists();
+
+        if ($sudahMendaftar) {
+            return 'Kamu sudah terdaftar pada program ini.';
+        }
+
+        $jumlahPeserta = DB::table('pendaftaran_program')
+            ->where('id_program', $idProgram)
+            ->whereIn('status_pendaftaran', [
+                'menunggu',
+                'diterima',
+            ])
+            ->count();
+
+        if ($jumlahPeserta >= (int) $program->kapasitas) {
+            return 'Kuota program sudah penuh.';
+        }
+
+        return null;
+    }
+
+    private function validateRegistrationColumns()
+    {
+        $requiredColumns = [
+            'alias_peserta',
+            'wilayah_domisili',
+            'motivasi',
+            'persetujuan_aturan',
+        ];
+
+        foreach ($requiredColumns as $column) {
+            if (!Schema::hasColumn('pendaftaran_program', $column)) {
+                throw ValidationException::withMessages([
+                    'database' =>
+                        "Kolom {$column} belum tersedia pada tabel pendaftaran_program. Jalankan migration terlebih dahulu.",
+                ]);
+            }
+        }
+    }
+
+    private function validateProgramForRegistration(
+        $program,
+        $idProgram,
+        $idPengguna
+    ) {
+        $error = $this->getRegistrationError(
+            $program,
+            $idProgram,
+            $idPengguna
+        );
+
+        if ($error) {
+            throw ValidationException::withMessages([
+                'id_program' => $error,
+            ]);
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | DATA PENDAFTARAN
+    |--------------------------------------------------------------------------
+    */
+
+    private function getParticipantCount($idProgram)
+    {
+        return DB::table('pendaftaran_program')
+            ->where('id_program', $idProgram)
+            ->whereIn('status_pendaftaran', [
+                'menunggu',
+                'diterima',
+            ])
+            ->count();
+    }
+
+    private function getRegistrationData(
+        Request $request,
+        $pengguna
+    ) {
+        $data = [
+            'id_program' => $request->id_program,
+            'id_pengguna' => $pengguna->id_pengguna,
+            'tanggal_daftar' => now(),
+            'status_pendaftaran' => 'menunggu',
+            'status_kehadiran' => 'belum',
+            'alias_peserta' => $request->alias_peserta,
+            'wilayah_domisili' => $request->wilayah_domisili,
+            'motivasi' => $request->motivasi,
+            'persetujuan_aturan' => 1,
+        ];
+
+        $filteredData = [];
+
+        foreach ($data as $column => $value) {
+            if (Schema::hasColumn('pendaftaran_program', $column)) {
+                $filteredData[$column] = $value;
+            }
+        }
+
+        if (Schema::hasColumn('pendaftaran_program', 'created_at')) {
+            $filteredData['created_at'] = now();
+        }
+
+        if (Schema::hasColumn('pendaftaran_program', 'updated_at')) {
+            $filteredData['updated_at'] = now();
+        }
+
+        return $filteredData;
+    }
 
     /*
     |--------------------------------------------------------------------------
     | 1. OVERVIEW PROGRAM PEMBERDAYAAN
     |--------------------------------------------------------------------------
     */
+
     public function index(Request $request)
     {
         $pengguna = $this->getPengguna();
 
         if (!$pengguna) {
-            return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
+            return $this->redirectLogin();
         }
 
         $idPengguna = $pengguna->id_pengguna;
 
-        /*
-        |--------------------------------------------------------------------------
-        | KATALOG PROGRAM
-        |--------------------------------------------------------------------------
-        */
-
+        // Mengambil katalog program dan menghitung peserta aktif.
         $query = DB::table('program_pemberdayaan')
-            ->select('program_pemberdayaan.*');
+            ->select('program_pemberdayaan.*')
+            ->selectSub(
+                DB::table('pendaftaran_program')
+                    ->selectRaw('COUNT(*)')
+                    ->whereColumn(
+                        'pendaftaran_program.id_program',
+                        'program_pemberdayaan.id_program'
+                    )
+                    ->whereIn(
+                        'pendaftaran_program.status_pendaftaran',
+                        ['menunggu', 'diterima']
+                    ),
+                'peserta_terdaftar_count'
+            );
 
-        // Menghitung peserta yang menunggu verifikasi dan sudah diterima.
-        $query->selectSub(
-            DB::table('pendaftaran_program')
-                ->selectRaw('COUNT(*)')
-                ->whereColumn(
-                    'pendaftaran_program.id_program',
-                    'program_pemberdayaan.id_program'
-                )
-                ->whereIn(
-                    'pendaftaran_program.status_pendaftaran',
-                    ['menunggu', 'diterima']
-                ),
-            'peserta_terdaftar_count'
-        );
-
-        // Filter pencarian nama program.
+        // Filter pencarian.
         if ($request->filled('q')) {
             $query->where(
                 'nama_program',
@@ -170,23 +317,16 @@ class PendaftaranProgramController extends Controller
             );
         }
 
-        // Filter kategori program.
+        // Filter kategori.
         if ($request->filled('kategori')) {
-            $query->where(
-                'jenis_program',
-                $request->kategori
-            );
+            $query->where('jenis_program', $request->kategori);
         }
 
-        // Filter metode program.
+        // Filter metode.
         if ($request->filled('metode')) {
-            $query->where(
-                'metode_program',
-                $request->metode
-            );
+            $query->where('metode_program', $request->metode);
         }
 
-        // Mengambil seluruh program untuk katalog.
         $programs = $query
             ->orderBy('tanggal_mulai', 'desc')
             ->get()
@@ -194,81 +334,34 @@ class PendaftaranProgramController extends Controller
                 return $this->prepareProgram($program);
             });
 
-        // Menghitung peserta yang menunggu verifikasi dan sudah diterima.
-        $query->selectSub(
-            DB::table('pendaftaran_program')
-                ->selectRaw('COUNT(*)')
-                ->whereColumn(
-                    'pendaftaran_program.id_program',
-                    'program_pemberdayaan.id_program'
-                )
-                ->whereIn(
-                    'pendaftaran_program.status_pendaftaran',
-                    ['menunggu', 'diterima']
-                ),
-            'peserta_terdaftar_count'
-        );
-
-        /*
-        |--------------------------------------------------------------------------
-        | KATEGORI PROGRAM
-        |--------------------------------------------------------------------------
-        */
-
-        if (Schema::hasColumn(
+        // Mengambil kategori program.
+        $categories = Schema::hasColumn(
             'program_pemberdayaan',
             'jenis_program'
-        )) {
-            $categories = DB::table('program_pemberdayaan')
+        )
+            ? DB::table('program_pemberdayaan')
                 ->whereNotNull('jenis_program')
                 ->distinct()
                 ->orderBy('jenis_program')
-                ->pluck('jenis_program');
-        } else {
-            $categories = collect();
-        }
+                ->pluck('jenis_program')
+            : collect();
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | PENDAFTARAN MILIK PENGGUNA
-        |--------------------------------------------------------------------------
-        */
-
+        // Mengambil pendaftaran milik pengguna.
         $pendaftaranSaya = PendaftaranProgram::with('program')
             ->where('id_pengguna', $idPengguna)
             ->orderByDesc('tanggal_daftar')
             ->get();
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | STATISTIK PENDAFTARAN
-        |--------------------------------------------------------------------------
-        */
-
-        $statDiterima = PendaftaranProgram::where(
-            'id_pengguna',
-            $idPengguna
-        )
+        // Menghitung statistik dari data pendaftaran yang sudah diambil.
+        $statDiterima = $pendaftaranSaya
             ->where('status_pendaftaran', 'diterima')
             ->count();
 
-        $statMenunggu = PendaftaranProgram::where(
-            'id_pengguna',
-            $idPengguna
-        )
+        $statMenunggu = $pendaftaranSaya
             ->where('status_pendaftaran', 'menunggu')
             ->count();
 
         $statProgramDiikuti = $statDiterima + $statMenunggu;
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | KIRIM DATA KE HALAMAN OVERVIEW
-        |--------------------------------------------------------------------------
-        */
 
         return view('user.PendaftaranProgram.index', compact(
             'pengguna',
@@ -292,11 +385,9 @@ class PendaftaranProgramController extends Controller
         $pengguna = $this->getPengguna();
 
         if (!$pengguna) {
-            return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
+            return $this->redirectLogin();
         }
 
-        // Mengambil program berdasarkan ID.
         $program = DB::table('program_pemberdayaan')
             ->where('id_program', $id_program)
             ->first();
@@ -309,127 +400,54 @@ class PendaftaranProgramController extends Controller
 
         $program = $this->prepareProgram($program);
 
-        // Memeriksa status program.
-        if (
-            isset($program->status_program) &&
-            !in_array($program->status_program, [
-                'akan_datang',
-                'berlangsung',
-            ])
-        ) {
+        $error = $this->getRegistrationError(
+            $program,
+            $id_program,
+            $pengguna->id_pengguna
+        );
+
+        if ($error) {
             return redirect()
                 ->route('pengguna.program.index')
-                ->with('error', 'Program tidak tersedia untuk pendaftaran.');
+                ->with('error', $error);
         }
 
-        // Memeriksa jadwal program.
-        if (
-            Carbon::parse($program->tanggal_selesai)
-                ->lt(Carbon::today())
-        ) {
-            return redirect()
-                ->route('pengguna.program.index')
-                ->with('error', 'Program sudah selesai.');
-        }
-
-        // Memeriksa pendaftaran yang masih aktif atau sudah diproses.
-        $sudahMendaftar = PendaftaranProgram::where(
-            'id_program',
-            $id_program
-        )
-            ->where('id_pengguna', $pengguna->id_pengguna)
-            ->where('status_pendaftaran', '!=', 'dibatalkan')
-            ->exists();
-
-        if ($sudahMendaftar) {
-            return redirect()
-                ->route('pengguna.program.index')
-                ->with('error', 'Kamu sudah terdaftar pada program ini.');
-        }
-
-        // Memeriksa kapasitas.
-        $jumlahPeserta = PendaftaranProgram::where(
-            'id_program',
-            $id_program
-        )
-            ->whereIn('status_pendaftaran', [
-                'menunggu',
-                'diterima',
-            ])
-            ->count();
-
-        if ($jumlahPeserta >= $program->kapasitas) {
-            return redirect()
-                ->route('pengguna.program.index')
-                ->with('error', 'Kuota program sudah penuh.');
-        }
-
-        // Memeriksa tenggat pendaftaran jika kolom tersedia.
-        if (
-            !empty($program->tenggat_pendaftaran) &&
-            Carbon::parse($program->tenggat_pendaftaran)
-                ->lt(Carbon::today())
-        ) {
-            return redirect()
-                ->route('pengguna.program.index')
-                ->with('error', 'Pendaftaran program sudah ditutup.');
-        }
-
-        return view('user.PendaftaranProgram.pendaftaran', compact(
-            'pengguna',
-            'program'
-        ));
+        return view(
+            'user.PendaftaranProgram.pendaftaran',
+            compact('pengguna', 'program')
+        );
     }
-
 
     /*
     |--------------------------------------------------------------------------
-    | 3. MENYIMPAN PENDAFTARAN PROGRAM
+    | 3. VALIDASI FORMULIR PENDAFTARAN
     |--------------------------------------------------------------------------
     */
 
-    public function store(Request $request)
+    private function validateRegistrationRequest(Request $request)
     {
-        $pengguna = $this->getPengguna();
-
-        if (!$pengguna) {
-            return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | VALIDASI INPUT
-        |--------------------------------------------------------------------------
-        */
-
-        $validator = Validator::make(
-            $request->all(),
+        return $request->validate(
             [
                 'id_program' => [
                     'required',
                     'integer',
                     'exists:program_pemberdayaan,id_program',
                 ],
-
                 'alias_peserta' => [
                     'required',
                     'string',
                     'max:100',
                 ],
-
                 'wilayah_domisili' => [
                     'required',
                     'string',
                     'max:150',
                 ],
-
                 'motivasi' => [
                     'required',
                     'string',
                     'max:1000',
                 ],
-
                 'persetujuan_aturan' => [
                     'required',
                     'accepted',
@@ -438,228 +456,66 @@ class PendaftaranProgramController extends Controller
             [
                 'id_program.required' =>
                     'Program harus dipilih.',
-
                 'alias_peserta.required' =>
                     'Nama peserta wajib diisi.',
-
                 'alias_peserta.max' =>
                     'Nama peserta maksimal 100 karakter.',
-
                 'wilayah_domisili.required' =>
                     'Wilayah domisili wajib diisi.',
-
                 'motivasi.required' =>
                     'Motivasi mengikuti program wajib diisi.',
-
                 'motivasi.max' =>
                     'Motivasi maksimal 1000 karakter.',
-
                 'persetujuan_aturan.accepted' =>
                     'Kamu harus menyetujui ketentuan program.',
             ]
         );
+    }
 
-        $validator->validate();
+    /*
+    |--------------------------------------------------------------------------
+    | 4. MENYIMPAN PENDAFTARAN PROGRAM
+    |--------------------------------------------------------------------------
+    */
 
+    public function store(Request $request)
+    {
+        $pengguna = $this->getPengguna();
 
-        /*
-        |--------------------------------------------------------------------------
-        | MEMASTIKAN KOLOM FORMULIR TERSEDIA
-        |--------------------------------------------------------------------------
-        */
-
-        $requiredColumns = [
-            'alias_peserta',
-            'wilayah_domisili',
-            'motivasi',
-            'persetujuan_aturan',
-        ];
-
-        foreach ($requiredColumns as $column) {
-
-            if (!Schema::hasColumn(
-                'pendaftaran_program',
-                $column
-            )) {
-
-                throw ValidationException::withMessages([
-                    'database' =>
-                        "Kolom {$column} belum tersedia pada tabel pendaftaran_program. Jalankan migration terlebih dahulu.",
-                ]);
-
-            }
+        if (!$pengguna) {
+            return $this->redirectLogin();
         }
 
+        $this->validateRegistrationRequest($request);
 
-        /*
-        |--------------------------------------------------------------------------
-        | TRANSAKSI PENDAFTARAN
-        |--------------------------------------------------------------------------
-        */
+        $this->validateRegistrationColumns();
 
         try {
-
-            DB::transaction(function () use (
-                $request,
-                $pengguna
-            ) {
-
+            DB::transaction(function () use ($request, $pengguna) {
                 $idProgram = $request->id_program;
 
-                // Mengunci data program agar kuota tidak terlampaui.
+                // Mengunci program selama proses pendaftaran.
                 $program = DB::table('program_pemberdayaan')
                     ->where('id_program', $idProgram)
                     ->lockForUpdate()
                     ->first();
 
-                if (!$program) {
-                    throw ValidationException::withMessages([
-                        'id_program' => 'Program tidak ditemukan.',
-                    ]);
-                }
-
-                // Memastikan program masih dapat didaftarkan.
-                if (
-                    isset($program->status_program) &&
-                    !in_array($program->status_program, [
-                        'akan_datang',
-                        'berlangsung',
-                    ])
-                ) {
-                    throw ValidationException::withMessages([
-                        'id_program' => 'Program tidak sedang dibuka.',
-                    ]);
-                }
-
-                // Memastikan jadwal belum berakhir.
-                if (
-                    Carbon::parse($program->tanggal_selesai)
-                        ->lt(Carbon::today())
-                ) {
-                    throw ValidationException::withMessages([
-                        'id_program' => 'Program sudah selesai.',
-                    ]);
-                }
-
-                // Memastikan tenggat belum berakhir.
-                if (
-                    Schema::hasColumn(
-                        'program_pemberdayaan',
-                        'tenggat_pendaftaran'
-                    ) &&
-                    !empty($program->tenggat_pendaftaran) &&
-                    Carbon::parse($program->tenggat_pendaftaran)
-                        ->lt(Carbon::today())
-                ) {
-                    throw ValidationException::withMessages([
-                        'id_program' => 'Pendaftaran program sudah ditutup.',
-                    ]);
-                }
-
-
-                // Memeriksa pendaftaran yang masih aktif atau sudah diproses.
-                $sudahMendaftar = DB::table('pendaftaran_program')
-                    ->where('id_program', $idProgram)
-                    ->where('id_pengguna', $pengguna->id_pengguna)
-                    ->where('status_pendaftaran', '!=', 'dibatalkan')
-                    ->exists();
-
-                if ($sudahMendaftar) {
-                    throw ValidationException::withMessages([
-                        'id_program' => 'Kamu masih memiliki pendaftaran aktif pada program ini.',
-                    ]);
-                }
-
-                // Menghitung peserta yang menunggu verifikasi dan sudah diterima.
-                $jumlahPeserta = DB::table('pendaftaran_program')
-                    ->where('id_program', $idProgram)
-                    ->whereIn('status_pendaftaran', [
-                        'menunggu',
-                        'diterima',
-                    ])
-                    ->count();
-
-                // Memastikan kuota masih tersedia.
-                if ($jumlahPeserta >= (int) $program->kapasitas) {
-                    throw ValidationException::withMessages([
-                        'id_program' => 'Maaf, kuota program sudah penuh.',
-                    ]);
-                }
-
-
-                /*
-                |--------------------------------------------------------------------------
-                | MENYIAPKAN DATA PENDAFTARAN
-                |--------------------------------------------------------------------------
-                */
-
-                $dataPendaftaran = [
-
-                    'id_program' => $idProgram,
-
-                    'id_pengguna' => $pengguna->id_pengguna,
-
-                    'tanggal_daftar' => now(),
-
-                    'status_pendaftaran' => 'menunggu',
-
-                    'status_kehadiran' => 'belum',
-
-                    'alias_peserta' => $request->alias_peserta,
-
-                    'wilayah_domisili' => $request->wilayah_domisili,
-
-                    'motivasi' => $request->motivasi,
-
-                    'persetujuan_aturan' => 1,
-
-                ];
-
-
-                // Hanya menyimpan kolom yang benar-benar tersedia.
-                $dataPendaftaran = array_filter(
-                    $dataPendaftaran,
-                    function ($value, $column) {
-
-                        return Schema::hasColumn(
-                            'pendaftaran_program',
-                            $column
-                        );
-
-                    },
-                    ARRAY_FILTER_USE_BOTH
+                // Memeriksa ulang seluruh ketentuan di dalam transaksi.
+                $this->validateProgramForRegistration(
+                    $program,
+                    $idProgram,
+                    $pengguna->id_pengguna
                 );
 
-
-                // Jika tabel menggunakan timestamps.
-                if (Schema::hasColumn(
-                    'pendaftaran_program',
-                    'created_at'
-                )) {
-                    $dataPendaftaran['created_at'] = now();
-                }
-
-                if (Schema::hasColumn(
-                    'pendaftaran_program',
-                    'updated_at'
-                )) {
-                    $dataPendaftaran['updated_at'] = now();
-                }
-
-
-                // Menyimpan data ke database.
-                DB::table('pendaftaran_program')->insert(
-                    $dataPendaftaran
+                // Menyiapkan dan menyimpan data pendaftaran.
+                $dataPendaftaran = $this->getRegistrationData(
+                    $request,
+                    $pengguna
                 );
 
+                DB::table('pendaftaran_program')
+                    ->insert($dataPendaftaran);
             }, 3);
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | BERHASIL
-            |--------------------------------------------------------------------------
-            */
 
             return redirect()
                 ->route('pengguna.program.index')
@@ -669,14 +525,11 @@ class PendaftaranProgramController extends Controller
                 );
 
         } catch (ValidationException $e) {
-
             throw $e;
 
         } catch (\Illuminate\Database\QueryException $e) {
-
             // Menangani kemungkinan pendaftaran ganda.
             if ($e->getCode() == 23000) {
-
                 return redirect()
                     ->back()
                     ->withInput()
@@ -687,14 +540,12 @@ class PendaftaranProgramController extends Controller
             }
 
             throw $e;
-
         }
-
     }
 
     /*
     |--------------------------------------------------------------------------
-    | 4. RIWAYAT PENDAFTARAN PENGGUNA
+    | 5. RIWAYAT PENDAFTARAN PENGGUNA
     |--------------------------------------------------------------------------
     */
 
@@ -703,41 +554,41 @@ class PendaftaranProgramController extends Controller
         $pengguna = $this->getPengguna();
 
         if (!$pengguna) {
-            return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
+            return $this->redirectLogin();
         }
 
-        // Mengambil seluruh riwayat pendaftaran milik pengguna.
+        $idPengguna = $pengguna->id_pengguna;
+
         $riwayatPendaftaran = PendaftaranProgram::with('program')
-            ->where('id_pengguna', $pengguna->id_pengguna)
+            ->where('id_pengguna', $idPengguna)
             ->orderByDesc('tanggal_daftar')
             ->paginate(10);
 
-        // Menghitung statistik berdasarkan status pendaftaran.
-        $totalPendaftaran = PendaftaranProgram::where(
+        // Mengambil jumlah pendaftaran berdasarkan status dalam satu query.
+        $statistik = PendaftaranProgram::where(
             'id_pengguna',
-            $pengguna->id_pengguna
-        )->count();
+            $idPengguna
+        )
+            ->selectRaw('COUNT(*) as total_pendaftaran')
+            ->selectRaw(
+                "SUM(CASE WHEN status_pendaftaran = 'menunggu' THEN 1 ELSE 0 END) as total_menunggu"
+            )
+            ->selectRaw(
+                "SUM(CASE WHEN status_pendaftaran = 'diterima' THEN 1 ELSE 0 END) as total_diterima"
+            )
+            ->selectRaw(
+                "SUM(CASE WHEN status_pendaftaran = 'ditolak' THEN 1 ELSE 0 END) as total_ditolak"
+            )
+            ->selectRaw(
+                "SUM(CASE WHEN status_pendaftaran = 'dibatalkan' THEN 1 ELSE 0 END) as total_dibatalkan"
+            )
+            ->first();
 
-        $totalMenunggu = PendaftaranProgram::where(
-            'id_pengguna',
-            $pengguna->id_pengguna
-        )->where('status_pendaftaran', 'menunggu')->count();
-
-        $totalDiterima = PendaftaranProgram::where(
-            'id_pengguna',
-            $pengguna->id_pengguna
-        )->where('status_pendaftaran', 'diterima')->count();
-
-        $totalDitolak = PendaftaranProgram::where(
-            'id_pengguna',
-            $pengguna->id_pengguna
-        )->where('status_pendaftaran', 'ditolak')->count();
-
-        $totalDibatalkan = PendaftaranProgram::where(
-            'id_pengguna',
-            $pengguna->id_pengguna
-        )->where('status_pendaftaran', 'dibatalkan')->count();
+        $totalPendaftaran = (int) $statistik->total_pendaftaran;
+        $totalMenunggu = (int) $statistik->total_menunggu;
+        $totalDiterima = (int) $statistik->total_diterima;
+        $totalDitolak = (int) $statistik->total_ditolak;
+        $totalDibatalkan = (int) $statistik->total_dibatalkan;
 
         return view('user.PendaftaranProgram.riwayat', compact(
             'pengguna',
@@ -751,57 +602,54 @@ class PendaftaranProgramController extends Controller
     }
 
     /*
-|--------------------------------------------------------------------------
-| 5. MEMBATALKAN PENDAFTARAN PENGGUNA
-|--------------------------------------------------------------------------
-*/
+    |--------------------------------------------------------------------------
+    | 6. MEMBATALKAN PENDAFTARAN PENGGUNA
+    |--------------------------------------------------------------------------
+    */
 
-public function batalkan($id_pendaftaran)
-{
-    $pengguna = $this->getPengguna();
+    public function batalkan($id_pendaftaran)
+    {
+        $pengguna = $this->getPengguna();
 
-    if (!$pengguna) {
-        return redirect()->route('login')
-            ->with('error', 'Silakan login terlebih dahulu.');
-    }
-
-    $berhasil = DB::transaction(function () use (
-        $id_pendaftaran,
-        $pengguna
-    ) {
-        // Mengambil pendaftaran milik pengguna yang sedang login.
-        $pendaftaran = PendaftaranProgram::where(
-            'id_pendaftaran',
-            $id_pendaftaran
-        )
-            ->where('id_pengguna', $pengguna->id_pengguna)
-            ->lockForUpdate()
-            ->firstOrFail();
-
-        // Hanya pendaftaran berstatus menunggu yang dapat dibatalkan.
-        if ($pendaftaran->status_pendaftaran !== 'menunggu') {
-            return false;
+        if (!$pengguna) {
+            return $this->redirectLogin();
         }
 
-        // Mengubah status tanpa menghapus data pendaftaran.
-        $pendaftaran->status_pendaftaran = 'dibatalkan';
-        $pendaftaran->save();
+        $berhasil = DB::transaction(function () use (
+            $id_pendaftaran,
+            $pengguna
+        ) {
+            // Mengambil pendaftaran milik pengguna yang sedang login.
+            $pendaftaran = PendaftaranProgram::where(
+                'id_pendaftaran',
+                $id_pendaftaran
+            )
+                ->where('id_pengguna', $pengguna->id_pengguna)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        return true;
-    });
+            // Hanya pendaftaran berstatus menunggu yang dapat dibatalkan.
+            if ($pendaftaran->status_pendaftaran !== 'menunggu') {
+                return false;
+            }
 
-    if (!$berhasil) {
+            $pendaftaran->status_pendaftaran = 'dibatalkan';
+            $pendaftaran->save();
+
+            return true;
+        });
+
+        if (!$berhasil) {
+            return redirect()
+                ->route('pengguna.program.riwayat')
+                ->with(
+                    'error',
+                    'Pendaftaran tidak dapat dibatalkan karena sudah diproses.'
+                );
+        }
+
         return redirect()
             ->route('pengguna.program.riwayat')
-            ->with(
-                'error',
-                'Pendaftaran tidak dapat dibatalkan karena sudah diproses.'
-            );
+            ->with('success', 'Pendaftaran berhasil dibatalkan.');
     }
-
-    return redirect()
-        ->route('pengguna.program.riwayat')
-        ->with('success', 'Pendaftaran berhasil dibatalkan.');
-}
-
 }
