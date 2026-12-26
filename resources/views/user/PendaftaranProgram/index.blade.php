@@ -75,7 +75,7 @@
             Program saya
         </a>
 
-        <a href="{{ url('/ulasan-program') }}"
+        <a href="{{ route('pengguna.ulasan.index') }}"
         class="overview-nav-link">
             Tulis ulasan
         </a>
@@ -415,7 +415,9 @@
 
             <a href="{{ route('pengguna.program.index') }}">Katalog program</a>
 
-            <a href="#ulasan">Ulasan program</a>
+            <a href="{{ route('pengguna.ulasan.index') }}">
+                Ulasan program
+            </a>
 
         </div>
 
