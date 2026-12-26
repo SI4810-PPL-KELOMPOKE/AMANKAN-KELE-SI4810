@@ -106,4 +106,14 @@ class Pengguna extends Authenticatable
             'id_pengguna'
         );
     }
+
+    // Relasi ke lamaran lowongan kerja
+    public function lamaranLowongan(): HasMany
+    {
+        return $this->hasMany(
+            PendaftaranLowongan::class,
+            'id_pengguna',
+            'id_pengguna'
+        );
+    }
 }
