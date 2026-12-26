@@ -1,0 +1,284 @@
+/* =========================================================
+   VERIFIKASI PESERTA - AMANKAN
+   ========================================================= */
+
+.verifikasi-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Header */
+.verifikasi-page .vp-page-title {
+    color: #342c38;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.verifikasi-page .vp-description {
+    color: #756c78;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Card */
+.verifikasi-page .vp-card {
+    background: #ffffff;
+    border: 1px solid #e7e0e7;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.verifikasi-page .vp-card-padding {
+    padding: 20px;
+}
+
+/* Statistik */
+.verifikasi-page .vp-stat-card {
+    background: #ffffff;
+    border: 1px solid #e7e0e7;
+    border-radius: 16px;
+    padding: 20px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.verifikasi-page .vp-stat-card:hover {
+    box-shadow: 0 5px 18px rgba(73, 54, 83, 0.06);
+    transform: translateY(-2px);
+}
+
+.verifikasi-page .vp-stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 12px;
+}
+
+/* Input dan select */
+.verifikasi-page .vp-input,
+.verifikasi-page .vp-select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 13px;
+    background: #ffffff;
+    border: 1px solid #e7e0e7;
+    border-radius: 10px;
+    color: #342c38;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.verifikasi-page .vp-input:focus,
+.verifikasi-page .vp-select:focus {
+    border-color: #493653;
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.08);
+}
+
+/* Tombol */
+.verifikasi-page .vp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.verifikasi-page .vp-button-primary {
+    color: #ffffff;
+    background: #493653;
+}
+
+.verifikasi-page .vp-button-primary:hover {
+    background: #342c38;
+}
+
+.verifikasi-page .vp-button-success {
+    color: #ffffff;
+    background: #456754;
+}
+
+.verifikasi-page .vp-button-success:hover {
+    background: #365441;
+}
+
+.verifikasi-page .vp-button-danger {
+    color: #b42332;
+    background: #ffffff;
+    border: 1px solid #f0cdd1;
+}
+
+.verifikasi-page .vp-button-danger:hover {
+    background: #fff4f4;
+}
+
+/* Tabel */
+.verifikasi-page .vp-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.verifikasi-page .vp-table thead th {
+    padding: 15px 16px;
+    background: #faf8f6;
+    border-bottom: 1px solid #e7e0e7;
+    color: #756c78;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.verifikasi-page .vp-table tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #eee9ee;
+    color: #342c38;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.verifikasi-page .vp-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.verifikasi-page .vp-table tbody tr:hover {
+    background: #faf8fc;
+}
+
+.verifikasi-page .vp-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Avatar */
+.verifikasi-page .vp-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0eaf3;
+    color: #493653;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Status */
+.verifikasi-page .vp-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.verifikasi-page .vp-status-menunggu {
+    color: #98601f;
+    background: #f8f0e2;
+}
+
+.verifikasi-page .vp-status-diterima {
+    color: #456754;
+    background: #edf3ef;
+}
+
+.verifikasi-page .vp-status-ditolak {
+    color: #b42332;
+    background: #fff0f0;
+}
+
+/* Checkbox */
+.verifikasi-page input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #493653;
+    cursor: pointer;
+}
+
+/* Aksi massal */
+.verifikasi-page .vp-bulk-action {
+    padding: 13px 20px;
+    background: #faf8f6;
+    border-bottom: 1px solid #e7e0e7;
+}
+
+/* Tombol detail */
+.verifikasi-page .vp-detail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid #e7e0e7;
+    border-radius: 9px;
+    color: #493653;
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.verifikasi-page .vp-detail-link:hover {
+    background: #f0eaf3;
+    border-color: #d8c9df;
+}
+
+/* Empty state */
+.verifikasi-page .vp-empty-state {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.verifikasi-page .vp-empty-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: #f0eaf3;
+    color: #493653;
+    font-size: 23px;
+}
+
+/* Pagination Laravel */
+.verifikasi-page nav[role="navigation"] {
+    font-size: 12px;
+}
+
+.verifikasi-page nav[role="navigation"] a,
+.verifikasi-page nav[role="navigation"] span {
+    border-radius: 8px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .verifikasi-page .vp-page-title {
+        font-size: 21px;
+    }
+
+    .verifikasi-page .vp-card-padding {
+        padding: 15px;
+    }
+
+    .verifikasi-page .vp-stat-card {
+        padding: 16px;
+    }
+
+    .verifikasi-page .vp-stat-value {
+        font-size: 23px;
+    }
+
+    .verifikasi-page .vp-bulk-action {
+        padding: 13px 15px;
+    }
+}
