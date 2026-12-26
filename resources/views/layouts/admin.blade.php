@@ -78,6 +78,23 @@
                 <span>Ringkasan</span>
             </a>
 
+            <!-- Lowongan Kerja -->
+            <div class="flex flex-col gap-0.5 mt-1">
+                <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.lowongan.*') ? 'bg-brand-purpleLight rounded-[10px] text-brand-purple font-semibold' : 'text-brand-muted' }}">
+                    <img src="{{ asset('assets/icons/briefcase-business.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.lowongan.*') ? '' : 'opacity-70' }}">
+                    <span>Lowongan kerja</span>
+                </div>
+                <a href="{{ route('admin.lowongan.index') }}" class="{{ request()->routeIs('admin.lowongan.index', 'admin.lowongan.create', 'admin.lowongan.show', 'admin.lowongan.edit', 'admin.lowongan.confirmDelete') ? 'font-semibold text-brand-purple' : 'text-brand-muted hover:text-brand-purple' }} pl-10 pr-2 py-1 rounded-[10px] text-[11px] transition-colors">
+                    Daftar lowongan
+                </a>
+                <a href="{{ route('admin.lowongan.kategori') }}" class="{{ request()->routeIs('admin.lowongan.kategori*') ? 'font-semibold text-brand-purple' : 'text-brand-muted hover:text-brand-purple' }} pl-10 pr-2 py-1 rounded-[10px] text-[11px] transition-colors">
+                    Kategori pekerjaan
+                </a>
+                <a href="{{ route('admin.lowongan.pelamar.semua') }}" class="{{ request()->routeIs('admin.lowongan.pelamar*') ? 'font-semibold text-brand-purple' : 'text-brand-muted hover:text-brand-purple' }} pl-10 pr-2 py-1 rounded-[10px] text-[11px] transition-colors">
+                    Pelamar &amp; seleksi
+                </a>
+            </div>
+
             <!-- Verifikasi Laporan -->
             <div class="flex flex-col gap-0.5">
                 <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.laporan.*', 'admin.pertanyaan.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
