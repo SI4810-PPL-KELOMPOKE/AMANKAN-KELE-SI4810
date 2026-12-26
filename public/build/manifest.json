@@ -21,6 +21,15 @@
     "src": "resources/css/dashboard-psikolog.css",
     "isEntry": true
   },
+  "resources/css/kehadiran.css": {
+    "file": "assets/kehadiran-DN-L92Qt.css",
+    "name": "kehadiran",
+    "names": [
+      "kehadiran.css"
+    ],
+    "src": "resources/css/kehadiran.css",
+    "isEntry": true
+  },
   "resources/css/komunitas.css": {
     "file": "assets/komunitas-Ba-aZ3KB.css",
     "name": "komunitas",
@@ -75,6 +84,15 @@
     "src": "resources/css/riwayat-pendaftaran.css",
     "isEntry": true
   },
+  "resources/css/verifikasi-peserta.css": {
+    "file": "assets/verifikasi-peserta-NEpsplIW.css",
+    "name": "verifikasi-peserta",
+    "names": [
+      "verifikasi-peserta.css"
+    ],
+    "src": "resources/css/verifikasi-peserta.css",
+    "isEntry": true
+  },
   "resources/css/welcome.css": {
     "file": "assets/welcome-ULuv51mz.css",
     "name": "welcome",
@@ -97,6 +115,15 @@
     "file": "assets/dashboard-psikolog-CYlR8MbG.js",
     "name": "dashboard-psikolog",
     "src": "resources/js/dashboard-psikolog.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/kehadiran.js": {
+    "file": "assets/kehadiran-CTS0IsCU.js",
+    "name": "kehadiran",
+    "src": "resources/js/kehadiran.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-DN1TCW_I.js"
@@ -151,6 +178,15 @@
     "file": "assets/riwayat-pendaftaran-C03InGYH.js",
     "name": "riwayat-pendaftaran",
     "src": "resources/js/riwayat-pendaftaran.js",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-DN1TCW_I.js"
+    ]
+  },
+  "resources/js/verifikasi-peserta.js": {
+    "file": "assets/verifikasi-peserta-2kLlG8PZ.js",
+    "name": "verifikasi-peserta",
+    "src": "resources/js/verifikasi-peserta.js",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-DN1TCW_I.js"
