@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             MateriPsikoedukasiSeeder::class,
             ArtikelEdukasiSeeder::class,
             DiarySeeder::class,
+            TargetPribadiSeeder::class,
         ]);
     }
 }

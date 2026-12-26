@@ -45,3 +45,6 @@ require __DIR__ . '/modules/artikel.php';
 
 // Modul Fitur Jurnal Pribadi Pengguna
 require __DIR__ . '/modules/jurnal.php';
+
+// Modul Fitur Target Pribadi Pengguna
+require __DIR__ . '/modules/target.php';

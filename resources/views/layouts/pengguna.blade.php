@@ -508,6 +508,24 @@
                 </div>
             </div>
 
+            <div class="sidebar-group">
+                <a href="{{ route('pengguna.target.index') }}"
+                   class="sidebar-link {{ request()->routeIs('pengguna.target.*') ? 'active' : '' }}">
+                    <img src="{{ asset('assets/icons/target.svg') }}" alt="">
+                    <span>Target pribadi</span>
+                </a>
+                <div class="sidebar-submenu">
+                    <a href="{{ route('pengguna.target.index') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.target.index', 'pengguna.target.edit') ? 'active' : '' }}">
+                        Daftar Target
+                    </a>
+                    <a href="{{ route('pengguna.target.create') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.target.create') ? 'active' : '' }}">
+                        Tambah Target
+                    </a>
+                </div>
+            </div>
+
             <a href="{{ url('/lowongan-kerja') }}"
                class="sidebar-link {{ request()->is('lowongan-kerja*') ? 'active' : '' }}">
                 <svg viewBox="0 0 24 24">
