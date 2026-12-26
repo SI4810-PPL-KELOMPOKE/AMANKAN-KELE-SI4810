@@ -49,7 +49,7 @@
             text-decoration: none;
         }
 
-        button, input, select {
+        button, input, select, textarea {
             font: inherit;
         }
 
@@ -527,12 +527,9 @@
                 </div>
             </div>
 
-            <a href="{{ url('/lowongan-kerja') }}"
-               class="sidebar-link {{ request()->is('lowongan-kerja*') ? 'active' : '' }}">
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="7" width="18" height="14" rx="2"/>
-                    <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
-                </svg>
+            <a href="{{ route('lowongan.index') }}"
+               class="sidebar-link {{ request()->routeIs('lowongan.*') ? 'active' : '' }}">
+                <img src="{{ asset('assets/icons/briefcase-business.svg') }}" alt="">
                 <span>Lowongan kerja</span>
             </a>
 

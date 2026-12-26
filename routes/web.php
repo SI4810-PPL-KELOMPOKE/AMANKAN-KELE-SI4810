@@ -51,3 +51,6 @@ require __DIR__ . '/modules/jurnal.php';
 
 // Modul Fitur Target Pribadi Pengguna
 require __DIR__ . '/modules/target.php';
+
+// Modul Fitur Pengelolaan Informasi Layanan Bantuan (ADM-03)
+require __DIR__ . '/modules/layanan-bantuan.php';
