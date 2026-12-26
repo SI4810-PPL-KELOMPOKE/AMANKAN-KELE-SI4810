@@ -42,8 +42,13 @@
     @vite([
         'resources/css/dashboard-admin.css',
         'resources/css/program.css',
+        'resources/css/verifikasi-peserta.css',
+        'resources/css/kehadiran.css',
+
         'resources/js/dashboard-admin.js',
         'resources/js/program.js',
+        'resources/js/verifikasi-peserta.js',
+        'resources/js/kehadiran.js',
     ])
     @stack('styles')
 
@@ -98,16 +103,27 @@
                 </a>
             </div>
 
+            
             <!-- Peserta -->
             <div class="flex flex-col gap-0.5 mt-1">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted">
-                    <img src="{{ asset('assets/icons/users.svg') }}" class="w-[18px] h-[18px] opacity-70">
+                <div class="flex items-center gap-2.5 h-[34px] px-3
+                    {{ request()->routeIs('admin.verifikasi-peserta.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
+                    <img src="{{ asset('assets/icons/users.svg') }}"
+                        class="w-[18px] h-[18px] {{ request()->routeIs('admin.verifikasi-peserta.*') ? '' : 'opacity-70' }}">
                     <span>Peserta</span>
                 </div>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar peserta</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Detail & keputusan</a>
-                <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Kehadiran</a>
+
+                <a href="{{ route('admin.verifikasi-peserta.index') }}"
+                class="{{ request()->routeIs('admin.verifikasi-peserta.index') || request()->routeIs('admin.verifikasi-peserta.show') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
+                    Daftar peserta
+                </a>
+
+                <a href="{{ route('admin.verifikasi-peserta.kehadiran') }}"
+                class="{{ request()->routeIs('admin.verifikasi-peserta.kehadiran') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
+                    Kehadiran
+                </a>
             </div>
+
 
             <div class="flex items-center gap-2.5 h-[34px] px-3 text-brand-muted hover:bg-brand-bg rounded-lg">
                 <img src="{{ asset('assets/icons/calendar-days.svg') }}" class="w-[18px] h-[18px] opacity-70">
