@@ -42,8 +42,17 @@ class ProgramPemberdayaan extends Model
     ];
 
     /**
-     * Relasi ke Pendaftaran Program
+     * Relasi ke data pendaftaran peserta.
      */
+    public function pendaftaran()
+    {
+        return $this->hasMany(
+            PendaftaranProgram::class,
+            'id_program',
+            'id_program'
+        );
+    }
+
     public function pendaftar()
     {
         return $this->hasMany(
@@ -54,7 +63,7 @@ class ProgramPemberdayaan extends Model
     }
 
     /**
-     * Jumlah peserta berstatus diterima
+     * Jumlah peserta berstatus diterima.
      */
     public function getPesertaDiterimaAttribute(): int
     {
@@ -62,13 +71,13 @@ class ProgramPemberdayaan extends Model
             return (int) $this->attributes['diterima_count'];
         }
 
-        return $this->pendaftar()
+        return $this->pendaftaran()
             ->where('status_pendaftaran', 'diterima')
             ->count();
     }
 
     /**
-     * Jumlah peserta berstatus menunggu
+     * Jumlah peserta berstatus menunggu.
      */
     public function getPesertaMenungguAttribute(): int
     {
@@ -76,24 +85,45 @@ class ProgramPemberdayaan extends Model
             return (int) $this->attributes['menunggu_count'];
         }
 
-        return $this->pendaftar()
+        return $this->pendaftaran()
             ->where('status_pendaftaran', 'menunggu')
             ->count();
     }
 
     /**
-     * Sisa tempat kuota
+     * Jumlah peserta yang menggunakan kuota.
      */
-    public function getSisaTempatAttribute(): int
+    public function getTotalPesertaTerdaftarAttribute(): int
     {
-        return max(0, $this->kapasitas - $this->peserta_diterima);
+        return $this->pendaftaran()
+            ->whereIn('status_pendaftaran', [
+                'menunggu',
+                'diterima',
+            ])
+            ->count();
     }
 
     /**
-     * Kode Program PG-00X
+     * Sisa kuota program.
+     */
+    public function getSisaTempatAttribute(): int
+    {
+        return max(
+            0,
+            $this->kapasitas - $this->total_peserta_terdaftar
+        );
+    }
+
+    /**
+     * Kode program PG-00X.
      */
     public function getKodeProgramAttribute(): string
     {
-        return 'PG-' . str_pad($this->id_program, 3, '0', STR_PAD_LEFT);
+        return 'PG-' . str_pad(
+            $this->id_program,
+            3,
+            '0',
+            STR_PAD_LEFT
+        );
     }
 }

@@ -31,6 +31,12 @@ export default defineConfig({
 
                 'resources/css/riwayat-pendaftaran.css',
                 'resources/js/riwayat-pendaftaran.js',
+
+                'resources/css/verifikasi-peserta.css',
+                'resources/js/verifikasi-peserta.js',
+
+                'resources/css/kehadiran.css',
+                'resources/js/kehadiran.js',
             ],
             refresh: true,
         }),

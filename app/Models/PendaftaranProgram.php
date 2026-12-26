@@ -15,10 +15,11 @@ class PendaftaranProgram extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'tanggal_daftar' => 'date',
+        'tanggal_daftar' => 'datetime',
         'persetujuan_aturan' => 'boolean',
     ];
 
+    // Relasi ke program pemberdayaan.
     public function program()
     {
         return $this->belongsTo(
@@ -28,21 +29,13 @@ class PendaftaranProgram extends Model
         );
     }
 
+    // Relasi ke pengguna yang mendaftar.
     public function pengguna()
     {
         return $this->belongsTo(
             Pengguna::class,
             'id_pengguna',
             'id_pengguna'
-        );
-    }
-
-    public function pendaftar()
-    {
-        return $this->hasMany(
-            PendaftaranProgram::class,
-            'id_program',
-            'id_program'
         );
     }
 }
