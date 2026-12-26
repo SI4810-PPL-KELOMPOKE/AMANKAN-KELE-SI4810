@@ -2,10 +2,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\VerifikasiPesertaController;
-
 use App\Http\Controllers\User\PendaftaranProgramController;
 use App\Http\Controllers\User\UlasanProgramController;
 
@@ -96,7 +94,6 @@ Route::prefix('admin')
         ])->name('verifikasi-peserta.kehadiran');
 
         // Verifikasi peserta secara massal
-        // Diletakkan sebelum route {id} agar tidak dianggap sebagai ID.
         Route::patch('/verifikasi-peserta/status-massal', [
             VerifikasiPesertaController::class,
             'updateStatusMassal'
