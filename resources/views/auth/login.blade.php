@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    @include('partials.pwa-head')
     <meta name="description" content="Masuk ke ruang AMANKAN untuk melanjutkan langkah dan mengelola layanan pendampingan serta pemberdayaan perempuan.">
     <title>Masuk Akun — AMANKAN</title>
 
@@ -339,6 +340,7 @@
     </div>
 
 
+    @include('partials.pwa-register')
 </body>
 
 </html>

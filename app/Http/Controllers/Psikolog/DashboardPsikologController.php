@@ -9,6 +9,7 @@ use App\Models\PermintaanKonsultasi;
 use App\Models\CatatanKonsultasi;
 use App\Models\MateriPsikoedukasi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
 class DashboardPsikologController extends Controller
@@ -17,15 +18,21 @@ class DashboardPsikologController extends Controller
     {
         Carbon::setLocale('id');
 
-        // Mengambil profil psikolog dari session/auth atau default database
-        $psikolog = Psikolog::find(1) ?? Psikolog::first();
+        // Mengambil profil psikolog yang sedang login (guard psikolog atau simulasi)
+        $psikolog = Auth::guard('psikolog')->user();
+
+        if (!$psikolog && session()->has('psikolog_simulasi')) {
+            $sim = session('psikolog_simulasi');
+            $psikolog = new Psikolog([
+                'nama_psikolog' => $sim['nama_psikolog'] ?? 'Dina Prameswari, M.Psi.',
+                'email' => $sim['email'] ?? 'dina.prameswari@amankankele.com',
+                'spesialisasi' => $sim['spesialisasi'] ?? 'Klinis Dewasa & Relasi',
+            ]);
+            $psikolog->id_psikolog = $sim['id_psikolog'] ?? 1;
+        }
 
         if (!$psikolog) {
-            $psikolog = new Psikolog();
-            $psikolog->id_psikolog = 1;
-            $psikolog->nama_psikolog = 'Dina Prameswari, M.Psi.';
-            $psikolog->email = 'dina.prameswari@amankankele.com';
-            $psikolog->spesialisasi = 'Klinis Dewasa & Relasi';
+            return redirect()->route('login');
         }
 
         $idPsikolog = $psikolog->id_psikolog;

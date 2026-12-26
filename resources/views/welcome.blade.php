@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#fbf7f4">
+    @include('partials.pwa-head')
 
     <meta
         name="description"
@@ -1225,5 +1224,6 @@
         ↑
     </button>
 
+    @include('partials.pwa-register')
 </body>
 </html>

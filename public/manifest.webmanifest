@@ -1,8 +1,8 @@
 {
-    "name": "AMANKAN - Ruang Aman & Pelaporan Kekerasan",
+    "name": "AMANKAN - Ruang Aman & Pendampingan Perempuan",
     "short_name": "AMANKAN",
-    "description": "Aplikasi pelaporan kekerasan aman, anonim, dan pendampingan terpadu.",
-    "start_url": "/laporan",
+    "description": "Ruang aman digital untuk pelaporan kekerasan, pendampingan psikologis, komunitas, dan pemberdayaan perempuan.",
+    "start_url": "/",
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait-primary",
@@ -11,10 +11,22 @@
     "lang": "id",
     "icons": [
         {
+            "src": "/assets/icons/pwa-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/icons/pwa-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
             "src": "/assets/icons/lambang.svg",
             "sizes": "any",
             "type": "image/svg+xml",
-            "purpose": "any maskable"
+            "purpose": "any"
         }
     ]
 }
