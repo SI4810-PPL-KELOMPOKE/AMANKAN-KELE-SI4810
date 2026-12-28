@@ -36,14 +36,6 @@
         </a>
     </div>
 
-    <!-- Banner Privasi -->
-    <div class="target-notice">
-        <div class="target-notice-body">
-            <strong>Hanya untukmu</strong>
-            <p>Nama target, tenggat, dan progres tidak terlihat oleh admin, psikolog, atau komunitas.</p>
-        </div>
-    </div>
-
     <!-- Form Tambah Target -->
     <form id="formTargetDiri" method="POST" action="{{ route('pengguna.target.store') }}" style="display: flex; flex-direction: column; gap: 22px;" novalidate>
         @csrf

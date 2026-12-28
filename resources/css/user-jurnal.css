@@ -109,17 +109,6 @@
     opacity: 1;
 }
 
-/* Banner Privasi ("Hanya untukmu" / "Pengingat privasi" / "Notifikasi pribadi") */
-.jurnal-notice {
-    background: var(--uj-green-light);
-    border-radius: 12px;
-    padding: 18px;
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    width: 100%;
-}
-
 .jurnal-notice-icon {
     width: 21px;
     height: 21px;

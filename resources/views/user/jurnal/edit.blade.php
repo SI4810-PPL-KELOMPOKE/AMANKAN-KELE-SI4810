@@ -33,15 +33,6 @@
         </p>
     </div>
 
-    <!-- Banner Privasi -->
-    <div class="jurnal-notice">
-        <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="jurnal-notice-icon">
-        <div class="jurnal-notice-body">
-            <strong>Hanya untukmu</strong>
-            <p>Jurnal dan target adalah ruang pribadi pengguna. Isinya tidak ditampilkan kepada admin, psikolog, atau anggota komunitas.</p>
-        </div>
-    </div>
-
     <!-- Form Edit & Status Penyuntingan (2 Kolom) -->
     <div class="jurnal-split">
 

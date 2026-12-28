@@ -68,10 +68,6 @@
                class="inline-flex items-center gap-2 bg-brand-purple text-white text-[13px] font-semibold px-4 py-2.5 rounded-[10px] hover:opacity-90 transition-opacity">
                 + Tambah komunitas
             </a>
-            <button type="button" id="btnExportKomunitas"
-                    class="inline-flex items-center gap-2 bg-brand-purple text-white text-[13px] font-semibold px-4 py-2.5 rounded-[10px] hover:opacity-90 transition-opacity">
-                Ekspor ringkasan agregat
-            </button>
         </div>
 
         <!-- Search dan filter -->

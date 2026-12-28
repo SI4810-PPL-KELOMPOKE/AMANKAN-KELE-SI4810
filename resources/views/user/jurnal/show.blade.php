@@ -46,15 +46,6 @@
         </div>
     @endif
 
-    <!-- Banner Privasi -->
-    <div class="jurnal-notice">
-        <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="jurnal-notice-icon">
-        <div class="jurnal-notice-body">
-            <strong>Hanya untukmu</strong>
-            <p>Jurnal dan target adalah ruang pribadi pengguna. Isinya tidak ditampilkan kepada admin, psikolog, atau anggota komunitas.</p>
-        </div>
-    </div>
-
     <!-- Konten Detail & Sidebar Info (2 Kolom) -->
     <div class="jurnal-split">
 
@@ -127,10 +118,8 @@
             </section>
 
             <div class="jurnal-notice">
-                <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="jurnal-notice-icon">
                 <div class="jurnal-notice-body">
-                    <strong>Notifikasi pribadi</strong>
-                    <p>Tidak ada cuplikan jurnal yang dikirim melalui notifikasi. Isi catatan tetap ditampilkan hanya di ruang pribadimu.</p>
+                   
                 </div>
             </div>
         </div>

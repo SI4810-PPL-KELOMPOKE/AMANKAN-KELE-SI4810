@@ -39,15 +39,6 @@
         </div>
     @endif
 
-    <!-- Banner Privasi: Hanya untukmu -->
-    <div class="jurnal-notice">
-        <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="jurnal-notice-icon">
-        <div class="jurnal-notice-body">
-            <strong>Hanya untukmu</strong>
-            <p>Jurnal dan target adalah ruang pribadi pengguna. Isinya tidak ditampilkan kepada admin, psikolog, atau anggota komunitas.</p>
-        </div>
-    </div>
-
     <!-- Panel Cari Jurnal Pribadi -->
     <section class="jurnal-panel" aria-labelledby="headingCariJurnal">
         <h2 id="headingCariJurnal" class="jurnal-panel-heading">Cari jurnal pribadi</h2>
@@ -96,7 +87,6 @@
 
         <div class="jurnal-filter-actions">
             <button id="btnCariJurnal" type="button" class="btn-jurnal-primary">Cari jurnal</button>
-            <button id="btnResetJurnalTop" type="button" class="btn-jurnal-outline">Atur ulang</button>
             <a href="{{ route('pengguna.jurnal.create') }}" class="btn-jurnal-outline">+ Tambah jurnal</a>
             <span id="jurnalCountBadge" class="jurnal-pill purple">{{ $jurnalList->count() }} catatan pribadi</span>
         </div>
@@ -197,23 +187,7 @@
         </div>
 
         <div class="jurnal-side-col">
-            <section class="jurnal-panel" aria-labelledby="headingMulaiKalimat">
-                <h2 id="headingMulaiKalimat" class="jurnal-panel-heading">Mulai dari satu kalimat</h2>
-                <div class="jurnal-prompt-block">
-                    <strong>Apa satu hal yang kamu butuhkan hari ini?</strong>
-                    <p>Tidak ada panjang tulisan yang harus dicapai. Perasaan bersifat opsional dan bisa kamu ubah.</p>
-                </div>
-                <div>
-                    <a href="{{ route('pengguna.jurnal.create') }}" class="btn-jurnal-primary">Tulis jurnal baru</a>
-                </div>
-            </section>
-
-            <div class="jurnal-notice">
-                <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="jurnal-notice-icon">
-                <div class="jurnal-notice-body">
-                    <strong>Pengingat privasi</strong>
-                    <p>Isi jurnal tidak muncul dalam notifikasi. Admin dan psikolog tidak mendapat akses ke catatan pribadimu.</p>
-                </div>
+        <div class="jurnal-notice">
             </div>
         </div>
     </div>

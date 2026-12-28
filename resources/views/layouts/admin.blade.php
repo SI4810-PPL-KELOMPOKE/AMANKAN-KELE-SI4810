@@ -56,9 +56,9 @@
 <body class="bg-brand-bg font-sans text-brand-dark antialiased min-h-screen flex">
 
     <!-- Sidebar Admin -->
-    <aside class="w-[244px] bg-white border-r border-brand-border flex flex-col gap-6 p-5 py-7 shrink-0 min-h-screen sticky top-0 self-start">
+    <aside class="w-[244px] h-screen bg-white border-r border-brand-border flex flex-col gap-6 p-5 py-7 shrink-0 sticky top-0 self-start overflow-y-auto">
         <!-- Logo AMANKAN -->
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5">
+        <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0">
             <div class="w-[34px] h-[38px] shrink-0">
                 <img src="{{ asset('assets/icons/lambang.svg') }}" alt="Lambang AMANKAN" class="w-full h-full object-contain">
             </div>
@@ -66,13 +66,13 @@
         </a>
 
         <!-- Peran -->
-        <div class="flex flex-col gap-1 leading-tight">
+        <div class="flex flex-col gap-1 leading-tight shrink-0">
             <span class="text-[11px] font-normal text-brand-muted tracking-wider">RUANG ADMIN</span>
             <span class="text-[13px] font-semibold text-brand-dark">Pengelola AMANKAN</span>
         </div>
 
         <!-- Menu Utama -->
-        <nav class="flex flex-col gap-1.5 flex-1 text-[13px]">
+        <nav class="flex flex-col gap-1.5 shrink-0 text-[13px]">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 h-[34px] px-3 rounded-lg text-brand-muted hover:bg-brand-bg hover:text-brand-dark transition-colors">
                 <img src="{{ asset('assets/icons/layout-dashboard.svg') }}" class="w-[18px] h-[18px] opacity-70">
                 <span>Ringkasan</span>
@@ -200,7 +200,7 @@
         </nav>
 
         <!-- Pengingat Privasi -->
-        <div class="bg-brand-greenLight p-4 rounded-[12px] flex flex-col gap-2 mt-auto">
+        <div class="bg-brand-greenLight p-4 rounded-[12px] flex flex-col gap-2 mt-auto shrink-0">
             <div class="w-5 h-5 shrink-0">
                 <img src="{{ asset('assets/icons/perlindungan-privasi.svg') }}" class="w-full h-full object-contain">
             </div>
@@ -208,7 +208,7 @@
             <p class="text-[12px] font-normal text-brand-muted leading-relaxed">Bagikan hanya yang kamu rasa nyaman.</p>
         </div>
 
-        <form action="{{ route('admin.logout') }}" method="POST" class="inline pt-1">
+        <form action="{{ route('admin.logout') }}" method="POST" class="inline pt-1 shrink-0">
             @csrf
             <button type="submit" class="text-[13px] text-brand-dark hover:text-brand-purple transition-colors cursor-pointer bg-transparent border-0 p-0 font-normal">
                 Keluar cepat ↗
@@ -223,7 +223,7 @@
             <p class="text-[13px] text-brand-muted">Langkah kecil, dukungan berarti.</p>
 
             <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-[11px] font-semibold">Data contoh</span>
+        
 
                 <button class="w-5 h-5 flex items-center justify-center text-brand-muted hover:text-brand-dark">
                     <img src="{{ asset('assets/icons/notifikasi.svg') }}" class="w-4 h-4 object-contain">

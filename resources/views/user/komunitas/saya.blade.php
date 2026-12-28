@@ -50,15 +50,6 @@
         </div>
     @endif
 
-    <!-- Pemberitahuan Pembaruan Keanggotaan -->
-    <div class="saya-notice">
-        <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="saya-notice-icon">
-        <div class="saya-notice-body">
-            <strong>Ada pembaruan keanggotaan di akunmu</strong>
-            <p>Buka detail untuk melihat perkembangan. Notifikasi tidak mencantumkan cerita, identitas lengkap, atau kontak anggota.</p>
-        </div>
-    </div>
-
     <!-- Toolbar Tab Status & Tombol Jelajahi -->
     <div class="saya-toolbar">
         <div class="saya-tabs" role="tablist" aria-label="Filter status keanggotaan">

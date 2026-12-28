@@ -44,15 +44,6 @@
         </div>
     @endif
 
-    <!-- Banner Privasi: Hanya untukmu -->
-    <div class="target-notice">
-        <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="target-notice-icon">
-        <div class="target-notice-body">
-            <strong>Hanya untukmu</strong>
-            <p>Jurnal dan target adalah ruang pribadi pengguna. Isinya tidak ditampilkan kepada admin, psikolog, atau anggota komunitas.</p>
-        </div>
-    </div>
-
     <!-- Konten Utama (Tanpa kolom tambah dan edit inline) -->
     <div class="target-split">
 
@@ -234,13 +225,7 @@
                 </div>
             </section>
 
-            <div class="target-notice">
-                <img src="{{ asset('assets/icons/shield-check.svg') }}" alt="" class="target-notice-icon">
-                <div class="target-notice-body">
-                    <strong>Hanya untukmu</strong>
-                    <p>Nama target, tenggat, dan progres tidak ditampilkan kepada admin, psikolog, atau komunitas. Tidak ada isi target pada notifikasi.</p>
-                </div>
-            </div>
+       
         </div>
 
     </div>
