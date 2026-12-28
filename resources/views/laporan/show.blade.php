@@ -1,4 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.pengguna')
+
+@push('styles')
+    @include('laporan._styles')
+@endpush
 
 @php
     $formattedId = 'AMK-' . date('Y') . '-' . str_pad($laporan->id_laporan, 4, '0', STR_PAD_LEFT);
@@ -17,6 +21,7 @@
 @section('title', 'Detail Isi Laporan ' . $formattedId . ' - AMANKAN')
 
 @section('content')
+<div class="laporan-shell">
 
 <!-- BREADCRUMB -->
 <div class="flex items-center gap-2 text-xs text-amk-light mb-3 flex-wrap">
@@ -284,4 +289,9 @@
 
 </div>
 
+</div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/laporan.js') }}"></script>
+@endpush

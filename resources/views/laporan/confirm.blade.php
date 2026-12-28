@@ -1,4 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.pengguna')
+
+@push('styles')
+    @include('laporan._styles')
+@endpush
 
 @php
     // Data dari session setelah laporan berhasil disimpan
@@ -28,6 +32,7 @@
 @section('title', $sudahTerkirim ? 'Laporan Terkirim - AMANKAN' : 'Konfirmasi Laporan - AMANKAN')
 
 @section('content')
+<div class="laporan-shell">
 
 <!-- BREADCRUMB -->
 <div class="flex items-center gap-2 text-xs text-amk-light mb-3">
@@ -384,4 +389,9 @@
 </script>
 @endif
 
+</div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/laporan.js') }}"></script>
+@endpush

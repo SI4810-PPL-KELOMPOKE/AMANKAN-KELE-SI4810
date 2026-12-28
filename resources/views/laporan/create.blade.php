@@ -1,6 +1,10 @@
-@extends('layouts.app')
+@extends('layouts.pengguna')
 
 @section('title', 'Ceritakan dengan caramu - Formulir Laporan Baru')
+
+@push('styles')
+    @include('laporan._styles')
+@endpush
 
 @php
     // kelas Tailwind yang dipakai berulang di halaman ini
@@ -12,6 +16,7 @@
 @endphp
 
 @section('content')
+<div class="laporan-shell">
 
 <!-- BREADCRUMB -->
 <div class="flex items-center gap-2 text-xs text-amk-light mb-3">
@@ -438,4 +443,9 @@
     </div>
 </div>
 
+</div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/laporan.js') }}"></script>
+@endpush

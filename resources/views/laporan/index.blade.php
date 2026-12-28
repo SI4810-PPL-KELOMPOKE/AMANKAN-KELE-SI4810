@@ -1,12 +1,17 @@
-@extends('layouts.app')
+@extends('layouts.pengguna')
 
-@section('title', 'Laporan Saya - AMANKAN')
+@section('title', 'Laporan Saya')
+
+@push('styles')
+    @include('laporan._styles')
+@endpush
 
 @php
     $btnAction = 'inline-flex items-center px-3 py-[5px] text-xs font-semibold text-amk-primary bg-white border border-amk-input rounded-md transition hover:bg-[#f7eef9] hover:border-amk-primary';
 @endphp
 
 @section('content')
+<div class="laporan-shell">
 
 <!-- BREADCRUMB -->
 <div class="flex items-center gap-2 text-xs text-amk-light mb-3">
@@ -271,4 +276,9 @@
     </div>
 </div>
 
+</div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/laporan.js') }}"></script>
+@endpush
