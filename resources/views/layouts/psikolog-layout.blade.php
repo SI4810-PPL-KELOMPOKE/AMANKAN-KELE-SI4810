@@ -187,10 +187,6 @@
             </div>
 
             <div class="flex items-center gap-[16px]">
-                <span class="bg-brand-purpleLight text-brand-purple text-[11px] font-semibold px-3 py-1 rounded-full hidden sm:inline-flex">
-                    Data contoh
-                </span>
-
                 <!-- Notifikasi Bell -->
                 <button type="button" aria-label="Notifikasi" class="text-brand-dark hover:opacity-80 transition-opacity">
                     <img src="{{ asset('assets/icons/bell.svg') }}" alt="Notifikasi" class="w-[20px] h-[20px]">
