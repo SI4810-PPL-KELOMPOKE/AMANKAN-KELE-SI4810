@@ -1,12 +1,9 @@
-
 @extends('layouts.pengguna')
 
 @section('title', 'Lowongan Pekerjaan')
 
 @push('styles')
 <style>
-    /* PENGANTAR */
-
     .job-intro {
         margin-bottom: 25px;
     }
@@ -33,7 +30,28 @@
         margin: 0;
     }
 
-    /* INFORMASI KEAMANAN */
+    .job-alert {
+        padding: 13px 16px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .job-alert-success {
+        background: var(--green-light);
+        border: 1px solid #d2e2d6;
+        color: var(--green);
+    }
+
+    .job-alert-error {
+        background: #fdf0f1;
+        border: 1px solid #f2c6cb;
+        color: #8f2d38;
+    }
 
     .job-notice {
         display: flex;
@@ -45,17 +63,11 @@
         margin-bottom: 25px;
     }
 
-    .job-notice svg {
+    .job-notice img {
         width: 21px;
         height: 21px;
         flex-shrink: 0;
-        stroke: var(--purple);
-        fill: none;
-        stroke-width: 1.4;
-    }
-
-    .job-notice-content {
-        min-width: 0;
+        margin-top: 1px;
     }
 
     .job-notice-content strong {
@@ -72,8 +84,6 @@
         margin: 0;
         color: var(--muted);
     }
-
-    /* FILTER */
 
     .job-filter {
         display: grid;
@@ -111,13 +121,11 @@
         padding: 0 13px;
     }
 
-    .filter-search svg {
+    .filter-search img {
         width: 15px;
         height: 15px;
         flex-shrink: 0;
-        fill: none;
-        stroke: var(--muted);
-        stroke-width: 1.6;
+        opacity: .7;
     }
 
     .filter-search input {
@@ -143,8 +151,6 @@
         cursor: pointer;
     }
 
-    /* GRID LOWONGAN */
-
     .job-layout {
         display: grid;
         grid-template-columns: minmax(0, 740px) minmax(280px, 360px);
@@ -158,8 +164,6 @@
         flex-direction: column;
         gap: 18px;
     }
-
-    /* KARTU LOWONGAN */
 
     .job-card {
         width: 100%;
@@ -199,14 +203,9 @@
         flex-shrink: 0;
     }
 
-    .company-icon svg {
-        width: 23px;
-        height: 23px;
-        fill: none;
-        stroke: var(--muted);
-        stroke-width: 1.35;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+    .company-icon img {
+        width: 22px;
+        height: 22px;
     }
 
     .job-heading {
@@ -284,8 +283,6 @@
         background: var(--purple-light);
     }
 
-    /* SIDEBAR KANAN */
-
     .job-right {
         display: flex;
         flex-direction: column;
@@ -294,11 +291,20 @@
     }
 
     .side-panel {
+        display: block;
         background: #fff;
         border: 1px solid var(--border);
         border-radius: 19px;
         padding: 21px;
         box-shadow: 0 7px 23px rgba(73, 54, 83, .035);
+    }
+
+    .side-panel-clickable {
+        transition: border-color .15s ease;
+    }
+
+    .side-panel-clickable:hover {
+        border-color: #d3c2db;
     }
 
     .side-panel h2 {
@@ -346,8 +352,6 @@
         margin: 0;
     }
 
-    /* PANDUAN */
-
     .tip-item {
         padding: 15px 0;
         border-bottom: 1px solid var(--border);
@@ -377,8 +381,6 @@
         margin: 0;
     }
 
-    /* EMPTY STATE */
-
     .job-empty {
         display: none;
         background: #fff;
@@ -400,8 +402,6 @@
         margin: 0;
         line-height: 1.6;
     }
-
-    /* RESPONSIVE */
 
     @media (max-width: 1100px) {
         .job-layout {
@@ -454,407 +454,207 @@
 </style>
 @endpush
 
-
 @section('content')
 
-<!-- PENGANTAR HALAMAN -->
 <section class="job-intro">
-
     <div class="breadcrumb">
         Pemberdayaan / Lowongan kerja
     </div>
-
-    <h1 class="job-page-title">
-        Peluang untuk langkah berikutnya.
-    </h1>
-
+    <h1 class="job-page-title">Peluang untuk langkah berikutnya.</h1>
     <p class="job-page-subtitle">
         Jelajahi pekerjaan sesuai kemampuan, wilayah, dan waktu yang tersedia.
     </p>
-
 </section>
 
+@if(session('success'))
+    <div class="job-alert job-alert-success">
+        <span>{{ session('success') }}</span>
+        <button type="button" onclick="this.parentElement.remove()" style="background:none;border:0;cursor:pointer;color:inherit;">✕</button>
+    </div>
+@endif
 
-<!-- INFORMASI KEAMANAN -->
+@if(session('error'))
+    <div class="job-alert job-alert-error">
+        <span>{{ session('error') }}</span>
+        <button type="button" onclick="this.parentElement.remove()" style="background:none;border:0;cursor:pointer;color:inherit;">✕</button>
+    </div>
+@endif
+
 <section class="job-notice">
-
-    <svg viewBox="0 0 24 24">
-        <rect x="3" y="7" width="18" height="14" rx="2"/>
-        <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
-    </svg>
-
+    <img src="{{ asset('assets/icons/briefcase-business.svg') }}" alt="">
     <div class="job-notice-content">
-
-        <strong>
-            Peluang kerja tanpa biaya pendaftaran
-        </strong>
-
+        <strong>Peluang kerja tanpa biaya pendaftaran</strong>
         <p>
             Jangan mengirim uang, PIN, atau kata sandi untuk proses rekrutmen.
             Seluruh lowongan di tampilan ini adalah data contoh, bukan penawaran kerja nyata.
         </p>
-
     </div>
-
 </section>
 
-
-<!-- FILTER -->
 <section class="job-filter">
-
     <div class="filter-group">
-
-        <label for="searchJob">
-            Posisi atau kata kunci
-        </label>
-
+        <label for="searchJob">Posisi atau kata kunci</label>
         <div class="filter-search">
-
-            <svg viewBox="0 0 24 24">
-                <circle cx="10.8" cy="10.8" r="6.3"/>
-                <path d="m16 16 4 4"/>
-            </svg>
-
-            <input
-                type="text"
-                id="searchJob"
-                placeholder="Apa yang ingin kamu kerjakan?"
-            >
-
+            <img src="{{ asset('assets/icons/search.svg') }}" alt="">
+            <input type="text" id="searchJob" placeholder="Apa yang ingin kamu kerjakan?">
         </div>
-
     </div>
 
-
     <div class="filter-group">
-
-        <label for="filterLocation">
-            Lokasi
-        </label>
-
+        <label for="filterLocation">Lokasi</label>
         <select class="filter-select" id="filterLocation">
-
             <option value="">Semua wilayah</option>
-            <option value="kota bandung">Kota Bandung</option>
-            <option value="jarak jauh">Jarak jauh</option>
-            <option value="kabupaten bandung">Kabupaten Bandung</option>
-
+            @foreach($lokasiOptions as $lok)
+                <option value="{{ strtolower($lok) }}">{{ $lok }}</option>
+            @endforeach
         </select>
-
     </div>
-
 
     <div class="filter-group">
-
-        <label for="filterType">
-            Jenis pekerjaan
-        </label>
-
+        <label for="filterType">Jenis pekerjaan</label>
         <select class="filter-select" id="filterType">
-
             <option value="">Semua jenis</option>
-            <option value="penuh waktu">Penuh waktu</option>
-            <option value="paruh waktu">Paruh waktu</option>
-            <option value="kontrak">Kontrak</option>
-
+            @foreach($jenisOptions as $jns)
+                <option value="{{ strtolower($jns) }}">{{ $jns }}</option>
+            @endforeach
         </select>
-
     </div>
-
 </section>
 
-
-<!-- KONTEN UTAMA -->
 <div class="job-layout">
-
-    <!-- DAFTAR LOWONGAN -->
     <section class="job-list" id="jobList">
-
-
-        <!-- LOWONGAN 1 -->
-        <article
-            class="job-card"
-            data-search="staf administrasi koperasi tumbuh bersama pengolah kata spreadsheet"
-            data-location="kota bandung"
-            data-type="penuh waktu"
-        >
-
-            <div>
-
-                <div class="job-card-top">
-
-                    <div class="job-company">
-
-                        <div class="company-icon">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="7" width="18" height="14" rx="2"/>
-                                <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
-                            </svg>
+        @forelse($lowongans as $item)
+            @php
+                $searchText = strtolower($item->judul_lowongan . ' ' . $item->nama_perusahaan . ' ' . $item->persyaratan_ringkas . ' ' . $item->lokasi_ringkas);
+            @endphp
+            <article
+                class="job-card"
+                data-search="{{ $searchText }}"
+                data-location="{{ strtolower($item->lokasi_ringkas) }}"
+                data-type="{{ strtolower($item->jenis_pekerjaan) }}"
+            >
+                <div>
+                    <div class="job-card-top">
+                        <div class="job-company">
+                            <div class="company-icon">
+                                <img src="{{ asset('assets/icons/briefcase-business.svg') }}" alt="">
+                            </div>
+                            <div class="job-heading">
+                                <h2>{{ $item->judul_lowongan }}</h2>
+                                <p>{{ $item->nama_perusahaan }}</p>
+                            </div>
                         </div>
 
-                        <div class="job-heading">
-
-                            <h2>Staf administrasi</h2>
-
-                            <p>Koperasi Tumbuh Bersama</p>
-
-                        </div>
-
+                        @if($isSampleMode || !empty($item->is_sample))
+                            <span class="job-sample">Data contoh</span>
+                        @endif
                     </div>
 
-                    <span class="job-sample">Data contoh</span>
+                    <p class="job-location">
+                        {{ $item->lokasi_ringkas }} · {{ $item->jenis_pekerjaan }}
+                    </p>
 
+                    <p class="job-requirement">
+                        {{ $item->persyaratan_ringkas }}
+                    </p>
                 </div>
 
-                <p class="job-location">
-                    Kota Bandung · Penuh waktu
-                </p>
+                <div class="job-card-bottom">
+                    <span class="job-deadline">
+                        Tenggat: {{ $item->batas_pendaftaran_label }}
+                    </span>
 
-                <p class="job-requirement">
-                    SMA/SMK · Pengolah kata &amp; spreadsheet
-                </p>
-
-            </div>
-
-            <div class="job-card-bottom">
-
-                <span class="job-deadline">
-                    Tenggat: 20 November 2026
-                </span>
-
-                <a href="#" class="job-detail-button">
-                    Lihat detail
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <!-- LOWONGAN 2 -->
-        <article
-            class="job-card"
-            data-search="admin toko daring studio reka perempuan komunikasi tertulis dasar marketplace"
-            data-location="jarak jauh"
-            data-type="paruh waktu"
-        >
-
-            <div>
-
-                <div class="job-card-top">
-
-                    <div class="job-company">
-
-                        <div class="company-icon">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="7" width="18" height="14" rx="2"/>
-                                <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
-                            </svg>
-                        </div>
-
-                        <div class="job-heading">
-
-                            <h2>Admin toko daring</h2>
-
-                            <p>Studio Reka Perempuan</p>
-
-                        </div>
-
-                    </div>
-
-                    <span class="job-sample">Data contoh</span>
-
+                    <a href="{{ route('lowongan.show', $item->id_lowongan) }}" class="job-detail-button">
+                        Lihat detail
+                    </a>
                 </div>
-
-                <p class="job-location">
-                    Jarak jauh · Paruh waktu
-                </p>
-
-                <p class="job-requirement">
-                    Komunikasi tertulis · Dasar marketplace
-                </p>
-
+            </article>
+        @empty
+            <div class="job-empty" style="display: block;">
+                <h3>Belum ada lowongan yang dibuka saat ini.</h3>
+                <p>Silakan periksa kembali secara berkala untuk peluang terbaru.</p>
             </div>
+        @endforelse
 
-            <div class="job-card-bottom">
-
-                <span class="job-deadline">
-                    Tenggat: 25 November 2026
-                </span>
-
-                <a href="#" class="job-detail-button">
-                    Lihat detail
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <!-- LOWONGAN 3 -->
-        <article
-            class="job-card"
-            data-search="asisten produksi kriya rumah kriya lestari kerajinan tangan"
-            data-location="kabupaten bandung"
-            data-type="kontrak"
-        >
-
-            <div>
-
-                <div class="job-card-top">
-
-                    <div class="job-company">
-
-                        <div class="company-icon">
-                            <svg viewBox="0 0 24 24">
-                                <rect x="3" y="7" width="18" height="14" rx="2"/>
-                                <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
-                            </svg>
-                        </div>
-
-                        <div class="job-heading">
-
-                            <h2>Asisten produksi kriya</h2>
-
-                            <p>Rumah Kriya Lestari</p>
-
-                        </div>
-
-                    </div>
-
-                    <span class="job-sample">Data contoh</span>
-
-                </div>
-
-                <p class="job-location">
-                    Kabupaten Bandung · Kontrak
-                </p>
-
-                <p class="job-requirement">
-                    Teliti · Minat pada kerajinan tangan
-                </p>
-
-            </div>
-
-            <div class="job-card-bottom">
-
-                <span class="job-deadline">
-                    Tenggat: 28 November 2026
-                </span>
-
-                <a href="#" class="job-detail-button">
-                    Lihat detail
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <!-- HASIL KOSONG -->
         <div class="job-empty" id="jobEmpty">
-
             <h3>Belum ada lowongan yang sesuai.</h3>
-
-            <p>
-                Coba ubah kata kunci, lokasi, atau jenis pekerjaan.
-            </p>
-
+            <p>Coba ubah kata kunci, lokasi, atau jenis pekerjaan.</p>
         </div>
-
     </section>
 
-
-    <!-- PANEL KANAN -->
     <aside class="job-right">
-
-
-        <!-- LAMARAN SAYA -->
-        <section class="side-panel">
-
+        <a href="{{ route('lowongan.lamaran.index', $lamaranTerbaru ? ['lamaran' => $lamaranTerbaru->id_lamaran] : []) }}"
+           class="side-panel side-panel-clickable">
             <h2>Lamaran saya</h2>
 
-            <span class="application-badge">
-                Diterima sistem
-            </span>
+            @if($lamaranTerbaru)
+                <span class="application-badge">
+                    {{ $lamaranTerbaru->status_label }}
+                </span>
 
-            <strong class="application-job">
-                Staf administrasi
-            </strong>
+                <strong class="application-job">
+                    {{ $lamaranTerbaru->judul_lowongan }}
+                </strong>
 
-            <p class="application-company">
-                Koperasi Tumbuh Bersama
-            </p>
+                <p class="application-company">
+                    {{ $lamaranTerbaru->nama_perusahaan }}
+                </p>
 
-            <p class="application-date">
-                Diajukan 2 November 2026 · LM-0042
-            </p>
+                <p class="application-date">
+                    Diajukan {{ $lamaranTerbaru->tanggal_daftar_label }} · {{ $lamaranTerbaru->kode_lamaran }}
+                </p>
 
-            <p class="application-description">
-                Belum ada hasil seleksi. Penerimaan lamaran bukan konfirmasi diterima bekerja.
-            </p>
+                <p class="application-description">
+                    Belum ada hasil seleksi. Penerimaan lamaran bukan konfirmasi diterima bekerja.
+                </p>
+            @else
+                <span class="application-badge">
+                    Belum ada lamaran
+                </span>
 
-        </section>
+                <strong class="application-job">
+                    Belum ada posisi dilamar
+                </strong>
 
+                <p class="application-description">
+                    Pilih salah satu lowongan lalu klik Lihat detail untuk mengajukan lamaran.
+                </p>
+            @endif
+        </a>
 
-        <!-- PERSIAPAN LAMARAN -->
         <section class="side-panel">
-
             <h2>Siapkan langkahmu</h2>
 
             <div class="tip-item">
-
                 <strong>Perbarui CV</strong>
-
-                <p>
-                    Tulis pengalaman yang relevan, termasuk kegiatan komunitas.
-                </p>
-
+                <p>Tulis pengalaman yang relevan, termasuk kegiatan komunitas.</p>
             </div>
 
             <div class="tip-item">
-
                 <strong>Kenali kebutuhan posisi</strong>
-
-                <p>
-                    Baca persyaratan dan lokasi kerja sebelum melamar.
-                </p>
-
+                <p>Baca persyaratan dan lokasi kerja sebelum melamar.</p>
             </div>
 
             <div class="tip-item">
-
                 <strong>Jaga data pribadi</strong>
-
-                <p>
-                    Bagikan dokumen hanya yang diperlukan.
-                </p>
-
+                <p>Bagikan dokumen hanya yang diperlukan.</p>
             </div>
-
         </section>
-
-
     </aside>
-
 </div>
 
 @endsection
 
-
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-
     const searchInput = document.getElementById('searchJob');
     const locationFilter = document.getElementById('filterLocation');
     const typeFilter = document.getElementById('filterType');
-
     const jobCards = document.querySelectorAll('.job-card');
     const emptyState = document.getElementById('jobEmpty');
 
     function filterJobs() {
-
         const keyword = searchInput.value.toLowerCase().trim();
         const location = locationFilter.value.toLowerCase();
         const type = typeFilter.value.toLowerCase();
@@ -862,39 +662,27 @@ document.addEventListener('DOMContentLoaded', function () {
         let visibleJobs = 0;
 
         jobCards.forEach(function (card) {
+            const jobSearch = (card.dataset.search || '').toLowerCase();
+            const jobLocation = (card.dataset.location || '').toLowerCase();
+            const jobType = (card.dataset.type || '').toLowerCase();
 
-            const jobSearch = card.dataset.search.toLowerCase();
-            const jobLocation = card.dataset.location.toLowerCase();
-            const jobType = card.dataset.type.toLowerCase();
+            const matchesKeyword = keyword === '' || jobSearch.includes(keyword);
+            const matchesLocation = location === '' || jobLocation === location;
+            const matchesType = type === '' || jobType === type;
 
-            const matchesKeyword =
-                keyword === '' || jobSearch.includes(keyword);
-
-            const matchesLocation =
-                location === '' || jobLocation === location;
-
-            const matchesType =
-                type === '' || jobType === type;
-
-            const show =
-                matchesKeyword && matchesLocation && matchesType;
-
+            const show = matchesKeyword && matchesLocation && matchesType;
             card.style.display = show ? 'flex' : 'none';
-
-            if (show) {
-                visibleJobs++;
-            }
-
+            if (show) visibleJobs++;
         });
 
-        emptyState.style.display =
-            visibleJobs === 0 ? 'block' : 'none';
+        if (emptyState && jobCards.length > 0) {
+            emptyState.style.display = visibleJobs === 0 ? 'block' : 'none';
+        }
     }
 
-    searchInput.addEventListener('input', filterJobs);
-    locationFilter.addEventListener('change', filterJobs);
-    typeFilter.addEventListener('change', filterJobs);
-
+    searchInput?.addEventListener('input', filterJobs);
+    locationFilter?.addEventListener('change', filterJobs);
+    typeFilter?.addEventListener('change', filterJobs);
 });
 </script>
 @endpush

@@ -22,6 +22,21 @@ export default defineConfig({
                 
                 'resources/css/komunitas.css',
                 'resources/js/komunitas.js',
+
+                'resources/css/overview-program.css',
+                'resources/js/overview-program.js',
+
+                'resources/css/pendaftaran-program.css',
+                'resources/js/pendaftaran-program.js',
+
+                'resources/css/riwayat-pendaftaran.css',
+                'resources/js/riwayat-pendaftaran.js',
+
+                'resources/css/verifikasi-peserta.css',
+                'resources/js/verifikasi-peserta.js',
+
+                'resources/css/kehadiran.css',
+                'resources/js/kehadiran.js',
             ],
             refresh: true,
         }),

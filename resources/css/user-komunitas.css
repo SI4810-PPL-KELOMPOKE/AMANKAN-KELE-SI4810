@@ -1,0 +1,763 @@
+/* ==========================================================================
+   AMANKAN — Halaman Komunitas & Detail Komunitas (Ruang Pengguna)
+   Figma Node: 276-4116 (Komunitas dan pengajuan keanggotaan)
+   ========================================================================== */
+
+:root {
+    --uk-purple: #493653;
+    --uk-purple-hover: #3b2b43;
+    --uk-purple-light: #f0eaf3;
+    --uk-pink-light: #f8ebed;
+    --uk-dark: #342c38;
+    --uk-muted: #756c78;
+    --uk-border: #e7e0e7;
+    --uk-bg: #faf8f6;
+    --uk-green: #456754;
+    --uk-green-light: #edf3ef;
+    --uk-amber: #88612d;
+    --uk-amber-light: #f8f0e2;
+    --uk-shadow: 0 6px 24px 0 rgba(73, 54, 83, 0.04);
+}
+
+.komunitas-page {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    padding-bottom: 16px;
+}
+
+/* Header / Pengantar */
+.komunitas-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.komunitas-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+}
+
+.komunitas-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.komunitas-breadcrumb a {
+    color: var(--uk-muted);
+    transition: color 0.15s ease;
+}
+
+.komunitas-breadcrumb a:hover {
+    color: var(--uk-purple);
+}
+
+.komunitas-title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uk-purple);
+}
+
+.komunitas-subtitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.btn-back-komunitas {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--uk-border);
+    background: #ffffff;
+    color: var(--uk-purple);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.btn-back-komunitas:hover {
+    background: var(--uk-purple-light);
+    border-color: #d7cadc;
+}
+
+/* Flash Alert */
+.komunitas-alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.komunitas-alert.success {
+    background: var(--uk-green-light);
+    color: var(--uk-green);
+    border: 1px solid #cfe0d5;
+}
+
+.komunitas-alert.error {
+    background: #fdf2f2;
+    color: #9b1c1c;
+    border: 1px solid #f5c6c6;
+}
+
+.komunitas-alert-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    opacity: 0.7;
+}
+
+.komunitas-alert-close:hover {
+    opacity: 1;
+}
+
+/* Filter & Pencarian */
+.komunitas-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.filter-field label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uk-dark);
+}
+
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    background: #ffffff;
+    border: 1px solid var(--uk-border);
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-box:focus-within {
+    border-color: var(--uk-purple);
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.08);
+}
+
+.input-icon-left {
+    position: absolute;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.input-control,
+.select-control {
+    width: 100%;
+    min-height: 46px;
+    border: none;
+    background: transparent;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--uk-dark);
+    outline: none;
+}
+
+.input-control.has-left-icon {
+    padding-left: 40px;
+}
+
+.input-control::placeholder {
+    color: var(--uk-muted);
+}
+
+.select-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+    color: var(--uk-dark);
+}
+
+.select-chevron {
+    position: absolute;
+    right: 14px;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+/* Grid Kartu Komunitas */
+.komunitas-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.komunitas-card {
+    background: #ffffff;
+    border: 1px solid var(--uk-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--uk-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.komunitas-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(73, 54, 83, 0.08);
+}
+
+.komunitas-card.is-selected {
+    border-color: #c7b5d0;
+}
+
+.komunitas-card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    background: var(--uk-green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.komunitas-card-icon img {
+    width: 27px;
+    height: 27px;
+    display: block;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: normal;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.status-pill.green {
+    background: var(--uk-green-light);
+    color: var(--uk-green);
+}
+
+.status-pill.amber {
+    background: var(--uk-amber-light);
+    color: var(--uk-amber);
+}
+
+.status-pill.purple {
+    background: var(--uk-purple-light);
+    color: var(--uk-purple);
+}
+
+.komunitas-card-title {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uk-purple);
+}
+
+.komunitas-card-region {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uk-dark);
+}
+
+.komunitas-card-desc {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+    flex: 1;
+}
+
+.komunitas-card-contact {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.komunitas-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.btn-card-outline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    border: 1px solid var(--uk-border);
+    background: #ffffff;
+    color: var(--uk-purple);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    text-align: center;
+}
+
+.btn-card-outline:hover {
+    background: var(--uk-purple-light);
+    border-color: #d7cadc;
+}
+
+.komunitas-empty-state {
+    display: none;
+    background: #ffffff;
+    border: 1px dashed var(--uk-border);
+    border-radius: 20px;
+    padding: 36px 24px;
+    text-align: center;
+    color: var(--uk-muted);
+    font-size: 14px;
+}
+
+.komunitas-empty-state.visible {
+    display: block;
+}
+
+/* Section Detail & Permohonan Komunitas (2 Kolom) */
+.komunitas-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+}
+
+.komunitas-detail-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.komunitas-form-col {
+    width: 390px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panel-card {
+    background: #ffffff;
+    border: 1px solid var(--uk-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--uk-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.panel-heading {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uk-purple);
+}
+
+.detail-lead-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-dark);
+}
+
+.detail-info-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.detail-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--uk-border);
+}
+
+.detail-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-info-text strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uk-dark);
+}
+
+.detail-info-text span {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.detail-agreement-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.detail-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+}
+
+.link-detail-full {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--uk-purple);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.link-detail-full:hover {
+    text-decoration: underline;
+}
+
+/* Info Pendamping Banner */
+.companion-banner {
+    background: var(--uk-green-light);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.companion-banner-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.companion-banner-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.companion-banner-body strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uk-dark);
+}
+
+.companion-banner-body p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+/* Form Ajukan Keanggotaan */
+.membership-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uk-dark);
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--uk-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--uk-dark);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input {
+    min-height: 48px;
+}
+
+.form-textarea {
+    min-height: 118px;
+    resize: vertical;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--uk-muted);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    border-color: var(--uk-purple);
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.08);
+}
+
+.form-error {
+    font-size: 12px;
+    color: #b91c1c;
+    margin-top: 2px;
+}
+
+/* Custom Checkbox Persetujuan */
+.consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.consent-native {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.consent-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--uk-border);
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.consent-box img {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    transform: scale(0.75);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.consent-native:checked + .consent-box {
+    background: var(--uk-purple);
+    border-color: var(--uk-purple);
+}
+
+.consent-native:checked + .consent-box img {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.consent-native:focus-visible + .consent-box {
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.18);
+}
+
+.consent-text {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-dark);
+    flex: 1;
+}
+
+.btn-primary-komunitas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    border: 1px solid var(--uk-purple);
+    background: var(--uk-purple);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary-komunitas:hover:not(:disabled) {
+    background: var(--uk-purple-hover);
+}
+
+.btn-primary-komunitas:active:not(:disabled) {
+    transform: scale(0.99);
+}
+
+.btn-primary-komunitas:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Permintaan Saya Panel */
+.request-community-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--uk-dark);
+}
+
+.request-desc {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.request-note {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+/* Detail Page Extra: Komunitas Lainnya */
+.other-communities-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.other-communities-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    color: var(--uk-purple);
+}
+
+/* Responsive */
+@media (max-width: 1180px) {
+    .komunitas-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .komunitas-form-col {
+        width: 340px;
+    }
+}
+
+@media (max-width: 960px) {
+    .komunitas-split {
+        flex-direction: column;
+    }
+
+    .komunitas-form-col {
+        width: 100%;
+    }
+}
+
+@media (max-width: 680px) {
+    .komunitas-filter-grid,
+    .komunitas-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .komunitas-title {
+        font-size: 24px;
+    }
+}

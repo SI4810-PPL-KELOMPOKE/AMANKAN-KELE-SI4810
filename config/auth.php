@@ -41,9 +41,19 @@ return [
             'provider' => 'users',
         ],
 
+        'pengguna' => [
+            'driver' => 'session',
+            'provider' => 'penggunas',
+        ],
+
         'admin' => [
             'driver' => 'session',
             'provider' => 'admins',
+        ],
+
+        'psikolog' => [
+            'driver' => 'session',
+            'provider' => 'psikologs',
         ],
     ],
 
@@ -67,12 +77,22 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => App\Models\User::class,
+            'model' => App\Models\Pengguna::class,
+        ],
+
+        'penggunas' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Pengguna::class,
         ],
 
         'admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\Admin::class,
+        ],
+
+        'psikologs' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Psikolog::class,
         ],
         // 'users' => [
         //     'driver' => 'database',

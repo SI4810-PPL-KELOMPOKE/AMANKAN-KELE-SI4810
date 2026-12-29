@@ -46,9 +46,20 @@ class LoginAdminController extends Controller
     // Logout admin
     public function logout(Request $request)
     {
-        Auth::guard('admin')->logout();
-        Auth::guard('web')->logout();
+        if (Auth::guard('admin')->check()) {
+            Auth::guard('admin')->logout();
+        }
+        if (Auth::guard('web')->check()) {
+            Auth::guard('web')->logout();
+        }
+        if (Auth::guard('pengguna')->check()) {
+            Auth::guard('pengguna')->logout();
+        }
+        if (Auth::guard('psikolog')->check()) {
+            Auth::guard('psikolog')->logout();
+        }
 
+        $request->session()->forget(['pengguna_simulasi', 'psikolog_simulasi']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

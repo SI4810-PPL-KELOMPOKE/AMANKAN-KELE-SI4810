@@ -8,6 +8,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PreventBackHistory
 {
+    /**
+     * Mencegah browser menampilkan halaman terproteksi dari cache setelah logout.
+     */
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);

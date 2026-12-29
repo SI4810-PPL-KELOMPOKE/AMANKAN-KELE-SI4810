@@ -36,13 +36,21 @@ class VerifikasiLaporanController extends Controller
         if ($request->filled('status')) {
             $query->where('status_laporan', $request->status);
         }
+        // filter berdasarkan petugas penanggung jawab
+        if ($request->filled('petugas')) {
+            if ($request->petugas === 'belum') {
+                $query->whereDoesntHave('riwayatPenanganan');
+            } else {
+                $query->whereHas('riwayatPenanganan', fn ($q) => $q->where('id_admin', $request->petugas));
+            }
+        }
 $urutan = $request->get('urutkan', 'terbaru');
         if ($urutan === 'terlama') {
             $query->orderBy('tanggal_laporan', 'asc');
         } else {
             $query->orderBy('tanggal_laporan', 'desc');
         }
-        $daftarLaporan = $query->get();
+        $daftarLaporan = $query->paginate(10)->withQueryString();
      
         $semuaLaporan = LaporanKekerasan::all();
         $statistik = [
@@ -52,10 +60,12 @@ $urutan = $request->get('urutkan', 'terbaru');
             'selesai'             => $semuaLaporan->where('status_laporan', 'selesai')->count(),
         ];
         $laporanTerpilih = $daftarLaporan->first();
+        $daftarAdmin = Admin::all();
         return view('admin.laporan.index', compact(
             'daftarLaporan',
             'statistik',
-            'laporanTerpilih'
+            'laporanTerpilih',
+            'daftarAdmin'
         ));
     }
       public function show($id)
@@ -76,7 +86,7 @@ $urutan = $request->get('urutkan', 'terbaru');
     }
   public function updateStatus(Request $request, $id)
     {
-        // validasi sesuai UC-13: status dan catatan penanganan wajib diisi
+        // validasi status dan catatan penanganan
         $validated = $request->validate([
             'status_laporan'   => 'required|in:diajukan,diverifikasi,diproses,selesai,ditolak',
             'catatan'          => 'required|string|min:5',
@@ -101,7 +111,7 @@ $urutan = $request->get('urutkan', 'terbaru');
             ?? Auth::guard('admin')->id()
             ?? Admin::value('id_admin');
             
-        // 2. simpan ke tabel riwayat_penanganan
+        // simpan ke riwayat penanganan
         RiwayatPenanganan::create([
             'id_laporan'       => $laporan->id_laporan,
             'id_admin'         => $idAdmin,

@@ -1,0 +1,215 @@
+/* =========================================================
+   KEHADIRAN PESERTA - AMANKAN
+   ========================================================= */
+
+/* Halaman utama */
+.kehadiran-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Kartu umum */
+.kehadiran-page .kehadiran-card {
+    background: #ffffff;
+    border: 1px solid #e7e0e7;
+    border-radius: 18px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kehadiran-page .kehadiran-card:hover {
+    box-shadow: 0 5px 18px rgba(52, 44, 56, 0.05);
+}
+
+/* Kartu program */
+.kehadiran-page .kehadiran-program-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 440px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e7e0e7;
+    border-radius: 20px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kehadiran-page .kehadiran-program-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(52, 44, 56, 0.07);
+}
+
+/* Ikon program */
+.kehadiran-page .kehadiran-program-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: #f0eaf3;
+    color: #493653;
+    font-size: 24px;
+}
+
+/* Judul program */
+.kehadiran-page .kehadiran-program-title {
+    min-height: 56px;
+    margin-top: 22px;
+    color: #342c38;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+}
+
+/* Kode program */
+.kehadiran-page .kehadiran-program-code {
+    min-height: 24px;
+    margin-top: 5px;
+    color: #756c78;
+    font-size: 14px;
+}
+
+/* Informasi program */
+.kehadiran-page .kehadiran-program-info {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #e7e0e7;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.kehadiran-page .kehadiran-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.kehadiran-page .kehadiran-info-label {
+    color: #756c78;
+}
+
+.kehadiran-page .kehadiran-info-value {
+    color: #342c38;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Tombol kelola */
+.kehadiran-page .kehadiran-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: auto;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: #493653;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.kehadiran-page .kehadiran-action:hover {
+    background: #392941;
+}
+
+.kehadiran-page .kehadiran-action:active {
+    transform: scale(0.98);
+}
+
+/* Input dan filter */
+.kehadiran-page .kehadiran-input,
+.kehadiran-page .kehadiran-select {
+    min-height: 42px;
+    border: 1px solid #e7e0e7;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #342c38;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kehadiran-page .kehadiran-input:focus,
+.kehadiran-page .kehadiran-select:focus {
+    border-color: #493653;
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.10);
+}
+
+/* Tombol simpan */
+.kehadiran-page .kehadiran-save-button {
+    min-height: 38px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 9px;
+    background: #493653;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: opacity 0.2s ease;
+}
+
+.kehadiran-page .kehadiran-save-button:hover {
+    opacity: 0.9;
+}
+
+.kehadiran-page .kehadiran-save-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* Status kehadiran */
+.kehadiran-page .status-hadir {
+    background: #edf3ef;
+    color: #456754;
+}
+
+.kehadiran-page .status-tidak-hadir {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.kehadiran-page .status-belum {
+    background: #fffbeb;
+    color: #98601f;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .kehadiran-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .kehadiran-page .kehadiran-program-card {
+        min-height: 410px;
+        padding: 22px;
+    }
+
+    .kehadiran-page .kehadiran-program-title {
+        font-size: 17px;
+    }
+
+    .kehadiran-page .kehadiran-program-info {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kehadiran-page .kehadiran-program-card {
+        min-height: 390px;
+        padding: 20px;
+    }
+
+    .kehadiran-page .kehadiran-info-row {
+        font-size: 13px;
+    }
+}
