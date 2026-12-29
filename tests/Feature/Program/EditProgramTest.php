@@ -3,10 +3,24 @@
 namespace Tests\Feature\Program;
 
 use Tests\TestCase;
+use App\Models\Admin;
 use App\Models\ProgramPemberdayaan;
 
 class EditProgramTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $admin = Admin::first();
+
+        if (!$admin) {
+            $this->markTestSkipped('Data admin belum tersedia.');
+        }
+
+        $this->actingAs($admin, 'admin');
+    }
+
     // Test membuka halaman edit program
     public function test_halaman_edit_program(): void
     {

@@ -3,10 +3,23 @@
 namespace Tests\Feature\Program;
 
 use Tests\TestCase;
+use App\Models\Admin;
 use App\Models\ProgramPemberdayaan;
 
 class ViewProgramTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $admin = Admin::first();
+
+        if (!$admin) {
+            $this->markTestSkipped('Data admin belum tersedia.');
+        }
+
+        $this->actingAs($admin, 'admin');
+    }
     // Test melihat detail program
     public function test_melihat_detail_program(): void
     {
