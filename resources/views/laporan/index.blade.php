@@ -70,7 +70,7 @@
 <div class="mb-4">
     <div class="flex flex-wrap gap-2">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-amk-purpleBg text-amk-primary border border-amk-purpleBorder">
-            {{ $laporan->whereIn('status_laporan', ['diajukan', 'dalam_peninjauan'])->count() ?: 1 }} dalam peninjauan
+            {{ $laporan->whereIn('status_laporan', ['diajukan', 'dalam_peninjauan'])->count() }} dalam peninjauan
         </span>
         <span id="badgeDraftCount" style="display: none;"
               class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-amk-amberBg text-amk-amberText border border-amk-amberBorder">

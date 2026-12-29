@@ -122,11 +122,19 @@ class LaporanKekerasanController extends Controller
     public function show($id)
     {
         try {
-            $laporan = LaporanKekerasan::with([
+            $query = LaporanKekerasan::with([
                 'buktiLaporan',
                 'jawabanLaporan.pertanyaanLaporan',
                 'riwayatPenanganan' => fn ($q) => $q->with('admin')->orderByDesc('waktu_penanganan'),
-            ])->findOrFail($id);
+            ]);
+
+            if (auth()->check()) {
+                $query->where('id_pengguna', auth()->id());
+            }
+
+            $laporan = $query->findOrFail($id);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            throw $e;
         } catch (\Throwable $e) {
             Log::warning('Database connection failed on laporan.show: ' . $e->getMessage());
             $laporan = $this->simulasiService->findById((int) $id);
@@ -139,6 +147,10 @@ class LaporanKekerasanController extends Controller
     private function queryLaporanFromDatabase(Request $request)
     {
         $query = LaporanKekerasan::orderByDesc('tanggal_laporan');
+
+        if (auth()->check()) {
+            $query->where('id_pengguna', auth()->id());
+        }
 
         if ($request->filled('cari')) {
             $cari = preg_replace('/^AMK-\d{4}-0*/i', '', $request->cari);
