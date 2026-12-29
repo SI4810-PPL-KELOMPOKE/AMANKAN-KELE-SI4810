@@ -211,12 +211,6 @@ function initFileUpload() {
 
     if (!dropzone || !fileInput) return;
 
-    dropzone.addEventListener('click', (e) => {
-        if (e.target !== fileInput) {
-            fileInput.click();
-        }
-    });
-
     ['dragenter', 'dragover'].forEach(name => {
         dropzone.addEventListener(name, (e) => {
             e.preventDefault();
@@ -251,16 +245,17 @@ function initFileUpload() {
 
     function handleNewFiles(files) {
         const maxBytes = 10 * 1024 * 1024;
-        const allowedExt = ['jpg', 'jpeg', 'png', 'pdf', 'mp3'];
+        const allowedExt = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'heic', 'heif', 'pdf', 'mp3'];
 
         selectedFiles = []; // replace with newly selected
 
         for (let i = 0; i < files.length; i++) {
             const f = files[i];
-            const ext = f.name.split('.').pop().toLowerCase();
+            const ext = (f.name.split('.').pop() || '').toLowerCase();
+            const isImageMime = f.type && f.type.startsWith('image/');
 
-            if (!allowedExt.includes(ext)) {
-                alert(`Format file "${f.name}" tidak didukung. Harap unggah JPG, PNG, PDF, atau MP3.`);
+            if (!allowedExt.includes(ext) && !isImageMime) {
+                alert(`Format file "${f.name}" tidak didukung. Harap unggah JPG, PNG, WEBP, HEIC, PDF, atau MP3.`);
                 continue;
             }
 

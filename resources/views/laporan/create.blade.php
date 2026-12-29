@@ -280,23 +280,22 @@
                     <p class="text-[12.5px] text-amk-muted">Kamu tetap dapat mengirim laporan tanpa bukti. Unggah hanya jika aman dan kamu bersedia.</p>
                 </div>
 
-                <div id="uploadDropzone" onclick="document.getElementById('bukti').click();"
-                     class="border-[1.8px] border-dashed border-[#cfbad7] rounded-[10px] px-[18px] py-[26px] text-center cursor-pointer bg-[#faf7fc] transition hover:border-amk-primary hover:bg-[#f4ebf8] [&.dragover]:border-amk-primary [&.dragover]:bg-[#f4ebf8]">
-                    <svg class="w-8 h-8 text-[#7b4a92] mx-auto mb-2 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <div id="uploadDropzone"
+                     class="relative border-[1.8px] border-dashed border-[#cfbad7] rounded-[10px] px-[18px] py-[26px] text-center cursor-pointer bg-[#faf7fc] transition hover:border-amk-primary hover:bg-[#f4ebf8] [&.dragover]:border-amk-primary [&.dragover]:bg-[#f4ebf8]">
+                    <svg class="w-8 h-8 text-[#7b4a92] mx-auto mb-2 block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
                         <path d="M12 12v9"/>
                         <path d="m16 16-4-4-4 4"/>
                     </svg>
-                    <div class="text-[13.5px] font-semibold text-amk-ink mb-[3px]">Pilih berkas atau tarik ke sini</div>
-                    <div class="text-xs text-amk-light">JPG, PNG, PDF, MP3 · maksimal 10 MB per berkas</div>
+                    <div class="text-[13.5px] font-semibold text-amk-ink mb-[3px] pointer-events-none">Pilih berkas atau foto dari perangkat</div>
+                    <div class="text-xs text-amk-light pointer-events-none">JPG, PNG, WEBP, HEIC, PDF, MP3 · maksimal 10 MB per berkas</div>
 
                     <input type="file"
                            id="bukti"
                            name="bukti[]"
-                           class="hidden"
                            multiple
-                           accept="image/png,image/jpeg,image/jpg,.pdf,.mp3"
-                           onclick="event.stopPropagation();">
+                           accept="image/*,application/pdf,audio/mpeg,.jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,.mp3"
+                           style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;">
                 </div>
 
                 <!-- Preview file yang dipilih -->
@@ -447,5 +446,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/laporan.js') }}"></script>
+    <script src="{{ asset('js/laporan.js') }}?v=3"></script>
 @endpush

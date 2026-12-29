@@ -41,9 +41,12 @@ class ProgramPemberdayaan extends Model
         'kapasitas' => 'integer',
     ];
 
-    /**
-     * Relasi ke data pendaftaran peserta.
-     */
+    /*
+    |--------------------------------------------------------------------------
+    | RELASI PENDAFTARAN
+    |--------------------------------------------------------------------------
+    */
+
     public function pendaftaran()
     {
         return $this->hasMany(
@@ -55,46 +58,41 @@ class ProgramPemberdayaan extends Model
 
     public function pendaftar()
     {
-        return $this->hasMany(
-            PendaftaranProgram::class,
-            'id_program',
-            'id_program'
-        );
+        return $this->pendaftaran();
     }
 
-    /**
-     * Jumlah peserta berstatus diterima.
-     */
+
+    /*
+    |--------------------------------------------------------------------------
+    | STATISTIK PESERTA
+    |--------------------------------------------------------------------------
+    */
+
     public function getPesertaDiterimaAttribute(): int
     {
-        if (isset($this->attributes['diterima_count'])) {
-            return (int) $this->attributes['diterima_count'];
-        }
-
-        return $this->pendaftaran()
-            ->where('status_pendaftaran', 'diterima')
-            ->count();
+        return $this->getJumlahPeserta('diterima');
     }
 
-    /**
-     * Jumlah peserta berstatus menunggu.
-     */
     public function getPesertaMenungguAttribute(): int
     {
-        if (isset($this->attributes['menunggu_count'])) {
-            return (int) $this->attributes['menunggu_count'];
-        }
-
-        return $this->pendaftaran()
-            ->where('status_pendaftaran', 'menunggu')
-            ->count();
+        return $this->getJumlahPeserta('menunggu');
     }
 
-    /**
-     * Jumlah peserta yang menggunakan kuota.
-     */
     public function getTotalPesertaTerdaftarAttribute(): int
     {
+        if (isset($this->attributes['peserta_terdaftar_count'])) {
+            return (int) $this->attributes['peserta_terdaftar_count'];
+        }
+
+        if ($this->relationLoaded('pendaftaran')) {
+            return $this->pendaftaran
+                ->whereIn('status_pendaftaran', [
+                    'menunggu',
+                    'diterima',
+                ])
+                ->count();
+        }
+
         return $this->pendaftaran()
             ->whereIn('status_pendaftaran', [
                 'menunggu',
@@ -103,24 +101,49 @@ class ProgramPemberdayaan extends Model
             ->count();
     }
 
-    /**
-     * Sisa kuota program.
-     */
+    private function getJumlahPeserta(string $status): int
+    {
+        $countAttribute = $status . '_count';
+
+        if (isset($this->attributes[$countAttribute])) {
+            return (int) $this->attributes[$countAttribute];
+        }
+
+        if ($this->relationLoaded('pendaftaran')) {
+            return $this->pendaftaran
+                ->where('status_pendaftaran', $status)
+                ->count();
+        }
+
+        return $this->pendaftaran()
+            ->where('status_pendaftaran', $status)
+            ->count();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | INFORMASI KUOTA
+    |--------------------------------------------------------------------------
+    */
     public function getSisaTempatAttribute(): int
     {
         return max(
             0,
-            $this->kapasitas - $this->total_peserta_terdaftar
+            (int) $this->kapasitas -
+            $this->getTotalPesertaTerdaftarAttribute()
         );
     }
 
-    /**
-     * Kode program PG-00X.
-     */
+    /*
+    |--------------------------------------------------------------------------
+    | IDENTITAS PROGRAM
+    |--------------------------------------------------------------------------
+    */
+
     public function getKodeProgramAttribute(): string
     {
         return 'PG-' . str_pad(
-            $this->id_program,
+            (string) $this->id_program,
             3,
             '0',
             STR_PAD_LEFT
