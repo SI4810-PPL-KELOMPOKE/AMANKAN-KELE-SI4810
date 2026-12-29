@@ -508,7 +508,7 @@
                 <span>Laporan saya</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('pengguna.dashboard') }}#konsultasi" class="sidebar-link">
                 <img src="{{ asset('assets/icons/message-square-warning.svg') }}" alt="">
                 <span>Konsultasi</span>
             </a>
