@@ -63,7 +63,6 @@ class Kernel extends HttpKernel
         'precognitive' => \Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests::class,
         'prevent.back' => \App\Http\Middleware\PreventBackHistory::class,
         'signed' => \App\Http\Middleware\ValidateSignature::class,
-        'prevent.back' => \App\Http\Middleware\PreventBackHistory::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
     ];
