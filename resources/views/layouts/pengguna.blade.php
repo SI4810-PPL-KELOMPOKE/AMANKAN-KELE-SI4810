@@ -513,7 +513,11 @@
                 <span>Konsultasi</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('pengguna.layanan.index') }}" class="sidebar-link {{ request()->routeIs('pengguna.layanan.index', 'pengguna.layanan.show') ? 'active' : '' }}">
+                <img src="{{ asset('assets/icons/map-pin.svg') }}" alt="">
+                <span>Layanan bantuan</span>
+            </a>
+            <a href="{{ route('pengguna.layanan.darurat') }}" class="sidebar-link {{ request()->routeIs('pengguna.layanan.darurat') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/phone.svg') }}" alt="">
                 <span>Bantuan darurat</span>
             </a>
@@ -690,7 +694,7 @@
 
         <footer class="page-footer">
             <span>© 2026 AMANKAN · Bertumbuh dengan dukungan</span>
-            <span>Privasi · Pusat bantuan</span>
+            <span>Privasi · <a href="{{ route('pengguna.layanan.index') }}">Pusat bantuan</a></span>
         </footer>
 
     </div>
