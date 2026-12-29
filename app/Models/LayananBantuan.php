@@ -101,6 +101,26 @@ class LayananBantuan extends Model
         return 'Lainnya';
     }
 
+    public function getProvinsiAttribute(): string
+    {
+        $provinsi = $this->parseMeta()['provinsi'] ?? null;
+        if ($provinsi) {
+            return $provinsi;
+        }
+
+        return in_array($this->wilayah, ['Bandung', 'Bandung Barat', 'Cimahi', 'Garut', 'Tasikmalaya'], true)
+            ? 'Jawa Barat' : 'Belum ditentukan';
+    }
+
+    public function getKontakTersamarAttribute(): string
+    {
+        // Data lama dapat berisi nomor yang belum disamarkan.
+        $kontak = trim($this->kontak_simulasi);
+
+        return preg_match('/^DUMMY-[A-Z]{2,6}-\d{2}\s*(?:·\s*)?[0-9xX()* -]*[xX*]{2,}[ -]*\d{0,2}$/D', $kontak)
+            ? $kontak : 'Kontak disamarkan';
+    }
+
     public function getKontakSimulasiAttribute(): string
     {
         $meta = $this->parseMeta();

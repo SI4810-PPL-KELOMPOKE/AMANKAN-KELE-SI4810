@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\LayananBantuanController;
+use App\Http\Controllers\User\InformasiLayananController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,4 +25,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'prevent.back'
     Route::patch('/layanan/{id}/arsip', [LayananBantuanController::class, 'toggleArchive'])
         ->whereNumber('id')
         ->name('layanan.toggleArchive');
+});
+
+Route::middleware(['auth:web', 'prevent.back'])->prefix('pengguna')->name('pengguna.layanan.')->group(function () {
+    Route::get('layanan-bantuan', [InformasiLayananController::class, 'index'])->name('index');
+    Route::get('layanan-bantuan/{id}', [InformasiLayananController::class, 'show'])->whereNumber('id')->name('show');
+    Route::get('kontak-darurat', [InformasiLayananController::class, 'darurat'])->name('darurat');
 });
