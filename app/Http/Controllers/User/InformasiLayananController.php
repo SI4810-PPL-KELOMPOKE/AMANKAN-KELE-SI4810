@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\BantuanDarurat;
 use App\Models\LayananBantuan;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -17,7 +18,9 @@ class InformasiLayananController extends Controller
 
     public function darurat(Request $request): View
     {
-        return $this->daftar($request, true);
+        return $this->daftar($request, true)->with('jenisAktif',
+            BantuanDarurat::where('status_bantuan', 'aktif')->orderBy('nama_bantuan')->get()
+        );
     }
 
     private function daftar(Request $request, bool $darurat): View
