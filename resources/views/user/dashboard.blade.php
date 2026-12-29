@@ -217,25 +217,44 @@
             display: none;
         }
     }
+    .dash-mobile { display: none; }
+    @media (max-width: 760px) {
+        .dash-desktop { display: none; }
+        .dash-mobile { display: block; }
+        .user-dash-wrap { padding-bottom: 68px; }
+        .user-dash-wrap .user-metrics-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+        .user-metric-card { flex-direction: column-reverse; padding: 16px; border-radius: 12px; }
+        .user-metric-card:nth-child(2), .user-metric-top img, .user-metric-sub { display: none; }
+        .user-col-stack { display: contents; }
+        .user-panel-card { order: 2; }
+        .user-consultation { order: 1; }
+        .user-journal { background: #edf3ef; order: 3; }
+        .user-hero-actions a { justify-content: center; }
+        .dash-navigation {
+            display: flex; justify-content: space-around; position: fixed; bottom: 0;
+            inset-inline: 0; z-index: 20; background: white; border-top: 1px solid #e7e0e7;
+            padding: 9px 6px calc(9px + env(safe-area-inset-bottom));
+        }
+        .dash-navigation > * {
+            display: grid; justify-items: center; gap: 5px; border: 0; background: white;
+            font: 600 11px Inter, sans-serif; color: #493653; cursor: pointer;
+        }
+        .dash-navigation img { width: 19px; height: 19px; }
+    }
+    @media (max-width: 520px) {
+        .user-hero-banner, .user-panel-card { padding: 18px; min-width: 0; }
+        .user-main-grid { grid-template-columns: minmax(0, 1fr); }
+        .user-dash-wrap { overflow-wrap: anywhere; }
+        .user-hero-actions > a { width: 100%; }
+    }
 </style>
 @endpush
 
 @section('content')
 @php
-    $kodeLaporan = $laporanTerbaru
-        ? 'AMK-2026-' . str_pad($laporanTerbaru->id_laporan, 4, '0', STR_PAD_LEFT)
-        : 'AMK-2026-0142';
-    $tglLaporan = $laporanTerbaru && $laporanTerbaru->tanggal_laporan
-        ? \Carbon\Carbon::parse($laporanTerbaru->tanggal_laporan)->translatedFormat('j F Y')
-        : '2 November 2026';
-
-    $psikologNama = $konsultasiBerikutnya?->jadwal?->psikolog?->nama_psikolog ?? 'Dina Prameswari, M.Psi.';
-    $tglKonsultasiSingkat = $konsultasiBerikutnya?->jadwal?->tanggal_konsultasi
-        ? \Carbon\Carbon::parse($konsultasiBerikutnya->jadwal->tanggal_konsultasi)->translatedFormat('d M')
-        : '05 Nov';
-    $hariJamKonsultasi = $konsultasiBerikutnya?->jadwal?->tanggal_konsultasi
-        ? (\Carbon\Carbon::parse($konsultasiBerikutnya->jadwal->tanggal_konsultasi)->translatedFormat('l') . ' · ' . substr($konsultasiBerikutnya->jadwal->waktu_mulai, 0, 5) . ' WIB')
-        : 'Kamis · 10.00 WIB';
+    $jadwal = $konsultasiBerikutnya?->jadwal;
+    $tanggal = $jadwal ? \Carbon\Carbon::parse($jadwal->tanggal_konsultasi)->locale('id') : null;
+    $mulai = $jadwal ? substr($jadwal->waktu_mulai, 0, 5) : null;
 @endphp
 
 <div class="user-dash-wrap">
@@ -250,16 +269,17 @@
     <!-- Banner Aksi Cepat Lavender -->
     <section class="user-hero-banner">
         <div>
-            <h2>Satu langkah kecil juga berarti.</h2>
-            <p>Butuh didengar atau ingin mulai bercerita? Pilih dukungan yang sesuai denganmu.</p>
+            <h2 class="dash-desktop">Satu langkah kecil juga berarti.</h2>
+            <h2 class="dash-mobile">Apa yang kamu butuhkan?</h2>
+            <p class="dash-desktop">Butuh didengar atau ingin mulai bercerita? Pilih dukungan yang sesuai denganmu.</p>
             <div class="user-hero-actions">
                 <a href="{{ route('laporan.create') }}" class="btn-plum-solid">
                     <img src="{{ asset('assets/icons/file-heart.svg') }}" alt="" style="width:16px;height:16px;filter:brightness(0) invert(1);">
                     <span>Buat laporan</span>
                 </a>
-                <a href="{{ route('laporan.index') }}" class="btn-outline-soft">
-                    <span>Cari psikolog</span>
-                </a>
+                @unless($simulasi)
+                    <a href="{{ route('pengguna.layanan.index') }}" class="btn-outline-soft">Cari layanan bantuan</a>
+                @endunless
             </div>
         </div>
 
@@ -282,7 +302,7 @@
                 <img src="{{ asset('assets/icons/file-heart.svg') }}" alt="">
             </div>
             <div class="user-metric-val">{{ $laporanAktifCount }}</div>
-            <div class="user-metric-sub">Sedang ditinjau petugas</div>
+            <div class="user-metric-sub">{{ $laporanAktifCount ? 'Sedang ditangani' : 'Belum ada laporan aktif' }}</div>
         </div>
 
         <div class="user-metric-card">
@@ -290,8 +310,8 @@
                 <span>Konsultasi berikutnya</span>
                 <img src="{{ asset('assets/icons/calendar-days.svg') }}" alt="">
             </div>
-            <div class="user-metric-val">{{ $tglKonsultasiSingkat }}</div>
-            <div class="user-metric-sub">{{ $hariJamKonsultasi }}</div>
+            <div class="user-metric-val">{{ $tanggal?->translatedFormat('d M') ?? '—' }}</div>
+            <div class="user-metric-sub">{{ $tanggal ? $tanggal->translatedFormat('l').' · '.$mulai.' WIB' : 'Belum ada jadwal' }}</div>
         </div>
 
         <div class="user-metric-card">
@@ -313,25 +333,16 @@
             <!-- Kartu Status Laporan -->
             <div class="user-panel-card">
                 <h3>Status laporan</h3>
-
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                    <strong style="font-size:14px;color:#342c38;">{{ $kodeLaporan }}</strong>
-                    <span class="pill-badge pill-lavender">Dalam peninjauan</span>
-                </div>
-
-                <span style="font-size:12px;color:#756c78;">
-                    Dikirim {{ $tglLaporan }} · Identitas anonim
-                </span>
-
-                <p style="margin:0;font-size:13px;color:#342c38;line-height:1.6;">
-                    Petugas telah menerima laporanmu. Kamu dapat melihat catatan dan perkembangan tanpa mengulang cerita.
-                </p>
-
-                <div style="padding-top:4px;">
-                    <a href="{{ route('laporan.index') }}" class="btn-outline-soft" style="height:38px;padding:0 16px;font-size:12px;">
-                        Lihat perkembangan
-                    </a>
-                </div>
+                @if($laporanTerbaru)
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+                        <strong>{{ sprintf('AMK-%s-%04d', $laporanTerbaru->tanggal_laporan->year, $laporanTerbaru->getKey()) }}</strong>
+                        <span class="pill-badge pill-lavender">{{ ucfirst(str_replace('_', ' ', $laporanTerbaru->status_laporan)) }}</span>
+                    </div>
+                    <span>Dikirim {{ $laporanTerbaru->tanggal_laporan->locale('id')->translatedFormat('j F Y') }}</span>
+                    <div><a href="{{ route('laporan.show', $laporanTerbaru) }}" class="btn-outline-soft">Lihat perkembangan</a></div>
+                @else
+                    <p>{{ $simulasi ? 'Riwayat laporan tidak tersedia dalam simulasi.' : 'Belum ada laporan yang dikirim.' }}</p>
+                @endif
             </div>
 
             <!-- Kartu Program yang Kamu Ikuti -->
@@ -358,29 +369,13 @@
                         </div>
                     @endforeach
                 @else
-                    <div class="program-item-row">
-                        <div>
-                            <strong style="display:block;font-size:13px;color:#342c38;margin-bottom:3px;">
-                                Usaha kecil, langkah besar
-                            </strong>
-                            <span style="font-size:12px;color:#756c78;">21 Nov 2026 · Workshop daring</span>
-                        </div>
-                        <span class="pill-badge pill-sage">Diterima</span>
-                    </div>
-
-                    <div class="program-item-row">
-                        <div>
-                            <strong style="display:block;font-size:13px;color:#342c38;margin-bottom:3px;">
-                                Berani menetapkan batas
-                            </strong>
-                            <span style="font-size:12px;color:#756c78;">24 Nov 2026 · Webinar daring</span>
-                        </div>
-                        <span class="pill-badge pill-lavender">Menunggu</span>
-                    </div>
+                    <p>Belum ada pendaftaran program aktif.</p>
                 @endif
 
                 <span style="font-size:12px;color:#756c78;padding-top:2px;">
-                    Pendaftaran mengikuti kuota. Hasil peninjauan muncul di sini.
+                    @unless($simulasi)
+                        <a href="{{ route('pengguna.program.riwayat') }}">Lihat riwayat pendaftaran →</a>
+                    @endunless
                 </span>
             </div>
 
@@ -390,45 +385,28 @@
         <div class="user-col-stack">
 
             <!-- Kartu Jadwal Konsultasi -->
-            <div class="user-panel-card">
-                <h3>Jadwal konsultasi</h3>
-
-                <div>
-                    <span class="pill-badge pill-sage">Terkonfirmasi</span>
-                </div>
-
-                <div>
-                    <strong style="display:block;font-size:18px;color:#342c38;margin-bottom:4px;">
-                        {{ $psikologNama }}
-                    </strong>
-                    <span style="font-size:12px;color:#756c78;">
-                        Psikolog klinis · Konsultasi daring
-                    </span>
-                </div>
-
-                <div style="padding-top:4px;border-bottom:1px solid #f0ebee;padding-bottom:14px;">
-                    <strong style="display:block;font-size:13px;color:#342c38;margin-bottom:3px;">
-                        Kamis, 5 November
-                    </strong>
-                    <span style="font-size:12px;color:#756c78;">
-                        10.00–10.50 WIB · 50 menit
-                    </span>
-                </div>
-
-                <a href="#" class="btn-outline-soft" style="width:100%;height:40px;font-size:12px;">
-                    Lihat detail sesi
-                </a>
+            <div class="user-panel-card user-consultation">
+                <h3 id="konsultasi">Jadwal konsultasi</h3>
+                @if($jadwal)
+                    <div><span class="pill-badge pill-sage">{{ $konsultasiBerikutnya->status_permintaan === 'disetujui' ? 'Terkonfirmasi' : 'Menunggu konfirmasi' }}</span></div>
+                    <strong>{{ $jadwal->psikolog?->nama_psikolog }}</strong>
+                    <span>{{ $jadwal->psikolog?->spesialisasi }} · {{ $konsultasiBerikutnya->jenis_konsultasi === 'online' ? 'Daring' : 'Tatap muka' }}</span>
+                    <strong>{{ $tanggal->translatedFormat('l, j F Y') }}</strong>
+                    <span>{{ $mulai }}–{{ substr($jadwal->waktu_selesai, 0, 5) }} WIB</span>
+                @else
+                    <p>Belum ada jadwal konsultasi mendatang.</p>
+                @endif
             </div>
 
             <!-- Kartu Ruang untuk Dirimu -->
-            <div class="user-panel-card">
+            <div class="user-panel-card user-journal">
                 <h3>Ruang untuk dirimu</h3>
                 <p style="margin:0;font-size:13px;color:#756c78;line-height:1.6;">
                     Apa satu hal yang membuatmu merasa lebih tenang hari ini?
                 </p>
 
                 <div>
-                    <a href="#" class="btn-outline-soft" style="height:40px;padding:0 16px;font-size:12px;">
+                    <a href="{{ route('pengguna.jurnal.create') }}" class="btn-outline-soft" style="height:40px;padding:0 16px;font-size:12px;">
                         <img src="{{ asset('assets/icons/notebook-pen.svg') }}" alt="" style="width:15px;height:15px;opacity:0.8;">
                         <span>Tulis jurnal pribadi</span>
                     </a>
@@ -449,11 +427,19 @@
         <div style="display:flex;flex-direction:column;gap:3px;">
             <strong style="font-size:13px;color:#342c38;">Dalam bahaya langsung?</strong>
             <span style="font-size:12.5px;color:#756c78;line-height:1.55;">
-                AMANKAN tidak terhubung langsung ke layanan darurat. Dalam bahaya langsung, hubungi layanan darurat setempat. Lihat kontak wilayah melalui Bantuan darurat.
+                AMANKAN tidak terhubung langsung ke layanan darurat. Dalam bahaya langsung, hubungi layanan darurat setempat. @unless($simulasi)
+                    <a href="{{ route('pengguna.layanan.darurat') }}"><u>Lihat kontak wilayah (simulasi)</u></a>
+                @endunless
             </span>
         </div>
     </section>
 
+    <nav class="dash-mobile dash-navigation" aria-label="Navigasi cepat">
+        <a href="{{ route('pengguna.dashboard') }}" aria-current="page"><img src="{{ asset('assets/icons/layout-dashboard.svg') }}" alt="">Beranda</a>
+        <a href="{{ route('laporan.index') }}"><img src="{{ asset('assets/icons/file-heart.svg') }}" alt="">Laporan</a>
+        <a href="#konsultasi"><img src="{{ asset('assets/icons/calendar-days.svg') }}" alt="">Konsultasi</a>
+        <button type="button" onclick="document.getElementById('mobileSidebarOpen').click()"><img src="{{ asset('assets/icons/users.svg') }}" alt="">Lainnya</button>
+    </nav>
 </div>
 @endsection
 
