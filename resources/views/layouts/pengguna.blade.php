@@ -356,15 +356,91 @@
             }
         }
 
+        .mobile-menu-btn,
+        .mobile-close-btn,
+        .mobile-sidebar-backdrop {
+            display: none;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .sidebar-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
         @media (max-width: 760px) {
             .sidebar {
-                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 264px;
+                min-width: 264px;
+                z-index: 1000;
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+                box-shadow: 4px 0 24px rgba(52, 44, 56, 0.16);
+            }
+
+            .sidebar.is-open {
+                transform: translateX(0);
+            }
+
+            .mobile-sidebar-backdrop.is-open {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(31, 24, 38, 0.42);
+                z-index: 999;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+                border: 1px solid var(--border);
+                background: #fff;
+                color: var(--dark);
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            .mobile-close-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                border: 1px solid var(--border);
+                background: var(--bg);
+                color: var(--muted);
+                cursor: pointer;
+                font-size: 14px;
             }
 
             .topbar {
                 height: 68px;
                 min-height: 68px;
-                padding: 0 18px;
+                padding: 0 16px;
+            }
+
+            .topbar-message {
+                font-size: 12px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .workspace {
@@ -388,14 +464,19 @@
 
 <body>
 
+<div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop"></div>
+
 <div class="app-layout">
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="penggunaSidebar">
 
-        <a href="{{ route('home') }}" class="brand">
-            <img src="{{ asset('assets/icons/lambang.svg') }}" alt="AMANKAN">
-            <span class="brand-name">AMANKAN</span>
-        </a>
+        <div class="sidebar-header-row">
+            <a href="{{ route('home') }}" class="brand">
+                <img src="{{ asset('assets/icons/lambang.svg') }}" alt="AMANKAN">
+                <span class="brand-name">AMANKAN</span>
+            </a>
+            <button type="button" class="mobile-close-btn" id="mobileSidebarClose" aria-label="Tutup menu">✕</button>
+        </div>
 
         <div class="user-role">
             <span>RUANG PENGGUNA</span>
@@ -563,9 +644,18 @@
 
         <header class="topbar">
 
-            <span class="topbar-message">
-                Langkah kecil, dukungan berarti.
-            </span>
+            <div class="topbar-left">
+                <button type="button" class="mobile-menu-btn" id="mobileSidebarOpen" aria-label="Buka menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <span class="topbar-message">
+                    Langkah kecil, dukungan berarti.
+                </span>
+            </div>
 
             <div class="topbar-account">
 
@@ -607,6 +697,27 @@
 
 </div>
 
+<script>
+    (function () {
+        const sidebar = document.getElementById('penggunaSidebar');
+        const backdrop = document.getElementById('mobileSidebarBackdrop');
+        const btnOpen = document.getElementById('mobileSidebarOpen');
+        const btnClose = document.getElementById('mobileSidebarClose');
+        if (!sidebar || !backdrop || !btnOpen) return;
+
+        const toggleMenu = (open) => {
+            sidebar.classList.toggle('is-open', open);
+            backdrop.classList.toggle('is-open', open);
+        };
+
+        btnOpen.addEventListener('click', () => toggleMenu(true));
+        if (btnClose) btnClose.addEventListener('click', () => toggleMenu(false));
+        backdrop.addEventListener('click', () => toggleMenu(false));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleMenu(false);
+        });
+    })();
+</script>
 @stack('scripts')
 @include('partials.pwa-register')
 
