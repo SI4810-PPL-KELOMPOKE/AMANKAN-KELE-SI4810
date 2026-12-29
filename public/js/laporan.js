@@ -211,12 +211,6 @@ function initFileUpload() {
 
     if (!dropzone || !fileInput) return;
 
-    dropzone.addEventListener('click', (e) => {
-        if (e.target !== fileInput) {
-            fileInput.click();
-        }
-    });
-
     ['dragenter', 'dragover'].forEach(name => {
         dropzone.addEventListener(name, (e) => {
             e.preventDefault();

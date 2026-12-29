@@ -42,7 +42,7 @@ class LaporanSubmissionService
             'persetujuan'      => 'nullable',
             'jawaban'          => 'nullable|array',
             'bukti'            => 'nullable|array|max:5',
-            'bukti.*'          => 'file|mimes:jpg,jpeg,png,pdf,mp3|max:10240',
+            'bukti.*'          => 'file|mimes:jpg,jpeg,png,webp,pdf,mp3|max:10240',
         ];
     }
 
