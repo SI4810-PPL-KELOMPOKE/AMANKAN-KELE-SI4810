@@ -396,6 +396,14 @@
                 @else
                     <p>Belum ada jadwal konsultasi mendatang.</p>
                 @endif
+
+                <span style="font-size:12px;color:#756c78;padding-top:2px;">
+                    @if($jadwal && $konsultasiBerikutnya->id_permintaan)
+                        <a href="{{ route('pengguna.konsultasi.detail', $konsultasiBerikutnya->id_permintaan) }}">Lihat detail konsultasi →</a>
+                    @else
+                        <a href="{{ route('pengguna.konsultasi.index') }}">Cari psikolog &amp; ajukan konsultasi →</a>
+                    @endif
+                </span>
             </div>
 
             <!-- Kartu Ruang untuk Dirimu -->
@@ -437,7 +445,7 @@
     <nav class="dash-mobile dash-navigation" aria-label="Navigasi cepat">
         <a href="{{ route('pengguna.dashboard') }}" aria-current="page"><img src="{{ asset('assets/icons/layout-dashboard.svg') }}" alt="">Beranda</a>
         <a href="{{ route('laporan.index') }}"><img src="{{ asset('assets/icons/file-heart.svg') }}" alt="">Laporan</a>
-        <a href="#konsultasi"><img src="{{ asset('assets/icons/calendar-days.svg') }}" alt="">Konsultasi</a>
+        <a href="{{ route('pengguna.konsultasi.index') }}"><img src="{{ asset('assets/icons/calendar-days.svg') }}" alt="">Konsultasi</a>
         <button type="button" onclick="document.getElementById('mobileSidebarOpen').click()"><img src="{{ asset('assets/icons/users.svg') }}" alt="">Lainnya</button>
     </nav>
 </div>

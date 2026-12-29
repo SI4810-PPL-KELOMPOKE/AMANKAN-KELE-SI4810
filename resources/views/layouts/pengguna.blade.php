@@ -508,10 +508,23 @@
                 <span>Laporan saya</span>
             </a>
 
-            <a href="{{ route('pengguna.dashboard') }}#konsultasi" class="sidebar-link">
-                <img src="{{ asset('assets/icons/message-square-warning.svg') }}" alt="">
-                <span>Konsultasi</span>
-            </a>
+            <div class="sidebar-group">
+                <a href="{{ route('pengguna.konsultasi.index') }}"
+                   class="sidebar-link {{ request()->routeIs('pengguna.konsultasi.*') ? 'active' : '' }}">
+                    <img src="{{ asset('assets/icons/message-square-warning.svg') }}" alt="">
+                    <span>Konsultasi</span>
+                </a>
+                <div class="sidebar-submenu">
+                    <a href="{{ route('pengguna.konsultasi.index') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.konsultasi.index', 'pengguna.konsultasi.psikolog') ? 'active' : '' }}">
+                        Cari Psikolog
+                    </a>
+                    <a href="{{ route('pengguna.konsultasi.saya') }}"
+                       class="sidebar-sublink {{ request()->routeIs('pengguna.konsultasi.saya', 'pengguna.konsultasi.detail') ? 'active' : '' }}">
+                        Konsultasi Saya
+                    </a>
+                </div>
+            </div>
 
             <a href="{{ route('pengguna.layanan.index') }}" class="sidebar-link {{ request()->routeIs('pengguna.layanan.index', 'pengguna.layanan.show') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/map-pin.svg') }}" alt="">
