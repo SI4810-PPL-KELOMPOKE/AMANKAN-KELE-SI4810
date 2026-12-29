@@ -11,7 +11,10 @@
 
 @section('content')
 <!-- Formulir Tambah Program A05 -->
-<form id="formTambahProgram" action="{{ route('admin.program.store') }}" method="POST" enctype="multipart/form-data" class="p-9 flex flex-col gap-6">
+<form id="formTambahProgram"
+    action="{{ route('admin.program.store') }}"
+    method="POST"
+    class="p-9 flex flex-col gap-6">    
     @csrf
     <input type="hidden" name="action" id="formAction" value="publish">
 
@@ -78,14 +81,6 @@
                             placeholder="Nama pembicara / narasumber"
                             class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-3 text-[14px] text-brand-dark">
                     </div>
-                </div>
-
-                <!-- Upload Gambar Program -->
-                <div class="flex flex-col gap-1.5">
-                    <label class="text-[13px] font-semibold text-brand-dark">Gambar / Banner Program (POV Pengguna)</label>
-                    <input type="file" name="gambar" id="inputGambar" accept="image/*"
-                        class="input-focus bg-white border border-brand-border rounded-[8px] px-3.5 py-2.5 text-[13px] text-brand-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[12px] file:font-semibold file:bg-brand-purpleLight file:text-brand-purple hover:file:opacity-90 cursor-pointer">
-                    <span class="text-[11px] text-brand-muted">Format: JPG, PNG, atau WEBP (maks. 2MB). Ditampilkan pada katalog pengguna.</span>
                 </div>
 
                 <!-- Deskripsi -->
@@ -245,13 +240,6 @@
                 </div>
 
                 <div class="border border-brand-border rounded-[16px] overflow-hidden bg-white shadow-sm flex flex-col">
-                    <div class="w-full h-[140px] bg-brand-purpleLight relative overflow-hidden">
-                        <img id="prevGambar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80" alt="Pratinjau" class="w-full h-full object-cover">
-                        <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-sm text-brand-purple text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                            {{ $nextCode }}
-                        </span>
-                    </div>
-
                     <div class="p-4 flex flex-col gap-2">
                         <span id="prevJenis" class="text-[11px] font-medium text-brand-purple">Kategori Program</span>
                         <h4 id="prevJudul" class="text-[14px] font-bold text-brand-dark line-clamp-2 leading-snug">Judul Program Baru</h4>

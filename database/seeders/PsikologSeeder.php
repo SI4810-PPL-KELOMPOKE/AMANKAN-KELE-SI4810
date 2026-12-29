@@ -234,26 +234,7 @@ class PsikologSeeder extends Seeder
             'tanggal_catatan' => $now->copy()->subDays(5)->format('Y-m-d'),
         ]);
 
-        // 5. Materi Psikoedukasi
-        DB::table('materi_psikoedukasi')->insert([
-            [
-                'id_materi' => 1,
-                'id_psikolog' => 1,
-                'judul_materi' => 'Mengenali emosi sehari-hari',
-                'isi_materi' => 'Panduan pengenalan ragam respons emosional dan cara meresponnya secara sehat tanpa menekan perasaan.',
-                'kategori_materi' => 'Pengelolaan emosi',
-                'lampiran' => 'materi-emosi.pdf',
-                'status_materi' => 'terbit',
-            ],
-            [
-                'id_materi' => 2,
-                'id_psikolog' => 1,
-                'judul_materi' => 'Latihan pernapasan sederhana',
-                'isi_materi' => 'Latihan pernapasan diafragma 4-7-8 untuk meredakan ketegangan fisik dan kecemasan mendadak.',
-                'kategori_materi' => 'Pengelolaan stres',
-                'lampiran' => null,
-                'status_materi' => 'draft',
-            ],
-        ]);
+        // 5. Materi Psikoedukasi (sesuai mockup P08..P11)
+        (new MateriPsikoedukasiSeeder())->run();
     }
 }

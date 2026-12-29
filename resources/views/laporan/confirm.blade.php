@@ -1,4 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.pengguna')
+
+@push('styles')
+    @include('laporan._styles')
+@endpush
 
 @php
     // Data dari session setelah laporan berhasil disimpan
@@ -28,6 +32,7 @@
 @section('title', $sudahTerkirim ? 'Laporan Terkirim - AMANKAN' : 'Konfirmasi Laporan - AMANKAN')
 
 @section('content')
+<div class="laporan-shell">
 
 <!-- BREADCRUMB -->
 <div class="flex items-center gap-2 text-xs text-amk-light mb-3">
@@ -85,6 +90,19 @@
     </div>
 </div>
 
+@if ($errors->any())
+    <div class="flex items-start gap-3 px-4 py-3 rounded-[10px] mb-5 bg-amk-roseBg border border-amk-roseBorder text-amk-roseText">
+        <div class="flex-1">
+            <div class="text-[13px] font-bold mb-1">Laporan belum dapat dikirim, periksa isian berikut:</div>
+            <ul class="list-disc pl-5 text-[12.5px] space-y-0.5">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    </div>
+@endif
+
 <!-- TWO COLUMN GRID (FIGMA U04) -->
 <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-6 items-start">
 
@@ -108,14 +126,14 @@
                 <div>
                     <div class="{{ $fieldName }}">Jenis</div>
                     <div class="text-sm font-semibold text-amk-ink" id="reviewJenis">
-                        {{ $sudahTerkirim ? $jenisTerkirim : '—' }}
+                        {{ !empty($dataActive) ? $jenisTerkirim : '—' }}
                     </div>
                 </div>
 
                 <div>
                     <div class="{{ $fieldName }}">Tanggal kejadian</div>
                     <div class="text-sm font-semibold text-amk-ink" id="reviewTanggal">
-                        {{ $sudahTerkirim ? $tanggalTerkirim : '—' }}
+                        {{ !empty($dataActive) ? $tanggalTerkirim : '—' }}
                     </div>
                 </div>
             </div>
@@ -123,7 +141,7 @@
             <div class="{{ $row }}">
                 <div class="{{ $fieldName }}">Wilayah / Lokasi umum</div>
                 <div class="text-[13.5px] text-amk-ink" id="reviewLokasi">
-                    {{ $sudahTerkirim ? $lokasiTerkirim : '—' }}
+                    {{ !empty($dataActive) ? $lokasiTerkirim : '—' }}
                 </div>
             </div>
 
@@ -131,11 +149,7 @@
             <div class="{{ $row }}">
                 <div class="{{ $fieldName }} !mb-1">Kronologi singkat</div>
                 <div class="text-[13px] text-amk-ink leading-relaxed" id="reviewKronologi">
-                    @if($sudahTerkirim)
-                        {{ $kronologiTerkirim ?: '—' }}
-                    @else
-                        —
-                    @endif
+                    {{ !empty($dataActive) ? ($kronologiTerkirim ?: '—') : '—' }}
                 </div>
             </div>
 
@@ -143,7 +157,7 @@
             <div class="{{ $row }}">
                 <div class="{{ $fieldName }} !mb-1">Bukti pendukung <span class="font-normal text-amk-muted">· opsional</span></div>
                 <div class="text-[13px] text-amk-ink" id="reviewBukti">
-                    @if($sudahTerkirim && !empty($buktiTerkirim))
+                    @if(!empty($buktiTerkirim))
                         <div class="flex flex-col gap-1.5 mt-1.5">
                             @foreach($buktiTerkirim as $b)
                                 <div class="flex items-center gap-2 text-[12.5px] bg-[#faf7fb] px-2.5 py-1.5 rounded-md border border-amk-line">
@@ -154,7 +168,7 @@
                                 </div>
                             @endforeach
                         </div>
-                    @elseif($sudahTerkirim)
+                    @elseif(!empty($dataActive))
                         <span class="text-amk-muted">Tidak ada berkas dilampirkan</span>
                     @else
                         <span class="text-amk-muted">Belum ada berkas</span>
@@ -165,11 +179,7 @@
             <div class="mb-5">
                 <div class="{{ $fieldName }}">Identitas laporan</div>
                 <div class="text-[13px] text-amk-ink" id="reviewAnonim">
-                    @if($sudahTerkirim)
-                        {{ $isAnonimTerkirim ? 'Disembunyikan (Kirim anonim)' : 'Nama terdaftar' }}
-                    @else
-                        —
-                    @endif
+                    {{ !empty($dataActive) ? ($isAnonimTerkirim ? 'Disembunyikan (Kirim anonim)' : 'Nama terdaftar') : '—' }}
                 </div>
             </div>
 
@@ -303,12 +313,8 @@
         <div class="{{ $sideCard }}">
             <h3 class="text-sm font-bold text-amk-ink mb-3">Merasa jalan belum dipilih?</h3>
             <p class="text-[12.5px] text-amk-muted leading-normal">
-                Jika ragu mengirim saat ini, gunakan draf atau konsultasi untuk memikirkan pengiriman.
+                Jika ragu mengirim saat ini, kamu bisa kembali ke formulir dan menyimpannya sebagai draf terlebih dahulu.
             </p>
-            <a href="#" class="flex items-center justify-between text-[12.5px] font-semibold text-amk-primary mt-3 pt-2.5 border-t border-amk-line">
-                <span>Pilih konsultasi</span>
-                <span>→</span>
-            </a>
         </div>
         @endif
 
@@ -383,4 +389,9 @@
 </script>
 @endif
 
+</div>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/laporan.js') }}"></script>
+@endpush

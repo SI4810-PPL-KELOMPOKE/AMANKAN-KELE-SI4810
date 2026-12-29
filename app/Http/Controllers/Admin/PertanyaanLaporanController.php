@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 
 class PertanyaanLaporanController extends Controller
 {
-    // tampilkan daftar pengaturan pertanyaan formulir laporan (Mockup A02)
+    // menampilkan daftar pertanyaan formulir laporan
     public function index()
     {
         $daftarPertanyaan = PertanyaanLaporan::orderBy('urutan', 'asc')
@@ -20,7 +20,7 @@ class PertanyaanLaporanController extends Controller
         return view('admin.pertanyaan.index', compact('daftarPertanyaan'));
     }
 
-    // tampilkan halaman form tambah pertanyaan baru (Mockup A03)
+    // menampilkan form tambah pertanyaan baru
     public function create()
     {
         $pertanyaan = null;
@@ -29,7 +29,7 @@ class PertanyaanLaporanController extends Controller
         return view('admin.pertanyaan.form', compact('pertanyaan', 'urutanBerikutnya'));
     }
 
-    // simpan pertanyaan tambahan baru ke tabel pertanyaan_laporan
+    // menyimpan pertanyaan baru ke database
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -44,7 +44,7 @@ class PertanyaanLaporanController extends Controller
             'tipe_isian.required'      => 'Tipe jawaban wajib dipilih.',
         ]);
 
-        // ubah pilihan jawaban per baris menjadi array JSON bila tipe pilihan_ganda / checkbox
+        // ubah daftar pilihan jadi format JSON
         $pilihanJson = null;
         if (in_array($validated['tipe_isian'], ['pilihan_ganda', 'checkbox']) && !empty($validated['pilihan_jawaban'])) {
             $barisOpsi = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $validated['pilihan_jawaban']))));
@@ -68,7 +68,7 @@ class PertanyaanLaporanController extends Controller
             ->with('success', 'Pertanyaan formulir berhasil ditambahkan.');
     }
 
-    // tampilkan halaman form edit pertanyaan (Mockup A03)
+    // menampilkan form edit pertanyaan
     public function edit($id)
     {
         $pertanyaan = PertanyaanLaporan::findOrFail($id);
@@ -77,7 +77,7 @@ class PertanyaanLaporanController extends Controller
         return view('admin.pertanyaan.form', compact('pertanyaan', 'urutanBerikutnya'));
     }
 
-    // perbarui data pertanyaan di tabel pertanyaan_laporan
+    // mengubah data pertanyaan di database
     public function update(Request $request, $id)
     {
         $pertanyaan = PertanyaanLaporan::findOrFail($id);
@@ -114,7 +114,7 @@ class PertanyaanLaporanController extends Controller
             ->with('success', 'Pertanyaan formulir berhasil diperbarui.');
     }
 
-    // hapus pertanyaan tambahan dari formulir
+    // menghapus pertanyaan tambahan
     public function destroy($id)
     {
         $pertanyaan = PertanyaanLaporan::findOrFail($id);
@@ -125,7 +125,7 @@ class PertanyaanLaporanController extends Controller
             ->with('success', 'Pertanyaan formulir berhasil dihapus.');
     }
 
-    // aktifkan atau nonaktifkan pertanyaan pada formulir pengguna
+    // mengubah status aktif pertanyaan
     public function toggleStatus($id)
     {
         $pertanyaan = PertanyaanLaporan::findOrFail($id);

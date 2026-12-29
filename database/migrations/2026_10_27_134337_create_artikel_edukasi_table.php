@@ -12,9 +12,12 @@ return new class extends Migration
             $table->increments('id_artikel');
             $table->unsignedInteger('id_admin');
             $table->string('judul_artikel', 200);
-            $table->text('isi_artikel');
             $table->string('kategori_artikel', 50);
+            $table->string('penulis', 150)->default('Tim Edukasi AMANKAN');
+            $table->text('ringkasan')->nullable();
+            $table->text('isi_artikel');
             $table->string('gambar', 255)->nullable();
+            $table->dateTime('tanggal_diperbarui')->nullable();
 
             $table->enum('status_artikel', [
                 'draft',

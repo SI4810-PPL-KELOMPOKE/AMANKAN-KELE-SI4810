@@ -1,0 +1,631 @@
+/* ==========================================================================
+   AMANKAN — Target Pribadi Pengguna (Daftar, Update Progres, Tambah, Edit)
+   Figma Nodes: 295-1098, 295-1628, 295-1365
+   ========================================================================== */
+
+:root {
+    --ut-purple: #493653;
+    --ut-purple-hover: #3b2b43;
+    --ut-purple-light: #f0eaf3;
+    --ut-pink-light: #f8ebed;
+    --ut-rose: #9c4654;
+    --ut-dark: #342c38;
+    --ut-muted: #756c78;
+    --ut-border: #e7e0e7;
+    --ut-bg: #faf8f6;
+    --ut-green: #456754;
+    --ut-green-light: #edf3ef;
+    --ut-sage: #8ca99a;
+    --ut-amber: #88612d;
+    --ut-amber-light: #f8f0e2;
+    --ut-shadow: 0 6px 24px 0 rgba(73, 54, 83, 0.04);
+}
+
+.target-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    padding-bottom: 18px;
+}
+
+/* Header */
+.target-header {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.target-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ut-muted);
+}
+
+.target-breadcrumb a {
+    color: var(--ut-muted);
+    transition: color 0.15s ease;
+}
+
+.target-breadcrumb a:hover {
+    color: var(--ut-purple);
+}
+
+.target-title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--ut-purple);
+}
+
+.target-subtitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ut-muted);
+}
+
+/* Flash Alert */
+.target-alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.target-alert.success {
+    background: var(--ut-green-light);
+    color: var(--ut-green);
+    border: 1px solid #cfe0d5;
+}
+
+.target-alert.error {
+    background: var(--ut-pink-light);
+    color: var(--ut-rose);
+    border: 1px solid #ebd1d5;
+}
+
+.target-alert-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+    opacity: 0.7;
+}
+
+.target-alert-close:hover {
+    opacity: 1;
+}
+
+/* Banner Privasi ("Hanya untukmu") */
+.target-notice {
+    background: var(--ut-green-light);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+
+.target-notice-icon {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.target-notice-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.target-notice-body strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ut-dark);
+}
+
+.target-notice-body p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ut-muted);
+}
+
+/* Split Layout (Index) */
+.target-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+}
+
+.target-main-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.target-side-col {
+    width: 340px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Panel Kartu */
+.target-panel {
+    background: #ffffff;
+    border: 1px solid var(--ut-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--ut-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.target-panel.is-active-target {
+    border-color: #c8b6d1;
+}
+
+.target-panel-heading {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--ut-purple);
+}
+
+.target-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.target-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: normal;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.target-pill.green {
+    background: var(--ut-green-light);
+    color: var(--ut-green);
+}
+
+.target-pill.purple {
+    background: var(--ut-purple-light);
+    color: var(--ut-purple);
+}
+
+.target-pill.amber {
+    background: var(--ut-amber-light);
+    color: var(--ut-amber);
+}
+
+.target-meta-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ut-muted);
+}
+
+.target-step-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ut-dark);
+}
+
+/* Progress Bar */
+.target-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 100px;
+    background: var(--ut-border);
+    overflow: hidden;
+}
+
+.target-progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: var(--ut-sage);
+    transition: width 0.25s ease;
+}
+
+.target-progress-fill.done {
+    background: var(--ut-green);
+}
+
+/* Tombol */
+.target-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-target-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--ut-purple);
+    background: var(--ut-purple);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.btn-target-primary:hover {
+    background: var(--ut-purple-hover);
+}
+
+.btn-target-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--ut-border);
+    background: #ffffff;
+    color: var(--ut-purple);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-target-outline:hover {
+    background: var(--ut-purple-light);
+    border-color: #d7cadc;
+}
+
+.btn-target-danger-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid #ebd1d5;
+    background: var(--ut-pink-light);
+    color: var(--ut-rose);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.btn-target-danger-soft:hover {
+    background: #f3dce0;
+}
+
+/* Form Elements */
+.target-form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.target-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+}
+
+.target-field label {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--ut-dark);
+}
+
+.target-input,
+.target-select {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--ut-border);
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ut-dark);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.target-input:focus,
+.target-select:focus {
+    border-color: var(--ut-purple);
+    box-shadow: 0 0 0 3px rgba(73, 54, 83, 0.08);
+}
+
+.target-input.is-readonly {
+    background: var(--ut-bg);
+    color: var(--ut-muted);
+}
+
+.target-input.is-invalid {
+    border-color: var(--ut-rose);
+}
+
+.target-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.target-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+}
+
+.target-select-chevron {
+    position: absolute;
+    right: 14px;
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.target-helper {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ut-muted);
+}
+
+.target-error-text {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ut-rose);
+}
+
+/* Validation Alert Box ("Periksa progres") */
+.target-validation-box {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--ut-pink-light);
+    border: 1px solid #ebd1d5;
+}
+
+.target-validation-box.visible {
+    display: flex;
+}
+
+.target-validation-box strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ut-rose);
+}
+
+.target-validation-box p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ut-dark);
+}
+
+/* Dedicated Create / Edit Navigation Pills & Bottom Bar (295-1628 / 295-1365) */
+.target-top-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.target-nav-card {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border: 1px solid var(--ut-border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ut-dark);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.target-nav-card:hover {
+    background: var(--ut-purple-light);
+    border-color: #d7cadc;
+    color: var(--ut-purple);
+}
+
+.target-bottom-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.target-bottom-bar .btn-target-outline,
+.target-bottom-bar .btn-target-primary {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 48px;
+    padding: 12px 18px;
+}
+
+.target-progress-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 4px;
+}
+
+.target-progress-summary strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ut-dark);
+}
+
+/* Modal Konfirmasi Hapus */
+.target-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(52, 44, 56, 0.45);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.target-modal-backdrop.open {
+    display: flex;
+}
+
+.target-modal-frame {
+    width: 100%;
+    max-width: 410px;
+    background: var(--ut-purple-light);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 20px 44px rgba(52, 44, 56, 0.22);
+    animation: targetModalIn 0.18s ease-out;
+}
+
+.target-modal-card {
+    background: #ffffff;
+    border: 1px solid var(--ut-border);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.target-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.target-modal-title {
+    margin: 0;
+    flex: 1;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--ut-purple);
+}
+
+.target-modal-close {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.target-modal-close:hover {
+    background: var(--ut-purple-light);
+}
+
+.target-modal-close img {
+    width: 18px;
+    height: 18px;
+}
+
+.target-modal-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ut-muted);
+}
+
+@keyframes targetModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 1060px) {
+    .target-split {
+        flex-direction: column;
+    }
+
+    .target-side-col {
+        width: 100%;
+    }
+}
+
+@media (max-width: 720px) {
+    .target-form-grid-2,
+    .target-top-nav-grid,
+    .target-bottom-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .target-title {
+        font-size: 24px;
+    }
+}

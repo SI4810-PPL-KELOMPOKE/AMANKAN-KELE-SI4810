@@ -8,10 +8,10 @@
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <title>@yield('title', 'Laporan Kekerasan') - AMANKAN</title>
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Inter, selaras dengan layout pengguna & admin) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS (sama seperti layout admin) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -21,32 +21,32 @@
                 extend: {
                     colors: {
                         amk: {
-                            primary: '#5c2474',
-                            primaryHover: '#481b5c',
+                            primary: '#493653',
+                            primaryHover: '#3a2a43',
                             brand: '#493653',
                             accent: '#b57588',
-                            ink: '#1f1826',
-                            muted: '#675e70',
-                            light: '#90869a',
-                            line: '#ece3ef',
+                            ink: '#342c38',
+                            muted: '#756c78',
+                            light: '#8c8194',
+                            line: '#e7e0e7',
                             input: '#ded3e3',
-                            body: '#f8f6f9',
-                            soft: '#faf6fb',
-                            purpleBg: '#f5eefa',
+                            body: '#faf8f6',
+                            soft: '#faf8f6',
+                            purpleBg: '#f0eaf3',
                             purpleBorder: '#e4d2ee',
                             roseBg: '#fdf1f3',
                             roseBorder: '#f8d5db',
                             roseText: '#9a1e36',
-                            sageBg: '#ebf5ee',
-                            sageBorder: '#cee5d6',
-                            sageText: '#1d6438',
+                            sageBg: '#edf3ef',
+                            sageBorder: '#d6e4da',
+                            sageText: '#456754',
                             amberBg: '#fef7e8',
                             amberBorder: '#fde2b4',
                             amberText: '#8d5c07',
                         }
                     },
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                     },
                     boxShadow: {
                         card: '0 1px 3px rgba(31,24,38,0.04), 0 3px 8px rgba(31,24,38,0.02)',
@@ -96,12 +96,23 @@
         </div>
 
         @php
-            $navBase   = 'flex items-center gap-3 px-3 py-2 rounded-md text-[13px] font-medium text-[#574d60] transition hover:bg-[#f8f3fa] hover:text-amk-primary [&>svg]:w-[17px] [&>svg]:h-[17px] [&>svg]:stroke-2 [&>svg]:shrink-0 [&>svg]:text-[#8c8194] hover:[&>svg]:text-amk-primary';
-            $navActive = '!bg-[#f4e9f7] !text-amk-primary !font-bold [&>svg]:!text-amk-primary';
+            $authPengguna = \Illuminate\Support\Facades\Auth::guard('web')->user();
+            if (!$authPengguna && session()->has('pengguna_simulasi')) {
+                $simData = session('pengguna_simulasi');
+                $authPengguna = new \App\Models\Pengguna([
+                    'nama_pengguna' => $simData['nama_pengguna'] ?? 'Nara',
+                    'email' => $simData['email'] ?? 'nara@email.com',
+                ]);
+            }
+            $displayNamaPengguna = $authPengguna ? $authPengguna->nama_depan : 'Nara';
+            $displayInisialPengguna = $authPengguna ? $authPengguna->inisial : 'NR';
+
+            $navBase   = 'flex items-center gap-3 px-3 py-2 rounded-md text-[13px] font-medium text-[#574d60] transition hover:bg-[#f0eaf3] hover:text-amk-primary [&>svg]:w-[17px] [&>svg]:h-[17px] [&>svg]:stroke-2 [&>svg]:shrink-0 [&>svg]:text-[#8c8194] hover:[&>svg]:text-amk-primary';
+            $navActive = '!bg-[#f0eaf3] !text-amk-primary !font-bold [&>svg]:!text-amk-primary';
         @endphp
 
         <nav class="flex flex-col gap-[3px] my-3.5 flex-1">
-            <a href="#" class="{{ $navBase }}">
+            <a href="{{ route('pengguna.dashboard') }}" class="{{ $navBase }} {{ request()->routeIs('pengguna.dashboard') ? $navActive : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
                 <span>Ringkasan</span>
             </a>
@@ -109,49 +120,25 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                 <span>Laporan saya</span>
             </a>
-            <a href="#" class="{{ $navBase }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>Konsultasi</span>
-            </a>
-            <a href="#" class="{{ $navBase }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span>Bantuan darurat</span>
-            </a>
-            <a href="#" class="{{ $navBase }}">
+            <a href="{{ route('pengguna.program.index') }}" class="{{ $navBase }} {{ request()->routeIs('pengguna.program.*') ? $navActive : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                 <span>Program pemberdayaan</span>
             </a>
-            <a href="#" class="{{ $navBase }}">
+            <a href="{{ route('pengguna.komunitas.index') }}" class="{{ $navBase }} {{ request()->routeIs('pengguna.komunitas.*') ? $navActive : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <span>Komunitas</span>
             </a>
-            <a href="#" class="{{ $navBase }}">
+            <a href="{{ route('edukasi.index') }}" class="{{ $navBase }} {{ request()->routeIs('edukasi.*') ? $navActive : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
                 <span>Artikel edukasi</span>
             </a>
-            <a href="#" class="{{ $navBase }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span>Jurnal pribadi</span>
-            </a>
-            <a href="#" class="{{ $navBase }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                <span>Target pribadi</span>
-            </a>
-            <a href="#" class="{{ $navBase }}">
+            <a href="{{ url('/lowongan-kerja') }}" class="{{ $navBase }} {{ request()->is('lowongan-kerja*') ? $navActive : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                 <span>Lowongan kerja</span>
             </a>
-            <a href="#" class="{{ $navBase }}">
+            <a href="{{ route('pengguna.ulasan.index') }}" class="{{ $navBase }} {{ request()->routeIs('pengguna.ulasan.*') ? $navActive : '' }}">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 <span>Ulasan program</span>
-            </a>
-            <a href="#" class="{{ $navBase }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <span>Pengaduan &amp; masukan</span>
-            </a>
-            <a href="#" class="{{ $navBase }}">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span>Profil &amp; pengaturan</span>
             </a>
         </nav>
 
@@ -215,10 +202,9 @@
                     <span class="absolute top-[7px] right-[7px] w-1.5 h-1.5 bg-amk-roseText rounded-full"></span>
                 </button>
 
-                <div class="flex items-center gap-2 py-1 pl-1 pr-2.5 bg-amk-soft border border-amk-line rounded-full text-[12.5px] font-semibold text-amk-ink cursor-pointer">
-                    <div class="w-[26px] h-[26px] rounded-full bg-amk-primary text-white flex items-center justify-center text-[11px] font-bold">NR</div>
-                    <span>Nara</span>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                <div class="flex items-center gap-2 py-1 pl-1 pr-2.5 bg-amk-soft border border-amk-line rounded-full text-[12.5px] font-semibold text-amk-ink">
+                    <div class="w-[26px] h-[26px] rounded-full bg-amk-primary text-white flex items-center justify-center text-[11px] font-bold">{{ $displayInisialPengguna }}</div>
+                    <span>{{ $displayNamaPengguna }}</span>
                 </div>
             </div>
         </header>
@@ -243,7 +229,7 @@
         $mobileNav = 'flex flex-col items-center gap-[3px] px-2 py-1 text-[10.5px] font-semibold text-amk-light [&>svg]:w-5 [&>svg]:h-5';
     @endphp
     <nav class="flex lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-amk-line px-3 py-1.5 z-[100] justify-around">
-        <a href="#" class="{{ $mobileNav }}">
+        <a href="{{ route('pengguna.dashboard') }}" class="{{ $mobileNav }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             <span>Beranda</span>
         </a>
@@ -251,13 +237,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span>Laporan</span>
         </a>
-        <a href="#" class="{{ $mobileNav }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span>Konsultasi</span>
+        <a href="{{ route('pengguna.program.index') }}" class="{{ $mobileNav }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Program</span>
         </a>
-        <a href="#" class="{{ $mobileNav }}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            <span>Lainnya</span>
+        <a href="{{ route('pengguna.komunitas.index') }}" class="{{ $mobileNav }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Komunitas</span>
         </a>
     </nav>
 

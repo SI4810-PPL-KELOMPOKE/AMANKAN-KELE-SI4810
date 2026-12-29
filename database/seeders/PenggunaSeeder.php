@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 class PenggunaSeeder extends Seeder
 {
     /**
-     * Seed akun pengguna untuk pengujian Login Pengguna (PBI 7.4.1).
+     * Seed akun pengguna untuk pengujian aplikasi AMANKAN.
      */
     public function run(): void
     {
@@ -35,12 +35,27 @@ class PenggunaSeeder extends Seeder
                 'kata_sandi' => Hash::make('Pengguna12345'),
                 'nomor_hp' => '081234567892',
             ],
+            [
+                'id_pengguna' => 4,
+                'nama_pengguna' => 'Siti',
+                'email' => 'siti@amankankele.com',
+                'kata_sandi' => Hash::make('password123'),
+                'nomor_hp' => '081234567893',
+            ],
+            [
+                'id_pengguna' => 5,
+                'nama_pengguna' => 'Maya Putri',
+                'email' => 'maya@amankankele.com',
+                'kata_sandi' => Hash::make('password123'),
+                'nomor_hp' => '081234567894',
+            ],
         ];
 
         foreach ($users as $user) {
             DB::table('pengguna')->updateOrInsert(
                 ['email' => $user['email']],
                 [
+                    'id_pengguna' => $user['id_pengguna'],
                     'nama_pengguna' => $user['nama_pengguna'],
                     'kata_sandi' => $user['kata_sandi'],
                     'nomor_hp' => $user['nomor_hp'],
@@ -49,4 +64,3 @@ class PenggunaSeeder extends Seeder
         }
     }
 }
-

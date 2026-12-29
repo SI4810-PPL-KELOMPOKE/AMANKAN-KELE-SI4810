@@ -5,6 +5,7 @@ use App\Http\Controllers\Psikolog\DashboardPsikologController;
 
 Route::prefix('psikolog')
     ->name('psikolog.')
+    ->middleware('prevent.back')
     ->group(function () {
         Route::get('/dashboard', [DashboardPsikologController::class, 'index'])
             ->name('dashboard');

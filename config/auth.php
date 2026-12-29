@@ -50,6 +50,11 @@ return [
             'driver' => 'session',
             'provider' => 'admins',
         ],
+
+        'psikolog' => [
+            'driver' => 'session',
+            'provider' => 'psikologs',
+        ],
     ],
 
     /*
@@ -83,6 +88,11 @@ return [
         'admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\Admin::class,
+        ],
+
+        'psikologs' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Psikolog::class,
         ],
         // 'users' => [
         //     'driver' => 'database',

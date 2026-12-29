@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @include('partials.pwa-head')
 
     <title>@yield('title', 'Dashboard Psikolog') - AMANKAN</title>
 
@@ -115,13 +116,20 @@
 
 
             <!-- Materi Psikoedukasi -->
-            <a href="#materi-psikoedukasi"
-               class="sidebar-menu-item">
+            <a href="{{ route('psikolog.materi.index') }}"
+               class="sidebar-menu-item {{ request()->routeIs('psikolog.materi.*') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/book-open.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
                 <span class="flex-1">Materi psikoedukasi</span>
             </a>
 
-            <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar Materi</a>
+            <a href="{{ route('psikolog.materi.index') }}"
+               class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] {{ request()->routeIs('psikolog.materi.index', 'psikolog.materi.show') ? 'font-semibold text-brand-purple' : 'text-brand-muted' }} hover:bg-brand-bg">
+                Daftar · Preview
+            </a>
+            <a href="{{ route('psikolog.materi.create') }}"
+               class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] {{ request()->routeIs('psikolog.materi.create', 'psikolog.materi.edit') ? 'font-semibold text-brand-purple' : 'text-brand-muted' }} hover:bg-brand-bg">
+                Tambah · Edit/publikasi
+            </a>
 
 
             <!-- Profil -->
@@ -178,7 +186,7 @@
                 </p>
             </div>
 
-            <div class="flex items-center gap-[18px]">
+            <div class="flex items-center gap-[16px]">
                 <!-- Notifikasi Bell -->
                 <button type="button" aria-label="Notifikasi" class="text-brand-dark hover:opacity-80 transition-opacity">
                     <img src="{{ asset('assets/icons/bell.svg') }}" alt="Notifikasi" class="w-[20px] h-[20px]">
@@ -240,6 +248,7 @@
     </div>
 
     @stack('scripts')
+    @include('partials.pwa-register')
 
 </body>
 </html>

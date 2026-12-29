@@ -1,0 +1,270 @@
+/* ==========================================================================
+   AMANKAN — Form Ajukan Keanggotaan Komunitas (Ruang Pengguna / U12)
+   Figma Node: 276-4534
+   ========================================================================== */
+
+.ajukan-steps {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ajukan-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    width: 100%;
+}
+
+.ajukan-main-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.ajukan-side-col {
+    width: 360px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.field-helper {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.form-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-submit-ajukan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--uk-purple);
+    background: var(--uk-purple);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-submit-ajukan:hover:not(:disabled) {
+    background: var(--uk-purple-hover);
+}
+
+.btn-submit-ajukan:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary-ajukan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--uk-border);
+    background: #ffffff;
+    color: var(--uk-purple);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-secondary-ajukan:hover {
+    background: var(--uk-purple-light);
+    border-color: #d7cadc;
+}
+
+/* Validation Panel ("Periksa minat sebelum mengirim") */
+.validation-panel {
+    display: none;
+}
+
+.validation-panel.visible {
+    display: flex;
+}
+
+.validation-subtitle {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.form-input-error {
+    border-color: #9c4654 !important;
+}
+
+.form-error-rose {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #9c4654;
+}
+
+/* Ringkasan Komunitas di Sidebar Kanan */
+.summary-detail-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.summary-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--uk-border);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.summary-detail-row strong {
+    font-weight: 600;
+    color: var(--uk-dark);
+}
+
+.summary-detail-row span {
+    font-weight: 400;
+    color: var(--uk-muted);
+}
+
+/* Dialog Konfirmasi (Modal Overlay + Figma Frame Styling) */
+.komunitas-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(52, 44, 56, 0.45);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.komunitas-modal-backdrop.open {
+    display: flex;
+}
+
+.komunitas-modal-frame {
+    width: 100%;
+    max-width: 410px;
+    background: var(--uk-purple-light);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 20px 44px rgba(52, 44, 56, 0.22);
+    animation: modalPopIn 0.18s ease-out;
+}
+
+.komunitas-modal-label {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+    letter-spacing: 0.3px;
+}
+
+.komunitas-modal-card {
+    background: #ffffff;
+    border: 1px solid var(--uk-border);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.komunitas-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.komunitas-modal-title {
+    margin: 0;
+    flex: 1;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.6px;
+    color: var(--uk-purple);
+}
+
+.komunitas-modal-close {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.komunitas-modal-close:hover {
+    background: var(--uk-purple-light);
+}
+
+.komunitas-modal-close img {
+    width: 18px;
+    height: 18px;
+}
+
+.komunitas-modal-body {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--uk-muted);
+}
+
+.komunitas-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 1060px) {
+    .ajukan-split {
+        flex-direction: column;
+    }
+
+    .ajukan-side-col {
+        width: 100%;
+    }
+}

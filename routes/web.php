@@ -19,6 +19,9 @@ require __DIR__ . '/modules/dashboard.php';
 // Modul Fitur Login Admin
 require __DIR__ . '/modules/admin-auth.php';
 
+// Modul Fitur Login Psikolog (PBI 7.4.3 / AKES-85)
+require __DIR__ . '/modules/psikolog-auth.php';
+
 // Modul Fitur Login Pengguna & Dashboard Pengguna (PBI 7.4.1 / AKES-15)
 require __DIR__ . '/modules/pengguna-auth.php';
 
@@ -36,3 +39,18 @@ require __DIR__ . '/modules/admin-laporan.php';
 
 // Modul Fitur Pengelolaan Profil Admin (ADM-08 / AKES-18)
 require __DIR__ . '/modules/admin-profil.php';
+
+// Modul Fitur Pengelolaan Materi Psikoedukasi (PBI 7.2 / AKES-29)
+require __DIR__ . '/modules/materi-psikoedukasi.php';
+
+// Modul Fitur Pengelolaan Artikel Edukasi (PBI 7.1 / AKES-10)
+require __DIR__ . '/modules/artikel.php';
+
+// Modul Fitur Jurnal Pribadi Pengguna
+require __DIR__ . '/modules/jurnal.php';
+
+// Modul Fitur Target Pribadi Pengguna
+require __DIR__ . '/modules/target.php';
+
+// Modul Fitur Pengelolaan Informasi Layanan Bantuan (ADM-03)
+require __DIR__ . '/modules/layanan-bantuan.php';
