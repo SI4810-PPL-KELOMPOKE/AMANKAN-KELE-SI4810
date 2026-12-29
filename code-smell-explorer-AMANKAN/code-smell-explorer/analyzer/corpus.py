@@ -12,48 +12,13 @@ ROOT = os.environ.get("SRC_ROOT") or os.path.abspath(os.path.join(os.path.dirnam
 # classes behind the routes they describe, and the Helpers the processors depend on).
 FILES = [
     # Controllers (AMANKAN-KELE-SI4810)
-    "app/Http/Controllers/Controller.php",
-    "app/Http/Controllers/LaporanKekerasanController.php",
-    "app/Http/Controllers/Admin/ArtikelController.php",
-    "app/Http/Controllers/Admin/DashboardController.php",
-    "app/Http/Controllers/Admin/KomunitasPerempuanController.php",
-    "app/Http/Controllers/Admin/LoginAdminController.php",
-    "app/Http/Controllers/Admin/PertanyaanLaporanController.php",
-    "app/Http/Controllers/Admin/ProfilAdminController.php",
     "app/Http/Controllers/Admin/ProgramController.php",
-    "app/Http/Controllers/Admin/VerifikasiLaporanController.php",
-    "app/Http/Controllers/Auth/LoginPenggunaController.php",
     "app/Http/Controllers/Psikolog/DashboardPsikologController.php",
-    "app/Http/Controllers/Psikolog/LoginPsikologController.php",
-    "app/Http/Controllers/Psikolog/MateriPsikoedukasiController.php",
-    "app/Http/Controllers/User/DashboardPenggunaController.php",
-    "app/Http/Controllers/User/KomunitasController.php",
-    "app/Http/Controllers/User/LowonganKerjaController.php",
     "app/Http/Controllers/User/PendaftaranProgramController.php",
-    "app/Http/Controllers/User/UlasanProgramController.php",
     # Services (AMANKAN-KELE-SI4810)
-    "app/Services/LaporanSimulasiService.php",
-    "app/Services/LaporanSubmissionService.php",
     # Models (AMANKAN-KELE-SI4810)
-    "app/Models/Admin.php",
-    "app/Models/ArtikelEdukasi.php",
-    "app/Models/BuktiLaporan.php",
-    "app/Models/CatatanKonsultasi.php",
-    "app/Models/JadwalKonsultasi.php",
-    "app/Models/JawabanLaporan.php",
-    "app/Models/KeanggotaanKomunitas.php",
-    "app/Models/KomunitasPerempuan.php",
-    "app/Models/LaporanKekerasan.php",
-    "app/Models/MateriPsikoedukasi.php",
     "app/Models/PendaftaranProgram.php",
-    "app/Models/Pengguna.php",
-    "app/Models/PermintaanKonsultasi.php",
-    "app/Models/PertanyaanLaporan.php",
     "app/Models/ProgramPemberdayaan.php",
-    "app/Models/Psikolog.php",
-    "app/Models/RiwayatPenanganan.php",
-    "app/Models/UlasanProgram.php",
-    "app/Models/User.php",
 ]
 
 # Depth (number of ancestors) of well known framework classes.  Taken from the Yii 2
