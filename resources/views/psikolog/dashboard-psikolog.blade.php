@@ -249,9 +249,12 @@
         <div id="catatan-sesi" class="flex-1 min-w-0 w-full">
             <div class="bg-white border border-brand-border rounded-[20px] p-[24px] shadow-[0px_6px_24px_0px_rgba(73,54,83,0.04)] flex flex-col gap-[18px]">
                 
-                <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px] leading-[1.25]">
-                    Catatan konsultasi · akses terbatas
-                </h2>
+                <div class="flex items-center justify-between gap-[12px]">
+                    <h2 class="text-[19px] font-semibold text-brand-purple tracking-[-0.6px] leading-[1.25]">
+                        Catatan konsultasi · akses terbatas
+                    </h2>
+                    <a href="{{ route('psikolog.catatan.index') }}" class="text-[13px] text-brand-purple hover:underline whitespace-nowrap">Semua catatan →</a>
+                </div>
 
                 <!-- SESI TERPILIH (Figma Node 6:7082) -->
                 @php
