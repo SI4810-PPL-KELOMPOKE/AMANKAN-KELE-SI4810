@@ -149,8 +149,8 @@
 
             <!-- Layanan Bantuan (ADM-03) -->
             <div class="flex flex-col gap-0.5 mt-1">
-                <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.layanan.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
-                    <img src="{{ asset('assets/icons/phone.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.layanan.*') ? '' : 'opacity-70' }}">
+                <div class="flex items-center gap-2.5 h-[34px] px-3 {{ request()->routeIs('admin.layanan.*', 'admin.jenis-bantuan-darurat.*') ? 'text-brand-purple font-medium' : 'text-brand-muted' }}">
+                    <img src="{{ asset('assets/icons/phone.svg') }}" class="w-[18px] h-[18px] {{ request()->routeIs('admin.layanan.*', 'admin.jenis-bantuan-darurat.*') ? '' : 'opacity-70' }}">
                     <span>Layanan bantuan</span>
                 </div>
                 <a href="{{ route('admin.layanan.index') }}" class="{{ request()->routeIs('admin.layanan.index') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
@@ -158,6 +158,10 @@
                 </a>
                 <a href="{{ route('admin.layanan.create') }}" class="{{ request()->routeIs('admin.layanan.create', 'admin.layanan.edit') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-purpleLight hover:text-brand-purple' }} pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] transition-colors">
                     Layanan &amp; kontak darurat
+                </a>
+                <a href="{{ route('admin.jenis-bantuan-darurat.index') }}"
+                   class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] {{ request()->routeIs('admin.jenis-bantuan-darurat.*') ? 'bg-brand-purpleLight font-semibold text-brand-purple' : 'text-brand-muted hover:bg-brand-bg' }}">
+                    Jenis bantuan darurat
                 </a>
                 <a href="#" class="pl-10 pr-2 py-1.5 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg transition-colors">
                     Pengajuan bantuan

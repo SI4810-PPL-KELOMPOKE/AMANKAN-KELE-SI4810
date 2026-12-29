@@ -57,6 +57,21 @@
         @endforelse
     </div>
     {{ $daftar->links() }}
+    @if($jenisAktif->isNotEmpty())
+        <section class="ruang-panel space-y-4">
+            <h2>Jenis bantuan darurat</h2>
+            <p>Kontak simulasi berikut berlaku umum dan tidak mengikuti filter wilayah.</p>
+            <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                @foreach($jenisAktif as $jenis)
+                    <article class="rounded-xl bg-brand-bg p-4 space-y-2">
+                        <h3>{{ $jenis->nama_bantuan }}</h3>
+                        <p>{{ $jenis->deskripsi }}</p>
+                        <strong>{{ $jenis->kontak_tersamar }}</strong>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
     <a class="ruang-tombol" href="{{ route('pengguna.layanan.index') }}">Kembali ke direktori</a>
 </main>
 @endsection

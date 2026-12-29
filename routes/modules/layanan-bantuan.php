@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\JenisBantuanDaruratController;
 use App\Http\Controllers\Admin\LayananBantuanController;
 use App\Http\Controllers\User\InformasiLayananController;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'prevent.back'])->group(function () {
+    Route::resource('jenis-bantuan-darurat', JenisBantuanDaruratController::class)
+        ->parameters(['jenis-bantuan-darurat' => 'jenis'])->except('show');
+
     Route::get('/layanan', [LayananBantuanController::class, 'index'])
         ->name('layanan.index');
     Route::get('/layanan/create', [LayananBantuanController::class, 'create'])
