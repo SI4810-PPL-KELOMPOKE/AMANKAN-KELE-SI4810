@@ -2,16 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEdukasiDisplay;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
-use Carbon\Carbon;
 
 class ArtikelEdukasi extends Model
 {
-    use HasFactory;
+    use HasFactory, HasEdukasiDisplay;
 
     protected $table = 'artikel_edukasi';
     protected $primaryKey = 'id_artikel';
@@ -61,13 +60,9 @@ class ArtikelEdukasi extends Model
      */
     public function getGambarUrlAttribute(): string
     {
-        if (!empty($this->gambar)) {
-            if (str_starts_with($this->gambar, 'http')) {
-                return $this->gambar;
-            }
-            if (file_exists(public_path($this->gambar))) {
-                return asset($this->gambar);
-            }
+        $resolved = $this->resolvePublicAssetUrl($this->gambar);
+        if ($resolved !== null) {
+            return $resolved;
         }
 
         $defaults = [
@@ -96,11 +91,7 @@ class ArtikelEdukasi extends Model
      */
     public function getRingkasanDisplayAttribute(): string
     {
-        if (!empty($this->ringkasan)) {
-            return $this->ringkasan;
-        }
-
-        return Str::limit(trim(strip_tags((string) $this->isi_artikel)), 150);
+        return $this->formatRingkasanText($this->ringkasan, $this->isi_artikel, 150);
     }
 
     /**
@@ -108,21 +99,6 @@ class ArtikelEdukasi extends Model
      */
     public function getTanggalDisplayAttribute(): string
     {
-        $bulanMap = [
-            1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr',
-            5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu',
-            9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
-        ];
-
-        if (!empty($this->tanggal_diperbarui)) {
-            try {
-                $dt = Carbon::parse($this->tanggal_diperbarui);
-                return $dt->day . ' ' . ($bulanMap[$dt->month] ?? 'Nov') . ' ' . $dt->year;
-            } catch (\Throwable $e) {
-                // Lanjut ke fallback
-            }
-        }
-
         $fallbackDates = [
             1 => '2 Nov 2026',
             2 => '1 Nov 2026',
@@ -138,7 +114,9 @@ class ArtikelEdukasi extends Model
             12 => '10 Okt 2026',
         ];
 
-        return $fallbackDates[$this->id_artikel] ?? '2 Nov 2026';
+        $fallback = $fallbackDates[$this->id_artikel] ?? '2 Nov 2026';
+
+        return $this->formatTanggalIndonesia($this->tanggal_diperbarui, $fallback);
     }
 
     /**
@@ -146,22 +124,7 @@ class ArtikelEdukasi extends Model
      */
     public function getWaktuSimpanDisplayAttribute(): string
     {
-        $bulanMap = [
-            1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr',
-            5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu',
-            9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
-        ];
-
-        if (!empty($this->tanggal_diperbarui)) {
-            try {
-                $dt = Carbon::parse($this->tanggal_diperbarui);
-                return $dt->day . ' ' . ($bulanMap[$dt->month] ?? 'Nov') . ' ' . $dt->year . ', ' . $dt->format('H.i') . ' WIB';
-            } catch (\Throwable $e) {
-                // Lanjut ke fallback
-            }
-        }
-
-        return $this->tanggal_display . ', 10.20 WIB';
+        return $this->tanggal_display . ', ' . $this->formatJamWib($this->tanggal_diperbarui, '10.20 WIB');
     }
 
     /**
