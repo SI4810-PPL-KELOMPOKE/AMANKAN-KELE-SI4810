@@ -54,3 +54,6 @@ require __DIR__ . '/modules/target.php';
 
 // Modul Fitur Pengelolaan Informasi Layanan Bantuan (ADM-03)
 require __DIR__ . '/modules/layanan-bantuan.php';
+
+// Modul Fitur Pendaftaran Konsultasi dan Pendampingan (USR-02)
+require __DIR__ . '/modules/konsultasi.php';

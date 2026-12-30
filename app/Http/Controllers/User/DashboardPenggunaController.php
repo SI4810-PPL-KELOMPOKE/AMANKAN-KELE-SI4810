@@ -51,7 +51,7 @@ class DashboardPenggunaController extends Controller
         $sekarang = now('Asia/Jakarta');
 
         return $pengguna->permintaanKonsultasi()
-            ->select('permintaan_konsultasi.id_jadwal', 'jenis_konsultasi', 'status_permintaan')
+            ->select('permintaan_konsultasi.id_permintaan', 'permintaan_konsultasi.id_jadwal', 'jenis_konsultasi', 'status_permintaan')
             ->join('jadwal_konsultasi as j', 'j.id_jadwal', '=', 'permintaan_konsultasi.id_jadwal')
             ->whereIn('status_permintaan', ['disetujui', 'menunggu'])
             ->where('j.status_jadwal', '!=', 'dibatalkan')
