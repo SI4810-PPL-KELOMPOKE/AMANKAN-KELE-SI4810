@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Psikolog;
+namespace App\Services;
 
 use App\Models\Psikolog;
 use App\Models\JadwalKonsultasi;

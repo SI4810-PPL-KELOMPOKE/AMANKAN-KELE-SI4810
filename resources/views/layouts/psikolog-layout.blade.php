@@ -106,13 +106,20 @@
             </a>
 
             <!-- Catatan Sesi -->
-            <a href="#catatan-sesi"
-               class="sidebar-menu-item">
+            <a href="{{ route('psikolog.catatan.index') }}"
+               class="sidebar-menu-item {{ request()->routeIs('psikolog.catatan.index', 'psikolog.catatan.create', 'psikolog.catatan.show', 'psikolog.catatan.edit') ? 'active' : '' }}">
                 <img src="{{ asset('assets/icons/notebook-pen.svg') }}" alt="" class="w-[18px] h-[18px] shrink-0">
                 <span class="flex-1">Catatan sesi</span>
             </a>
 
-            <a href="#" class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] text-brand-muted hover:bg-brand-bg">Daftar Catatan</a>
+            <a href="{{ route('psikolog.catatan.index') }}"
+               class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] {{ request()->routeIs('psikolog.catatan.index', 'psikolog.catatan.show') ? 'font-semibold text-brand-purple' : 'text-brand-muted' }} hover:bg-brand-bg">
+                Daftar · Lihat
+            </a>
+            <a href="{{ route('psikolog.catatan.create') }}"
+               class="pl-10 pr-2 py-1 rounded-[10px] text-[11px] {{ request()->routeIs('psikolog.catatan.create', 'psikolog.catatan.edit') ? 'font-semibold text-brand-purple' : 'text-brand-muted' }} hover:bg-brand-bg">
+                Tambah · Edit
+            </a>
 
 
             <!-- Materi Psikoedukasi -->

@@ -16,6 +16,9 @@ require __DIR__ . '/modules/komunitas.php';
 // Modul Fitur Dashboard Admin
 require __DIR__ . '/modules/dashboard.php';
 
+// Modul Fitur Pengelolaan Jadwal Konsultasi (Admin)
+require __DIR__ . '/modules/jadwal-konsultasi.php';
+
 // Modul Fitur Login Admin
 require __DIR__ . '/modules/admin-auth.php';
 
@@ -54,3 +57,6 @@ require __DIR__ . '/modules/target.php';
 
 // Modul Fitur Pengelolaan Informasi Layanan Bantuan (ADM-03)
 require __DIR__ . '/modules/layanan-bantuan.php';
+
+// Modul Fitur Pendaftaran Konsultasi dan Pendampingan (USR-02)
+require __DIR__ . '/modules/konsultasi.php';

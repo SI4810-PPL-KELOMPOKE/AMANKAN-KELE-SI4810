@@ -107,15 +107,12 @@ class MateriPsikoedukasiController extends Controller
     /**
      * Simpan Materi Psikoedukasi Baru sebagai Draf (P10).
      */
-    public function store(Request $request)
+    protected function validateMateri(Request $request, bool $summaryRequired = true): array
     {
-        $this->ensureInitialized();
-        $psikolog = $this->resolvePsikolog();
-
-        $request->validate([
+        return $request->validate([
             'judul_materi' => 'required|string|max:200',
             'kategori_materi' => 'required|string|max:50',
-            'ringkasan_materi' => 'required|string|max:600',
+            'ringkasan_materi' => ($summaryRequired ? 'required' : 'nullable') . '|string|max:600',
             'isi_materi' => 'required|string',
             'audience' => 'required|string|max:100',
             'lampiran' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240',
@@ -127,32 +124,42 @@ class MateriPsikoedukasiController extends Controller
             'lampiran.mimes' => 'Format lampiran harus berupa PDF, JPG, atau PNG.',
             'lampiran.max' => 'Ukuran berkas lampiran melebihi batas maksimal 10 MB.',
         ]);
+    }
 
-        $fileName = null;
-        $fileSizeKb = null;
-
-        if ($request->hasFile('lampiran')) {
-            $file = $request->file('lampiran');
-            $fileSizeKb = max(1, (int) round($file->getSize() / 1024));
-            $safeOriginal = preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
-            $fileName = time() . '_' . $safeOriginal;
-            $destination = public_path('uploads/materi');
-            if (!is_dir($destination)) {
-                @mkdir($destination, 0755, true);
-            }
-            $file->move($destination, $fileName);
+    protected function uploadLampiranMateri(Request $request, ?string $existingFile = null, ?int $existingSizeKb = null): array
+    {
+        if (!$request->hasFile('lampiran')) {
+            return [$existingFile, $existingSizeKb];
         }
 
+        if ($existingFile && file_exists(public_path('uploads/materi/' . basename($existingFile)))) {
+            @unlink(public_path('uploads/materi/' . basename($existingFile)));
+        }
+
+        $file = $request->file('lampiran');
+        $fileSizeKb = max(1, (int) round($file->getSize() / 1024));
+        $safeOriginal = preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
+        $fileName = time() . '_' . $safeOriginal;
+        $destination = public_path('uploads/materi');
+        if (!is_dir($destination)) {
+            @mkdir($destination, 0755, true);
+        }
+        $file->move($destination, $fileName);
+
+        return [$fileName, $fileSizeKb];
+    }
+
+    protected function buildMateriPayload(Request $request, ?string $fileName, ?int $fileSizeKb, string $status): array
+    {
         $data = [
-            'id_psikolog' => $psikolog->id_psikolog ?? 1,
             'judul_materi' => $request->judul_materi,
             'kategori_materi' => $request->kategori_materi,
             'isi_materi' => $request->isi_materi,
             'lampiran' => $fileName,
-            'status_materi' => 'draft',
+            'status_materi' => $status,
         ];
 
-        if (Schema::hasColumn('materi_psikoedukasi', 'ringkasan_materi')) {
+        if (Schema::hasColumn('materi_psikoedukasi', 'ringkasan_materi') && $request->filled('ringkasan_materi')) {
             $data['ringkasan_materi'] = $request->ringkasan_materi;
         }
         if (Schema::hasColumn('materi_psikoedukasi', 'audience')) {
@@ -164,6 +171,19 @@ class MateriPsikoedukasiController extends Controller
         if (Schema::hasColumn('materi_psikoedukasi', 'tanggal_diperbarui')) {
             $data['tanggal_diperbarui'] = now();
         }
+
+        return $data;
+    }
+
+    public function store(Request $request)
+    {
+        $this->ensureInitialized();
+        $psikolog = $this->resolvePsikolog();
+        $this->validateMateri($request, true);
+
+        [$fileName, $fileSizeKb] = $this->uploadLampiranMateri($request);
+        $data = $this->buildMateriPayload($request, $fileName, $fileSizeKb, 'draft');
+        $data['id_psikolog'] = $psikolog->id_psikolog ?? 1;
 
         MateriPsikoedukasi::create($data);
 
@@ -210,70 +230,18 @@ class MateriPsikoedukasiController extends Controller
     {
         $this->ensureInitialized();
         $materi = MateriPsikoedukasi::findOrFail($id);
-
-        $request->validate([
-            'judul_materi' => 'required|string|max:200',
-            'kategori_materi' => 'required|string|max:50',
-            'ringkasan_materi' => 'nullable|string|max:600',
-            'isi_materi' => 'required|string',
-            'audience' => 'required|string|max:100',
-            'lampiran' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240',
-        ], [
-            'judul_materi.required' => 'Judul materi wajib diisi.',
-            'kategori_materi.required' => 'Kategori materi wajib dipilih.',
-            'isi_materi.required' => 'Isi materi wajib diisi.',
-            'lampiran.mimes' => 'Format lampiran harus berupa PDF, JPG, atau PNG.',
-            'lampiran.max' => 'Ukuran berkas lampiran melebihi batas maksimal 10 MB.',
-        ]);
+        $this->validateMateri($request, false);
 
         $action = $request->input('action', 'save');
-        $status = $materi->status_materi;
-        if ($action === 'publish') {
-            $status = 'terbit';
-        } elseif ($action === 'draft') {
-            $status = 'draft';
-        } elseif ($action === 'archive') {
-            $status = 'arsip';
-        }
+        $status = match ($action) {
+            'publish' => 'terbit',
+            'draft' => 'draft',
+            'archive' => 'arsip',
+            default => $materi->status_materi,
+        };
 
-        $fileName = $materi->lampiran;
-        $fileSizeKb = $materi->ukuran_lampiran_kb;
-
-        if ($request->hasFile('lampiran')) {
-            if ($fileName && file_exists(public_path('uploads/materi/' . basename($fileName)))) {
-                @unlink(public_path('uploads/materi/' . basename($fileName)));
-            }
-            $file = $request->file('lampiran');
-            $fileSizeKb = max(1, (int) round($file->getSize() / 1024));
-            $safeOriginal = preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
-            $fileName = time() . '_' . $safeOriginal;
-            $destination = public_path('uploads/materi');
-            if (!is_dir($destination)) {
-                @mkdir($destination, 0755, true);
-            }
-            $file->move($destination, $fileName);
-        }
-
-        $data = [
-            'judul_materi' => $request->judul_materi,
-            'kategori_materi' => $request->kategori_materi,
-            'isi_materi' => $request->isi_materi,
-            'lampiran' => $fileName,
-            'status_materi' => $status,
-        ];
-
-        if (Schema::hasColumn('materi_psikoedukasi', 'ringkasan_materi') && $request->filled('ringkasan_materi')) {
-            $data['ringkasan_materi'] = $request->ringkasan_materi;
-        }
-        if (Schema::hasColumn('materi_psikoedukasi', 'audience')) {
-            $data['audience'] = $request->audience;
-        }
-        if (Schema::hasColumn('materi_psikoedukasi', 'ukuran_lampiran_kb')) {
-            $data['ukuran_lampiran_kb'] = $fileSizeKb;
-        }
-        if (Schema::hasColumn('materi_psikoedukasi', 'tanggal_diperbarui')) {
-            $data['tanggal_diperbarui'] = now();
-        }
+        [$fileName, $fileSizeKb] = $this->uploadLampiranMateri($request, $materi->lampiran, $materi->ukuran_lampiran_kb);
+        $data = $this->buildMateriPayload($request, $fileName, $fileSizeKb, $status);
 
         $materi->update($data);
 

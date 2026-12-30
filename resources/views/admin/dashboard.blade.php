@@ -281,7 +281,8 @@
                                     <span class="font-semibold text-[14px] text-[#342c38]">KSL-{{ str_pad($konsultasi->id_permintaan, 4, '0', STR_PAD_LEFT) }}</span>
                                     <span class="text-[12px] text-[#756c78]">{{ \Carbon\Carbon::parse($konsultasi->tanggal_konsultasi)->translatedFormat('d M') }} · {{ $konsultasi->nama_pengguna }} · {{ ucfirst($konsultasi->status_permintaan) }}</span>
                                 </div>
-                                <span class="text-[12px] text-[#493653]">Jadwal →</span>
+                                @php $tglKonsultasi = \Carbon\Carbon::parse($konsultasi->tanggal_konsultasi)->toDateString(); @endphp
+                                <a href="{{ route('admin.jadwal.index', ['pekan' => $tglKonsultasi, 'hari' => $tglKonsultasi]) }}" class="text-[12px] text-[#493653] hover:underline whitespace-nowrap">Jadwal →</a>
                             </div>
                         @empty
                             <p class="py-3 text-[12px] text-[#756c78]">Belum ada konsultasi.</p>

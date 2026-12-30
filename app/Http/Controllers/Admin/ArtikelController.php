@@ -92,11 +92,9 @@ class ArtikelController extends Controller
     /**
      * Simpan artikel edukasi baru ke database.
      */
-    public function store(Request $request)
+    protected function validateArtikel(Request $request): array
     {
-        $this->ensureInitialized();
-
-        $request->validate([
+        return $request->validate([
             'judul_artikel' => 'required|string|max:200',
             'kategori_artikel' => 'required|string|max:50',
             'penulis' => 'required|string|max:150',
@@ -110,30 +108,33 @@ class ArtikelController extends Controller
             'ringkasan.required' => 'Ringkasan artikel wajib diisi.',
             'isi_artikel.required' => 'Isi artikel wajib diisi.',
         ]);
+    }
 
-        $action = $request->input('action', 'draft');
-        $status = match ($action) {
-            'publish' => 'terbit',
-            'archive' => 'arsip',
-            default => 'draft',
-        };
-
-        $gambarPath = null;
-        if ($request->hasFile('gambar')) {
-            $dir = public_path('assets/images/articles');
-            if (!is_dir($dir)) {
-                @mkdir($dir, 0755, true);
-            }
-            $file = $request->file('gambar');
-            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
-            $file->move($dir, $filename);
-            $gambarPath = 'assets/images/articles/' . $filename;
+    protected function uploadArtikelGambar(Request $request, ?string $existingPath = null): ?string
+    {
+        if (!$request->hasFile('gambar')) {
+            return $existingPath;
         }
 
-        $adminId = DB::table('admin')->value('id_admin') ?? 1;
+        if ($existingPath && file_exists(public_path($existingPath))) {
+            @unlink(public_path($existingPath));
+        }
 
+        $dir = public_path('assets/images/articles');
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+
+        $file = $request->file('gambar');
+        $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
+        $file->move($dir, $filename);
+
+        return 'assets/images/articles/' . $filename;
+    }
+
+    protected function buildArtikelPayload(Request $request, ?string $gambarPath, string $status): array
+    {
         $data = [
-            'id_admin' => $adminId,
             'judul_artikel' => $request->judul_artikel,
             'kategori_artikel' => $request->kategori_artikel,
             'isi_artikel' => $request->isi_artikel,
@@ -150,6 +151,25 @@ class ArtikelController extends Controller
         if (Schema::hasColumn('artikel_edukasi', 'tanggal_diperbarui')) {
             $data['tanggal_diperbarui'] = now();
         }
+
+        return $data;
+    }
+
+    public function store(Request $request)
+    {
+        $this->ensureInitialized();
+        $this->validateArtikel($request);
+
+        $action = $request->input('action', 'draft');
+        $status = match ($action) {
+            'publish' => 'terbit',
+            'archive' => 'arsip',
+            default => 'draft',
+        };
+
+        $gambarPath = $this->uploadArtikelGambar($request);
+        $data = $this->buildArtikelPayload($request, $gambarPath, $status);
+        $data['id_admin'] = DB::table('admin')->value('id_admin') ?? 1;
 
         ArtikelEdukasi::create($data);
 
@@ -186,65 +206,18 @@ class ArtikelController extends Controller
         $this->ensureInitialized();
 
         $artikel = ArtikelEdukasi::findOrFail($id);
-
-        $request->validate([
-            'judul_artikel' => 'required|string|max:200',
-            'kategori_artikel' => 'required|string|max:50',
-            'penulis' => 'required|string|max:150',
-            'ringkasan' => 'required|string|max:600',
-            'isi_artikel' => 'required|string',
-            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-        ], [
-            'judul_artikel.required' => 'Judul artikel wajib diisi.',
-            'kategori_artikel.required' => 'Kategori artikel wajib dipilih.',
-            'penulis.required' => 'Nama penulis wajib diisi.',
-            'ringkasan.required' => 'Ringkasan artikel wajib diisi.',
-            'isi_artikel.required' => 'Isi artikel wajib diisi.',
-        ]);
+        $this->validateArtikel($request);
 
         $action = $request->input('action', '');
-        if ($action === 'publish') {
-            $status = 'terbit';
-        } elseif ($action === 'draft') {
-            $status = 'draft';
-        } elseif ($action === 'archive') {
-            $status = 'arsip';
-        } else {
-            $status = $request->input('status_artikel', $artikel->status_artikel);
-        }
+        $status = match ($action) {
+            'publish' => 'terbit',
+            'draft' => 'draft',
+            'archive' => 'arsip',
+            default => $request->input('status_artikel', $artikel->status_artikel),
+        };
 
-        $gambarPath = $artikel->gambar;
-        if ($request->hasFile('gambar')) {
-            if ($gambarPath && file_exists(public_path($gambarPath))) {
-                @unlink(public_path($gambarPath));
-            }
-            $dir = public_path('assets/images/articles');
-            if (!is_dir($dir)) {
-                @mkdir($dir, 0755, true);
-            }
-            $file = $request->file('gambar');
-            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '_', $file->getClientOriginalName());
-            $file->move($dir, $filename);
-            $gambarPath = 'assets/images/articles/' . $filename;
-        }
-
-        $data = [
-            'judul_artikel' => $request->judul_artikel,
-            'kategori_artikel' => $request->kategori_artikel,
-            'isi_artikel' => $request->isi_artikel,
-            'gambar' => $gambarPath,
-            'status_artikel' => $status,
-        ];
-
-        if (Schema::hasColumn('artikel_edukasi', 'penulis')) {
-            $data['penulis'] = $request->penulis;
-        }
-        if (Schema::hasColumn('artikel_edukasi', 'ringkasan')) {
-            $data['ringkasan'] = $request->ringkasan;
-        }
-        if (Schema::hasColumn('artikel_edukasi', 'tanggal_diperbarui')) {
-            $data['tanggal_diperbarui'] = now();
-        }
+        $gambarPath = $this->uploadArtikelGambar($request, $artikel->gambar);
+        $data = $this->buildArtikelPayload($request, $gambarPath, $status);
 
         $artikel->update($data);
 
