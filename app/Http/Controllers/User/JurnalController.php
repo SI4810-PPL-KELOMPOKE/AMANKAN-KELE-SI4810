@@ -18,28 +18,6 @@ class JurnalController extends Controller
         'Belum tahu',
     ];
 
-    /**
-     * Ambil pengguna yang sedang login atau fallback ke data pengguna simulasi / pertama.
-     */
-    private function resolvePengguna(): ?Pengguna
-    {
-        $user = Auth::guard('web')->user();
-        if ($user instanceof Pengguna) {
-            return $user;
-        }
-
-        if (session()->has('pengguna_simulasi')) {
-            $simEmail = session('pengguna_simulasi.email');
-            if ($simEmail) {
-                $matched = Pengguna::where('email', $simEmail)->first();
-                if ($matched) {
-                    return $matched;
-                }
-            }
-        }
-
-        return Pengguna::first();
-    }
 
     /**
      * Menampilkan daftar jurnal pribadi milik pengguna.
