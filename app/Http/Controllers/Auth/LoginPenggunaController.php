@@ -4,16 +4,17 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Pengguna;
+use App\Traits\HandlesAuthSession;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Support\Str;
 
 class LoginPenggunaController extends Controller
 {
+    use HandlesAuthSession;
     /**
      * Pastikan minimal akun contoh Pengguna ("Nara") tersedia di tabel pengguna
      * apabila koneksi database aktif.
@@ -62,22 +63,11 @@ class LoginPenggunaController extends Controller
      */
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
-        ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email belum sesuai (contoh: nama@email.com).',
-            'password.required' => 'Kata sandi wajib diisi.',
-        ]);
+        $credentials = $this->validateLoginCredentials($request);
+        $throttleKey = $this->loginThrottleKey($request, $credentials['email']);
 
-        $throttleKey = Str::transliterate(Str::lower($credentials['email']) . '|' . $request->ip());
-
-        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
-            $seconds = RateLimiter::availableIn($throttleKey);
-            return back()->withErrors([
-                'email' => "Terlalu banyak percobaan masuk. Silakan tunggu {$seconds} detik sebelum mencoba kembali.",
-            ])->onlyInput('email');
+        if ($limitResponse = $this->checkLoginRateLimit($throttleKey)) {
+            return $limitResponse;
         }
 
         $dbConnected = $this->ensureDefaultPengguna();
@@ -187,25 +177,7 @@ class LoginPenggunaController extends Controller
      */
     public function logout(Request $request)
     {
-        if (Auth::guard('web')->check()) {
-            Auth::guard('web')->logout();
-        }
-        if (Auth::guard('pengguna')->check()) {
-            Auth::guard('pengguna')->logout();
-        }
-        if (Auth::guard('admin')->check()) {
-            Auth::guard('admin')->logout();
-        }
-        if (Auth::guard('psikolog')->check()) {
-            Auth::guard('psikolog')->logout();
-        }
-
-        $request->session()->forget(['pengguna_simulasi', 'psikolog_simulasi']);
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()->route('login')
-            ->with('status', 'Kamu telah keluar dari akun dengan aman.');
+        return $this->logoutAllGuards($request);
     }
 }
 

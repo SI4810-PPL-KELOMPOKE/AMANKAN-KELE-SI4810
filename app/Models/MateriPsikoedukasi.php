@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Carbon\Carbon;
+use App\Models\Concerns\HasEdukasiDisplay;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
 
 class MateriPsikoedukasi extends Model
 {
+    use HasEdukasiDisplay;
+
     protected $table = 'materi_psikoedukasi';
     protected $primaryKey = 'id_materi';
     public $timestamps = false;
@@ -66,15 +67,11 @@ class MateriPsikoedukasi extends Model
      */
     public function getRingkasanDisplayAttribute(): string
     {
-        if (!empty($this->ringkasan_materi)) {
-            return $this->ringkasan_materi;
-        }
-
-        if ($this->judul_materi === 'Mengenali emosi sehari-hari') {
+        if (empty($this->ringkasan_materi) && $this->judul_materi === 'Mengenali emosi sehari-hari') {
             return 'Konten umum tentang mengenali tanda emosi, memberi nama pada perasaan, dan memilih respons yang aman.';
         }
 
-        return Str::limit(trim(strip_tags((string) $this->isi_materi)), 140);
+        return $this->formatRingkasanText($this->ringkasan_materi, $this->isi_materi, 140);
     }
 
     /**
@@ -152,24 +149,7 @@ class MateriPsikoedukasi extends Model
      */
     public function getLampiranUrlAttribute(): ?string
     {
-        if (empty($this->lampiran)) {
-            return null;
-        }
-
-        if (str_starts_with($this->lampiran, 'http')) {
-            return $this->lampiran;
-        }
-
-        $candidate1 = 'uploads/materi/' . basename($this->lampiran);
-        if (file_exists(public_path($candidate1))) {
-            return asset($candidate1);
-        }
-
-        if (file_exists(public_path($this->lampiran))) {
-            return asset($this->lampiran);
-        }
-
-        return null;
+        return $this->resolvePublicAssetUrl($this->lampiran, 'uploads/materi');
     }
 
     /**
@@ -177,22 +157,9 @@ class MateriPsikoedukasi extends Model
      */
     public function getTanggalDisplayAttribute(): string
     {
-        $bulanSingkat = [
-            1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr',
-            5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu',
-            9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
-        ];
+        $fallback = $this->id_materi === 1 ? '30 Okt 2026' : '2 Nov 2026';
 
-        if (!empty($this->tanggal_diperbarui)) {
-            try {
-                $dt = Carbon::parse($this->tanggal_diperbarui);
-                return $dt->day . ' ' . ($bulanSingkat[$dt->month] ?? 'Okt') . ' ' . $dt->year;
-            } catch (\Throwable $e) {
-                // Fallback di bawah
-            }
-        }
-
-        return $this->id_materi === 1 ? '30 Okt 2026' : '2 Nov 2026';
+        return $this->formatTanggalIndonesia($this->tanggal_diperbarui, $fallback);
     }
 
     /**
@@ -200,22 +167,9 @@ class MateriPsikoedukasi extends Model
      */
     public function getTanggalLengkapDisplayAttribute(): string
     {
-        $bulanLengkap = [
-            1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
-            5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
-            9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
-        ];
+        $fallback = $this->id_materi === 1 ? '30 Oktober 2026' : '2 November 2026';
 
-        if (!empty($this->tanggal_diperbarui)) {
-            try {
-                $dt = Carbon::parse($this->tanggal_diperbarui);
-                return $dt->day . ' ' . ($bulanLengkap[$dt->month] ?? 'Oktober') . ' ' . $dt->year;
-            } catch (\Throwable $e) {
-                // Fallback di bawah
-            }
-        }
-
-        return $this->id_materi === 1 ? '30 Oktober 2026' : '2 November 2026';
+        return $this->formatTanggalIndonesia($this->tanggal_diperbarui, $fallback, true);
     }
 
     /**
@@ -223,14 +177,8 @@ class MateriPsikoedukasi extends Model
      */
     public function getJamDisplayAttribute(): string
     {
-        if (!empty($this->tanggal_diperbarui)) {
-            try {
-                return Carbon::parse($this->tanggal_diperbarui)->format('H.i') . ' WIB';
-            } catch (\Throwable $e) {
-                // Fallback di bawah
-            }
-        }
+        $fallback = $this->id_materi === 1 ? '15.00 WIB' : '08.00 WIB';
 
-        return $this->id_materi === 1 ? '15.00 WIB' : '08.00 WIB';
+        return $this->formatJamWib($this->tanggal_diperbarui, $fallback);
     }
 }

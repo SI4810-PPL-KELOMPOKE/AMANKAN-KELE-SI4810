@@ -13,31 +13,9 @@ use Illuminate\Support\Facades\Auth;
 
 class UlasanProgramController extends Controller
 {
-    private function getPengguna()
-    {
-        $authUser = Auth::guard('web')->user();
-
-        if ($authUser) {
-            return $authUser;
-        }
-
-        if (session()->has('pengguna_simulasi')) {
-            $sim = session('pengguna_simulasi');
-            $pengguna = new Pengguna([
-                'nama_pengguna' => $sim['nama_pengguna'] ?? 'Nara',
-                'email' => $sim['email'] ?? 'nara@email.com',
-            ]);
-            $pengguna->id_pengguna = $sim['id_pengguna'] ?? 1;
-
-            return $pengguna;
-        }
-
-        return null;
-    }
-
     public function index(Request $request)
     {
-        $pengguna = $this->getPengguna();
+        $pengguna = $this->resolvePengguna();
 
         if (!$pengguna) {
             return redirect()->route('login')
@@ -179,7 +157,7 @@ class UlasanProgramController extends Controller
 
     public function store(Request $request)
     {
-        $pengguna = $this->getPengguna();
+        $pengguna = $this->resolvePengguna();
 
         if (!$pengguna) {
             return redirect()->route('login')
